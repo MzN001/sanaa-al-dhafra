@@ -1,0 +1,53 @@
+/** External link builders. All return absolute https URLs. */
+
+import type { Geo } from "@/data/aldhafra";
+
+/** Keep digits only; "+971 50 000 0101" → "971500000101". */
+export function normalizePhone(phone: string): string {
+  return phone.replace(/\D/g, "");
+}
+
+/**
+ * While true, WhatsApp/Book never open a real chat: the seeded hosts and their
+ * numbers are invented, and a wa.me link could reach a stranger. Set to false
+ * only once data/aldhafra.ts holds real, consenting hosts' numbers.
+ */
+export const DEMO_CONTACTS = true;
+
+/** https://wa.me/<digits>?text=<message> */
+export function whatsappUrl(phone: string, message?: string): string {
+  const base = `https://wa.me/${normalizePhone(phone)}`;
+  return message ? `${base}?text=${encodeURIComponent(message)}` : base;
+}
+
+/** Google Maps search URL for a point (optionally with a label). */
+export function mapsUrl(geo: Geo, label?: string): string {
+  const q = label ? `${label} @${geo.lat},${geo.lng}` : `${geo.lat},${geo.lng}`;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+}
+
+/** Google Maps driving directions to a point. */
+export function directionsUrl(geo: Geo): string {
+  return `https://www.google.com/maps/dir/?api=1&destination=${geo.lat},${geo.lng}&travelmode=driving`;
+}
+
+/** "+971 50 000 0101" display format for a UAE number. */
+export function formatPhone(phone: string): string {
+  const d = normalizePhone(phone);
+  if (d.startsWith("971") && d.length === 12) return `+971 ${d.slice(3, 5)} ${d.slice(5, 8)} ${d.slice(8)}`;
+  return `+${d}`;
+}
+
+/** Stored when a voice seller taps "Skip for now" on the phone step. */
+export const NO_PHONE_PLACEHOLDER = "971000000000";
+
+/**
+ * Per-record rule: SAMPLE records (seeded/invented — every legacy Host, every
+ * Listing with sample: true) always use the demo sheet while DEMO_CONTACTS is
+ * on; REAL user-created listings (sample: false) open a real wa.me chat.
+ */
+export function isDemoContact(record: { sample?: boolean; whatsapp?: string }): boolean {
+  // A seller who skipped the phone step is stored with this placeholder: never dial it.
+  if (record.whatsapp === NO_PHONE_PLACEHOLDER) return true;
+  return DEMO_CONTACTS && record.sample !== false;
+}

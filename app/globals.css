@@ -1,0 +1,811 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Sanaa Al Dhafra — design tokens
+   Palette (Deep Oasis Emerald & Crisp Alabaster):
+     Alabaster    #F9F8F6  page background        White #FFFFFF  elevated cards (1px #E4E4E7)
+     Emerald      #1E3F32  brand, primary buttons, active pills, route lines (hover #163026)
+     Cool stone   #F2F4F3  unselected pill tracks  Sage #E6F0EC  badges / soft highlights
+     Gold         #C88A36  rating stars ONLY
+   The token NAMES below are historical (sand = background, terracotta = accent
+   = emerald now); the values are what matter. Solid fills use --brand.
+   Raw values live on :root as CSS variables so dark mode and the comfort
+   modes (html[data-contrast="high"], html[data-text="large"]) can swap them.
+   Tailwind utilities read them through @theme inline below.
+
+   CANONICAL NAMES (use these in new code)      LEGACY ALIASES (same values)
+     cream / cream-deep                          sand / sand-deep
+     accent / accent-ink / accent-soft / on-accent   terracotta / terracotta-ink / terracotta-soft / on-terracotta
+     positive / positive-soft / on-positive      emerald / emerald-soft / on-emerald  (NOT green any more)
+   CONTRAST RULES
+     - Text: ink on cream/card, cream on ink.
+     - On an accent (orange) fill use INK text (text-on-accent). White on
+       #D9541E is ~4:1 → large text / icons only.
+     - text-accent (#D9541E) on cream is 3.5:1 → only ≥24px, or bold ≥18.66px.
+       Smaller coloured text: text-accent-ink (deep burnt orange, 5.6:1), or
+       better, ink text with an orange underline / dot marker.
+--------------------------------------------------------------------------- */
+
+:root {
+  /* Surfaces */
+
+  /* Text */
+
+  /* Accent: burnt orange */
+
+  /* "Positive / success" — ink, never green. Pair it with a check icon. */
+
+  /* Category tints — restrained: ink, accent and warm neutrals only. */
+
+  /* Ink surfaces (dark cards like the off-season alert, the intro) */
+
+  /* Ink "glass" (dark panels) */
+  --glass-blur: 18px;
+
+  /* Light panel (Ask Sanaa, sheets) */
+
+  /* Overlays & small surfaces */
+  --sheen: rgb(255 255 255 / 0.7);
+  --shimmer: rgb(255 255 255 / 0.6);
+
+  /* Depth — editorial: barely-there shadows, hairlines do the work */
+  --shadow-rail-v: 0 0 40px -6px rgb(17 17 17 / 0.4);
+
+  /* Hairline width (becomes 2px in high contrast) */
+  --bw: 1px;
+
+  /* Focus ring: burnt orange (3.5:1 on cream, 4.7:1 on ink) */
+
+  /* Layout */
+  --rail-w: 4.5rem;
+  --rail-open: 15.5rem;
+  --rail-offset: var(--rail-w);
+  --content-max: 1240px;
+  --bar-h: 4rem; /* sticky top navbar: 64px phones, 72px ≥1024px (see media rule below) */
+  --comfort-h: 3.5rem; /* Comfort Bar (56px) — scrolls away; NOT sticky */
+
+  --ghost: color-mix(in oklab, var(--ink) 6%, var(--sand));
+
+  color-scheme: light;
+  --sand: #f9f8f6;
+  --sand-deep: #f2f4f3;
+  --card: #ffffff;
+  --line: #e4e4e7;
+  --line-strong: #cfd5d2;
+  --ink: #111827;
+  --ink-muted: #374151;
+  --ink-subtle: #6b7280;
+  --terracotta: #1e3f32;
+  --terracotta-ink: #1e3f32;
+  --terracotta-soft: #e6f0ec;
+  --on-terracotta: #ffffff;
+  --emerald: #1e3f32;
+  --emerald-soft: #e6f0ec;
+  --on-emerald: #ffffff;
+  --cat-food: #1e3f32;
+  --cat-farms: #4b6358;
+  --cat-crafts: #111827;
+  --cat-garages: #4b5563;
+  --cat-guides: #2e5a47;
+  --dusk: #16241e;
+  --dusk-2: #1e3f32;
+  --glass-bg: rgb(22 36 30 / 0.94);
+  --glass-line: rgb(255 255 255 / 0.1);
+  --glass-fg: #f9f8f6;
+  --glass-muted: rgb(249 248 246 / 0.72);
+  --glass-hover: rgb(255 255 255 / 0.08);
+  --panel-bg: rgb(255 255 255 / 0.95);
+  --scrim: rgb(17 24 39 / 0.42);
+  --knob: #ffffff;
+  --shadow-card-v: 0 4px 20px rgb(0 0 0 / 0.04);
+  --shadow-float-v: 0 2px 6px rgb(0 0 0 / 0.05), 0 24px 48px -16px rgb(17 24 39 / 0.22);
+  --shadow-lift-v: 0 1px 2px rgb(0 0 0 / 0.04), 0 14px 30px -14px rgb(17 24 39 / 0.18);
+  --ring: #1e3f32;
+  --ring-offset: #f9f8f6;
+  --brand: #1e3f32;
+  --brand-hover: #163026;
+  --on-brand: #ffffff;
+  --star: #c88a36;
+  --select-bg: #d1e5dc;
+  --select-fg: #111827;
+}
+
+html[data-rail="pinned"] {
+  --rail-offset: var(--rail-open);
+}
+
+/* ---- Dark mode: ink canvas, cream text, same orange accent -------------
+   Contrast on --card #1A1917: ink 14.9:1, ink-muted 9.6:1, ink-subtle 5.9:1,
+   accent 4.5:1, accent-ink 6.6:1. */
+html[data-theme="dark"] {
+
+
+
+
+
+
+
+
+  --scrim: rgb(0 0 0 / 0.6);
+
+  --shadow-card-v: 0 1px 0 rgb(0 0 0 / 0.25);
+  --shadow-float-v: 0 2px 6px rgb(0 0 0 / 0.3), 0 24px 48px -16px rgb(0 0 0 / 0.6);
+  --shadow-lift-v: 0 2px 4px rgb(0 0 0 / 0.3), 0 16px 32px -12px rgb(0 0 0 / 0.5);
+  --shadow-rail-v: 0 0 44px -4px rgb(0 0 0 / 0.75);
+
+  --ghost: color-mix(in oklab, var(--ink) 6%, var(--sand));
+
+  color-scheme: dark;
+  --sand: #121413;
+  --sand-deep: #232725;
+  --card: #1c1f1d;
+  --line: #2b302d;
+  --line-strong: #3f4642;
+  --ink: #f3f4f6;
+  --ink-muted: #c7ccc9;
+  --ink-subtle: #9aa29e;
+  --terracotta: #7dbfa2;
+  --terracotta-ink: #8fcdb1;
+  --terracotta-soft: rgb(46 90 71 / 0.28);
+  --on-terracotta: #0f1c17;
+  --emerald: #2e5a47;
+  --emerald-soft: rgb(46 90 71 / 0.28);
+  --on-emerald: #ffffff;
+  --cat-food: #7dbfa2;
+  --cat-farms: #a9c4b8;
+  --cat-crafts: #f3f4f6;
+  --cat-garages: #9aa29e;
+  --cat-guides: #8fcdb1;
+  --dusk: #0c0e0d;
+  --dusk-2: #1c1f1d;
+  --glass-bg: rgb(12 14 13 / 0.94);
+  --glass-line: rgb(255 255 255 / 0.1);
+  --glass-fg: #f3f4f6;
+  --glass-muted: rgb(243 244 246 / 0.7);
+  --glass-hover: rgb(255 255 255 / 0.08);
+  --panel-bg: rgb(28 31 29 / 0.96);
+  --knob: #f3f4f6;
+  --sheen: rgb(255 255 255 / 0.07);
+  --shimmer: rgb(255 255 255 / 0.05);
+  --ring: #7dbfa2;
+  --ring-offset: #121413;
+  --brand: #2e5a47;
+  --brand-hover: #376b55;
+  --on-brand: #ffffff;
+  --select-bg: #2e5a47;
+  --select-fg: #f3f4f6;
+}
+
+/* ---- Sunlight High-Contrast ------------------------------------------- */
+html[data-contrast="high"] {
+  --sand: #ffffff;
+  --sand-deep: #ffffff;
+  --card: #ffffff;
+  --line: #000000;
+  --line-strong: #000000;
+  --ink: #000000;
+  --ink-muted: #000000;
+  --ink-subtle: #000000;
+  --terracotta-soft: #ffffff;
+  --emerald: #000000;
+  --emerald-soft: #ffffff;
+  --on-emerald: #ffffff;
+  --cat-farms: #000000;
+  --cat-crafts: #000000;
+  --cat-garages: #000000;
+  --glass-bg: #000000;
+  --glass-line: #ffffff;
+  --glass-fg: #ffffff;
+  --glass-muted: #ffffff;
+  --glass-hover: rgb(255 255 255 / 0.16);
+  --glass-blur: 0px;
+  --panel-bg: #ffffff;
+  --scrim: rgb(0 0 0 / 0.6);
+  --knob: #ffffff;
+  --sheen: transparent;
+  --shimmer: transparent;
+  --shadow-card-v: none;
+  --shadow-float-v: none;
+  --shadow-lift-v: none;
+  --shadow-rail-v: none;
+  --bw: 2px;
+  --ring: #000000;
+  --ring-offset: #ffffff;
+  --ghost: transparent;
+  --terracotta: #0f2a20;
+  --terracotta-ink: #0f2a20;
+  --on-terracotta: #ffffff;
+  --cat-food: #0f2a20;
+  --cat-guides: #0f2a20;
+  --brand: #000000;
+  --brand-hover: #0f2a20;
+  --on-brand: #ffffff;
+  --star: #000000;
+}
+
+html[data-theme="dark"][data-contrast="high"] {
+  --sand: #000000;
+  --sand-deep: #000000;
+  --card: #000000;
+  --line: #ffffff;
+  --line-strong: #ffffff;
+  --ink: #ffffff;
+  --ink-muted: #ffffff;
+  --ink-subtle: #ffffff;
+  --terracotta-soft: #000000;
+  --emerald: #ffffff;
+  --emerald-soft: #000000;
+  --on-emerald: #000000;
+  --cat-farms: #ffffff;
+  --cat-crafts: #ffffff;
+  --cat-garages: #ffffff;
+  --dusk: #000000;
+  --dusk-2: #000000;
+  --glass-bg: #000000;
+  --glass-line: #ffffff;
+  --glass-fg: #ffffff;
+  --glass-muted: #ffffff;
+  --glass-hover: rgb(255 255 255 / 0.18);
+  --panel-bg: #000000;
+  --scrim: rgb(0 0 0 / 0.75);
+  --knob: #ffffff;
+  --ring: #ffffff;
+  --ring-offset: #000000;
+  --terracotta: #a8e6c9;
+  --terracotta-ink: #a8e6c9;
+  --on-terracotta: #000000;
+  --cat-food: #a8e6c9;
+  --cat-guides: #a8e6c9;
+  --brand: #ffffff;
+  --brand-hover: #a8e6c9;
+  --on-brand: #000000;
+  --star: #ffffff;
+}
+
+/* ---- Large Text --------------------------------------------------------- */
+html[data-text="large"] {
+  font-size: 120%;
+}
+
+/* ---- Tailwind theme ----------------------------------------------------- */
+@theme inline {
+  /* Body + Arabic: Readex Pro. Headings + Latin labels: Jost (Futura-like), falling back to Readex for Arabic glyphs. */
+  --font-sans: var(--font-latin), var(--font-arabic), ui-sans-serif, system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-display: var(--font-latin), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+
+  /* Canonical brand names */
+  --color-cream: var(--sand);
+  --color-cream-deep: var(--sand-deep);
+  --color-accent: var(--terracotta);
+  --color-accent-ink: var(--terracotta-ink);
+  --color-accent-soft: var(--terracotta-soft);
+  --color-on-accent: var(--on-terracotta);
+  --color-positive: var(--emerald);
+  --color-positive-soft: var(--emerald-soft);
+  --color-on-positive: var(--on-emerald);
+
+  /* Shared names (legacy + canonical) */
+  --color-sand: var(--sand);
+  --color-sand-deep: var(--sand-deep);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-ink: var(--terracotta-ink);
+  --color-terracotta-soft: var(--terracotta-soft);
+  --color-on-terracotta: var(--on-terracotta);
+  --color-emerald: var(--emerald);
+  --color-emerald-soft: var(--emerald-soft);
+  --color-on-emerald: var(--on-emerald);
+  --color-cat-food: var(--cat-food);
+  --color-cat-farms: var(--cat-farms);
+  --color-cat-crafts: var(--cat-crafts);
+  --color-cat-garages: var(--cat-garages);
+  --color-cat-guides: var(--cat-guides);
+  --color-dusk: var(--dusk);
+  --color-dusk-2: var(--dusk-2);
+  --color-glass-fg: var(--glass-fg);
+  --color-glass-muted: var(--glass-muted);
+  --color-glass-hover: var(--glass-hover);
+  --color-scrim: var(--scrim);
+  --color-knob: var(--knob);
+  --color-sheen: var(--sheen);
+
+  --radius-card: 14px;
+  --radius-panel: 24px;
+
+  --shadow-card: var(--shadow-card-v);
+  --shadow-float: var(--shadow-float-v);
+  --shadow-lift: var(--shadow-lift-v);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---- Custom utilities --------------------------------------------------- */
+
+/* Ink panel (dark surfaces). Solid black in high contrast. */
+@utility glass {
+  background-color: var(--glass-bg);
+  color: var(--glass-fg);
+  border: var(--bw) solid var(--glass-line);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
+}
+
+/* Light frosted panel (Ask Sanaa, sheets). Solid in high contrast. */
+@utility glass-light {
+  background-color: var(--panel-bg);
+  color: var(--ink);
+  border: var(--bw) solid var(--line);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+}
+
+/* Hairline border that becomes 2px black in high contrast. */
+@utility hairline {
+  border: var(--bw) solid var(--line);
+}
+
+/* Interactive target minimum (44px). Scales with Large Text. */
+@utility tap {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+}
+
+/* Keeps a 44px hit area around a smaller visual control. */
+@utility hit {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    height: max(100%, 2.75rem);
+    translate: 0 -50%;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Small uppercase label with wide tracking (section kickers, tags). Jost. */
+@utility eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Large editorial heading: Jost, tight tracking. Size it with text-*. */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+/* Text link: ink text, burnt-orange underline that thickens on hover. */
+@utility link {
+  color: var(--ink);
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in oklab, var(--terracotta) 55%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition:
+    text-decoration-color 200ms ease,
+    text-decoration-thickness 200ms ease,
+    color 200ms ease;
+  &:hover {
+    text-decoration-color: var(--terracotta);
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* Same, but no underline until hover (nav-like links). */
+@utility link-quiet {
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 200ms ease;
+  &:hover {
+    text-decoration-color: var(--terracotta);
+  }
+}
+
+/* ---- Al Sadu pattern ----------------------------------------------------
+   Derived from the zig-zag bands in the logo. The pattern is a CSS mask
+   filled with currentColor, so colour it with text-* utilities:
+     <div className="sadu sadu-band h-3 text-ink" />
+   Variants: sadu-band (two rules + zig-zag, like the logo), sadu-zigzag
+   (single zig-zag line), sadu-triangles (alternating solid triangles).
+   Height controls the scale. Prefer <SaduBand /> (components/brand/SaduBand). */
+@utility sadu {
+  background-color: currentColor;
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  -webkit-mask-size: auto 100%;
+  mask-size: auto 100%;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+@utility sadu-band {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 14'%3E%3Crect y='0' width='24' height='1.4'/%3E%3Crect y='12.6' width='24' height='1.4'/%3E%3Cpath d='M0 10.2 6 3.8 12 10.2 18 3.8 24 10.2' fill='none' stroke='black' stroke-width='1.7' stroke-linejoin='miter'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 14'%3E%3Crect y='0' width='24' height='1.4'/%3E%3Crect y='12.6' width='24' height='1.4'/%3E%3Cpath d='M0 10.2 6 3.8 12 10.2 18 3.8 24 10.2' fill='none' stroke='black' stroke-width='1.7' stroke-linejoin='miter'/%3E%3C/svg%3E");
+}
+@utility sadu-zigzag {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M0 6.6 3 1.4 6 6.6 9 1.4 12 6.6' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M0 6.6 3 1.4 6 6.6 9 1.4 12 6.6' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+@utility sadu-triangles {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M0.8 0.6h6.4L4 8.2z M8.8 9.4l3.2-7.6 3.2 7.6z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M0.8 0.6h6.4L4 8.2z M8.8 9.4l3.2-7.6 3.2 7.6z'/%3E%3C/svg%3E");
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --bar-h: 4.5rem;
+  }
+}
+
+/* ---- Base --------------------------------------------------------------- */
+@layer base {
+  html {
+    background: var(--sand);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--bar-h) + 1rem);
+  }
+
+  body {
+    background: var(--sand);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    font-weight: 600;
+  }
+  h1 {
+    letter-spacing: -0.03em;
+  }
+
+  /* Arabic never gets tracking — except Latin runs marked lang="en" (the wordmark). */
+  [dir="rtl"] h1,
+  [dir="rtl"] h2,
+  [dir="rtl"] h3,
+  [dir="rtl"] :not([lang="en"]) {
+    letter-spacing: 0 !important;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button,
+  [role="button"],
+  [role="switch"],
+  a {
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  ::selection {
+    background-color: var(--select-bg);
+    color: var(--select-fg);
+  }
+
+  /* Focus: one consistent, clearly visible burnt-orange ring. */
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 10px;
+  }
+  .glass :focus-visible,
+  .on-dark :focus-visible {
+    outline-color: var(--terracotta);
+  }
+
+  input,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+    caret-color: var(--terracotta);
+  }
+
+  ::placeholder {
+    color: var(--ink-subtle);
+    opacity: 1;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+}
+
+/* ---- High-contrast hard overrides (unlayered so they beat utilities) ---- */
+html[data-contrast="high"] .border,
+html[data-contrast="high"] .border-t,
+html[data-contrast="high"] .border-b,
+html[data-contrast="high"] .border-s,
+html[data-contrast="high"] .border-e,
+html[data-contrast="high"] .border-x,
+html[data-contrast="high"] .border-y {
+  border-color: #000;
+}
+html[data-contrast="high"] .border {
+  border-width: 2px;
+}
+html[data-contrast="high"] .border-t {
+  border-top-width: 2px;
+}
+html[data-contrast="high"] .border-b {
+  border-bottom-width: 2px;
+}
+html[data-contrast="high"] .border-s {
+  border-inline-start-width: 2px;
+}
+html[data-contrast="high"] .border-e {
+  border-inline-end-width: 2px;
+}
+html[data-contrast="high"] [class*="border-white"],
+html[data-contrast="high"] :is(.glass, .on-dark, .bg-dusk, .bg-ink) :is(.border, .border-t, .border-b, .border-s, .border-e, .border-x, .border-y) {
+  border-color: #fff;
+}
+html[data-theme="dark"][data-contrast="high"] :is(.border, .border-t, .border-b, .border-s, .border-e, .border-x, .border-y) {
+  border-color: #fff;
+}
+html[data-theme="dark"][data-contrast="high"] .paper :is(.border, .border-t, .border-b, .border-s, .border-e, .border-x, .border-y),
+html[data-theme="dark"][data-contrast="high"] .paper.border {
+  border-color: #000;
+}
+html[data-contrast="high"] * {
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+html[data-contrast="high"] *:not(.keep-blur) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html[data-contrast="high"] .glass :focus-visible {
+  outline-color: #fff;
+}
+html[data-contrast="high"] .comfort-bar {
+  background-color: var(--sand);
+}
+
+@media (min-width: 1280px) {
+  html[data-text="large"] .comfort-bar .cb-label,
+  html[data-text="large"] .comfort-bar .cb-full {
+    display: none;
+  }
+  html[data-text="large"] .comfort-bar .cb-mid {
+    display: inline;
+  }
+}
+
+/* Hide an element on small phones when Large Text is on (header space). */
+@media (max-width: 639px) {
+  html[data-text="large"] .hide-when-large-sm {
+    display: none;
+  }
+}
+/* Large Text on desktop: drop the navbar's visible "Comfort" caption. */
+html[data-text="large"] .hide-when-large {
+  display: none !important;
+}
+@media (max-width: 639px) {
+  html[data-text="large"] .hide-when-large-sm {
+    display: none !important;
+  }
+}
+/* Large Text: the navbar's rem-sized links outgrow its px breakpoints, so tighten them. */
+html[data-text="large"] header nav a {
+  padding-inline: 0.35rem;
+}
+
+/* ---- Skeleton shimmer --------------------------------------------------- */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--sand-deep);
+  border-radius: 12px;
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent 0%, var(--shimmer) 50%, transparent 100%);
+  animation: shimmer 1.4s var(--ease-out-expo) infinite;
+}
+[dir="rtl"] .skeleton::after {
+  animation-name: shimmer-rtl;
+}
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes shimmer-rtl {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+html[data-contrast="high"] .skeleton {
+  background: #fff;
+  border: 2px dashed #000;
+}
+html[data-contrast="high"] .skeleton::after {
+  display: none;
+}
+html[data-theme="dark"][data-contrast="high"] .skeleton {
+  background: #000;
+  border-color: #fff;
+}
+
+/* ---- Paper surfaces -----------------------------------------------------
+   Printed things (the seller's QR counter card) stay light in dark mode on
+   purpose: QR codes must be dark-on-light to scan. */
+html[data-theme="dark"] .paper {
+  color-scheme: light;
+  --sand: #f9f8f6;
+  --sand-deep: #f2f4f3;
+  --card: #ffffff;
+  --line: #e4e4e7;
+  --line-strong: #cfd5d2;
+  --ink: #111827;
+  --ink-muted: #374151;
+  --ink-subtle: #6b7280;
+  --terracotta: #1e3f32;
+  --terracotta-ink: #1e3f32;
+  --ring: #1e3f32;
+  --brand: #1e3f32;
+  --on-brand: #ffffff;
+}
+html[data-theme="dark"][data-contrast="high"] .paper {
+  --sand: #ffffff;
+  --sand-deep: #ffffff;
+  --card: #ffffff;
+  --line: #000000;
+  --line-strong: #000000;
+  --ink: #000000;
+  --ink-muted: #000000;
+  --ink-subtle: #000000;
+  --terracotta: #0f2a20;
+}
+
+/* ---- Theme switch animation (View Transitions; see lib/prefs) ----------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 2;
+}
+html.theme-fading,
+html.theme-fading *,
+html.theme-fading *::before,
+html.theme-fading *::after {
+  transition:
+    background-color 450ms ease,
+    border-color 450ms ease,
+    color 450ms ease,
+    fill 450ms ease,
+    stroke 450ms ease,
+    box-shadow 450ms ease !important;
+}
+
+/* ---- Sidebar rail (parked component; kept so it still renders) ---------- */
+.rail {
+  border-width: 0;
+  border-inline-end-width: var(--bw);
+  width: var(--rail-w);
+  transition:
+    width 300ms cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 300ms ease;
+}
+.rail[data-open],
+html[data-rail="pinned"] .rail {
+  width: var(--rail-open);
+}
+.rail-label {
+  opacity: 0;
+  pointer-events: none;
+}
+.rail[data-open] .rail-label,
+html[data-rail="pinned"] .rail .rail-label {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ---- Intro cover -------------------------------------------------------
+   Painted before hydration when the intro will play (set by the inline
+   head script), so the app never flashes before the animation starts.
+   Same colour as the intro's first frame (the canvas). */
+html[data-intro="play"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  background: var(--sand);
+}
+
+/* ---- Reduced motion ----------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .skeleton::after {
+    display: none;
+  }
+}
+
+/* ---- Brand fills (unlayered so they beat utilities) ----------------------
+   Solid "ink" fills are the brand's Deep Oasis Emerald: primary buttons,
+   active segmented pills, solid tags. Text on them is always --on-brand. */
+.bg-ink,
+.hover\:bg-ink:hover {
+  background-color: var(--brand);
+}
+.bg-ink,
+.bg-ink :is(.text-cream, .text-sand, .text-card) {
+  color: var(--on-brand);
+}
+/* Warm gold is reserved for rating stars. */
+.lucide-star {
+  color: var(--star);
+}
+/* Prices, distances and counts line up. */
+.tabular,
+[class*="tabular"] {
+  font-variant-numeric: tabular-nums;
+}
+/* "Cream" text only ever sits on a brand or dark fill, so it is always the
+   on-brand colour (white), in light and dark alike. */
+.text-cream,
+.text-sand,
+.hover\:text-cream:hover,
+.hover\:text-sand:hover {
+  color: var(--on-brand);
+}
