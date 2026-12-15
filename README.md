@@ -25,6 +25,45 @@
   <img alt="Arabic and English" src="https://img.shields.io/badge/العربية_·_English-RTL-2f7d5b">
 </p>
 
+## The idea
+
+Al Dhafra is the largest region of Abu Dhabi and one of its quietest online. The
+Sidr honey, the dates, the sadu weaving, the home-cooked machboos, the desert
+camps and the family farms are all there, but most of the people behind them
+have no website, no shop page and no time to fill in forms in a second language.
+Visitors drive through on the way to Liwa and never find them.
+
+**Sanaa Al Dhafra closes that gap with one sentence.** A seller taps the
+microphone and says, in their own Arabic, what they make and what it costs.
+Sanaa writes a clean listing in Arabic *and* English, picks out the town and
+the price, and puts it in front of buyers who can reach them directly on
+WhatsApp. No forms, no app to download, no middleman taking a cut.
+
+## Who it's for
+
+| | Who | What they get |
+| --- | --- | --- |
+| 🍯 | **Farmers and producers** (honey, dates, camel milk) | A shop window without building a shop. Speak once, be found in two languages. |
+| 🧵 | **Home kitchens and craft makers** (sadu, talli, bakhoor, luqaimat) | A way to sell from home, including for sellers who are more comfortable speaking than typing. |
+| ⛺ | **Hosts** (desert camps, farm visits, majlis dining, guides) | Bookings from visitors who are already planning a route past their door. |
+| 🚙 | **Visitors and road-trippers** | Real local places instead of the same five hotels, and a route built around their car, their time and their interests. |
+| 👨‍👩‍👧 | **Families, elders and People of Determination** | Large text, sunlight contrast, read-aloud and an accessibility filter built in from the first screen, not bolted on. |
+| 🏛️ | **The region** | Spending that stays local and spreads across all six towns instead of pooling in one. |
+
+## Why it stands out
+
+- **Voice first, Arabic first.** The listing flow was designed for someone who has never filled in an online form. A recorded Arabic voice guide talks them through every step.
+- **Bilingual by default.** Every listing exists in Arabic and English from the moment it is published, with a proper right-to-left layout rather than a translated afterthought.
+- **Honest by design.** Listed businesses are real, each with a link to its public source. WhatsApp buttons appear only where the business publishes a number. Illustrative photos are labelled as illustrative.
+- **Built for the phone in your hand.** Bottom tabs, a side menu and a big buy-or-sell welcome make it feel like an app, with nothing to install.
+- **Community track, community shaped.** Built for the hackathon's *Track 2: Community*, with the aim of putting real Al Dhafra sellers in front of real buyers.
+
+## Where it's going
+
+- Listing by sending a WhatsApp message to Sanaa, with no website visit at all.
+- A permanent database so every live listing stays.
+- More towns, more sellers, and seller-owned photos in place of illustrative ones.
+
 ## What it does
 
 | | |
