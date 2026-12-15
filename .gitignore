@@ -47,3 +47,6 @@ next-env.d.ts
 demo-video/node_modules/
 demo-video/out/
 brag-output/work/
+demo-video/
+brag-output/
+public/scenes/

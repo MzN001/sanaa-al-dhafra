@@ -25,6 +25,12 @@
   <img alt="Arabic and English" src="https://img.shields.io/badge/العربية_·_English-RTL-2f7d5b">
 </p>
 
+## Demo video
+
+[![Watch the Sanaa Al Dhafra demo video](docs/demo-video.jpg)](docs/sanaa-al-dhafra-demo.mp4)
+
+A two-minute walkthrough: [watch the demo video](docs/sanaa-al-dhafra-demo.mp4) (opens in GitHub's player; use "View raw" to download).
+
 ## The idea
 
 Al Dhafra is the largest region of Abu Dhabi and one of its quietest online. The
