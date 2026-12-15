@@ -1,0 +1,346 @@
+{
+  "fps": 30,
+  "engine": "edge",
+  "total": 3200,
+  "beats": [
+    {
+      "id": "t1",
+      "kind": "title",
+      "text": "Every December, Liwa Festival fills the desert. Then the visitors drive home.",
+      "file": "walk/t1.mp3",
+      "from": 20,
+      "frames": 188,
+      "show": 12
+    },
+    {
+      "id": "t2",
+      "kind": "title",
+      "text": "Sanaa Al Dhafra gives local sellers and those visitors one place to meet.",
+      "file": "walk/t2.mp3",
+      "from": 217,
+      "frames": 144,
+      "show": 209
+    },
+    {
+      "id": "a1",
+      "step": "1 · Open it from a QR code",
+      "screen": "home-welcome",
+      "rect": [
+        320,
+        874,
+        1280,
+        184
+      ],
+      "label": "Opens in the phone's browser: no app",
+      "labelBelow": false,
+      "text": "A visitor scans a QR code on a shop wall. The site opens in the phone's browser, with nothing to download.",
+      "file": "walk/a1.mp3",
+      "from": 380,
+      "frames": 222,
+      "show": 372
+    },
+    {
+      "id": "b1",
+      "step": "2 · Comfortable for everyone",
+      "screen": "home",
+      "rect": [
+        600,
+        2,
+        1150,
+        70
+      ],
+      "label": "The comfort bar, on every page",
+      "labelBelow": true,
+      "text": "Every page has a comfort bar.",
+      "file": "walk/b1.mp3",
+      "from": 621,
+      "frames": 72,
+      "show": 613
+    },
+    {
+      "id": "b2",
+      "step": "2 · Comfortable for everyone",
+      "screen": "home-large-text",
+      "rect": [
+        190,
+        390,
+        740,
+        300
+      ],
+      "label": "Large text switched on",
+      "text": "Larger text, for older eyes.",
+      "file": "walk/b2.mp3",
+      "from": 702,
+      "frames": 79,
+      "show": 694
+    },
+    {
+      "id": "b3",
+      "step": "2 · Comfortable for everyone",
+      "screen": "home-contrast",
+      "rect": [
+        186,
+        320,
+        860,
+        190
+      ],
+      "label": "Sunlight contrast switched on",
+      "text": "A high-contrast mode, for bright sunlight.",
+      "file": "walk/b3.mp3",
+      "from": 790,
+      "frames": 98,
+      "show": 782
+    },
+    {
+      "id": "b4",
+      "step": "2 · Comfortable for everyone",
+      "screen": "home-arabic",
+      "rect": [
+        1050,
+        316,
+        710,
+        190
+      ],
+      "label": "The same page in Arabic",
+      "text": "And the whole site in Arabic.",
+      "file": "walk/b4.mp3",
+      "from": 897,
+      "frames": 66,
+      "show": 889
+    },
+    {
+      "id": "c1",
+      "step": "3 · A seller says what they sell",
+      "screen": "voice",
+      "rect": [
+        510,
+        612,
+        900,
+        112
+      ],
+      "label": "Speak, or type instead",
+      "text": "Sellers do not fill in forms. They tap the microphone, or they type.",
+      "file": "walk/c1.mp3",
+      "from": 982,
+      "frames": 144,
+      "show": 974
+    },
+    {
+      "id": "c2",
+      "step": "3 · A seller says what they sell",
+      "screen": "voice-typed",
+      "rect": [
+        544,
+        444,
+        832,
+        308
+      ],
+      "label": "One sentence, in the seller's own words",
+      "lang": "ar",
+      "text": "عسل سدر طبيعي من ليوا وتمور خلاص، السعر تسعون درهماً.",
+      "sub": "\"Natural sidr honey from Liwa and Khalas dates, ninety dirhams.\"",
+      "file": "walk/c2.mp3",
+      "from": 1135,
+      "frames": 178,
+      "show": 1127
+    },
+    {
+      "id": "d1",
+      "step": "4 · Sanaa writes the listing",
+      "screen": "voice-review-2",
+      "rect": [
+        660,
+        200,
+        600,
+        740
+      ],
+      "label": "The listing, written from that sentence",
+      "text": "Sanaa turns that one sentence into a listing, with a title, a price and a photo.",
+      "file": "walk/d1.mp3",
+      "from": 1332,
+      "frames": 151,
+      "show": 1324
+    },
+    {
+      "id": "d2",
+      "step": "4 · Sanaa writes the listing",
+      "screen": "voice-review-3",
+      "rect": [
+        510,
+        690,
+        900,
+        320
+      ],
+      "label": "In English and in Arabic",
+      "text": "It is written in English and in Arabic, and the seller checks it before publishing.",
+      "file": "walk/d2.mp3",
+      "from": 1492,
+      "frames": 150,
+      "show": 1484
+    },
+    {
+      "id": "e1",
+      "step": "5 · Buyers order or book",
+      "screen": "market-top",
+      "rect": [
+        186,
+        390,
+        1560,
+        140
+      ],
+      "label": "Search, town, category",
+      "text": "Buyers browse everything made, grown and hosted across Al Dhafra.",
+      "file": "walk/e1.mp3",
+      "from": 1661,
+      "frames": 152,
+      "show": 1653
+    },
+    {
+      "id": "e2",
+      "step": "5 · Buyers order or book",
+      "screen": "market",
+      "rect": [
+        200,
+        890,
+        1360,
+        80
+      ],
+      "label": "Order a product, or book an experience",
+      "text": "Products are ordered for delivery or pickup. Experiences are booked.",
+      "file": "walk/e2.mp3",
+      "from": 1822,
+      "frames": 141,
+      "show": 1814
+    },
+    {
+      "id": "e3",
+      "step": "5 · Buyers order or book",
+      "screen": "market",
+      "rect": [
+        520,
+        208,
+        1220,
+        52
+      ],
+      "label": "Made by our two real testers",
+      "labelBelow": true,
+      "text": "Listings made by our two real testers carry a Real user badge.",
+      "file": "walk/e3.mp3",
+      "from": 1972,
+      "frames": 130,
+      "show": 1964
+    },
+    {
+      "id": "f1",
+      "step": "6 · Visitors plan a trip",
+      "screen": "plan-4x4",
+      "rect": [
+        190,
+        394,
+        890,
+        460
+      ],
+      "label": "Car, time and interests",
+      "text": "Visitors choose a sedan or a four-by-four, the time they have, and what they enjoy.",
+      "file": "walk/f1.mp3",
+      "from": 2121,
+      "frames": 150,
+      "show": 2113
+    },
+    {
+      "id": "f2",
+      "step": "6 · Visitors plan a trip",
+      "screen": "plan-result",
+      "rect": [
+        210,
+        500,
+        850,
+        580
+      ],
+      "label": "A route of real local places",
+      "text": "Sanaa suggests a route between real local places.",
+      "file": "walk/f2.mp3",
+      "from": 2280,
+      "frames": 106,
+      "show": 2272
+    },
+    {
+      "id": "f3",
+      "step": "6 · Visitors plan a trip",
+      "screen": "explore",
+      "rect": [
+        190,
+        290,
+        1004,
+        770
+      ],
+      "label": "The towns of Al Dhafra",
+      "text": "And every place is on the map, across the towns of Al Dhafra.",
+      "file": "walk/f3.mp3",
+      "from": 2395,
+      "frames": 132,
+      "show": 2387
+    },
+    {
+      "id": "g1",
+      "step": "7 · A hub for sellers",
+      "screen": "hub",
+      "rect": [
+        190,
+        360,
+        1050,
+        720
+      ],
+      "label": "Set up a shop in about a minute",
+      "text": "Sellers set up their shop in the Pro Seller Hub, in about a minute.",
+      "file": "walk/g1.mp3",
+      "from": 2546,
+      "frames": 129,
+      "show": 2538
+    },
+    {
+      "id": "h1",
+      "step": "8 · A reason to come back",
+      "screen": "passport",
+      "rect": [
+        190,
+        360,
+        1540,
+        484
+      ],
+      "label": "One stamp for each town",
+      "text": "Visitors collect a passport stamp in each of six towns.",
+      "file": "walk/h1.mp3",
+      "from": 2694,
+      "frames": 115,
+      "show": 2686
+    },
+    {
+      "id": "h2",
+      "step": "8 · A reason to come back",
+      "screen": "passport-offseason",
+      "rect": [
+        186,
+        144,
+        1548,
+        600
+      ],
+      "label": "An off-season return offer",
+      "labelBelow": true,
+      "text": "And off-season offers bring them back, after the festival is over.",
+      "file": "walk/h2.mp3",
+      "from": 2818,
+      "frames": 137,
+      "show": 2810
+    },
+    {
+      "id": "z1",
+      "kind": "end",
+      "text": "Sanaa Al Dhafra. From visitors, to lasting opportunity.",
+      "file": "walk/z1.mp3",
+      "from": 2974,
+      "frames": 136,
+      "show": 2966
+    }
+  ]
+}

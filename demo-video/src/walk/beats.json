@@ -1,0 +1,35 @@
+{
+  "edgeVoice": "en-US-BrianMultilingualNeural",
+  "beats": [
+    { "id": "t1", "kind": "title", "text": "Every December, Liwa Festival fills the desert. Then the visitors drive home." },
+    { "id": "t2", "kind": "title", "text": "Sanaa Al Dhafra gives local sellers and those visitors one place to meet." },
+
+    { "id": "a1", "step": "1 · Open it from a QR code", "screen": "home-welcome", "rect": [320, 874, 1280, 184], "label": "Opens in the phone's browser: no app", "labelBelow": false, "text": "A visitor scans a QR code on a shop wall. The site opens in the phone's browser, with nothing to download." },
+
+    { "id": "b1", "step": "2 · Comfortable for everyone", "screen": "home", "rect": [600, 2, 1150, 70], "label": "The comfort bar, on every page", "labelBelow": true, "text": "Every page has a comfort bar." },
+    { "id": "b2", "step": "2 · Comfortable for everyone", "screen": "home-large-text", "rect": [190, 390, 740, 300], "label": "Large text switched on", "text": "Larger text, for older eyes." },
+    { "id": "b3", "step": "2 · Comfortable for everyone", "screen": "home-contrast", "rect": [186, 320, 860, 190], "label": "Sunlight contrast switched on", "text": "A high-contrast mode, for bright sunlight." },
+    { "id": "b4", "step": "2 · Comfortable for everyone", "screen": "home-arabic", "rect": [1050, 316, 710, 190], "label": "The same page in Arabic", "text": "And the whole site in Arabic." },
+
+    { "id": "c1", "step": "3 · A seller says what they sell", "screen": "voice", "rect": [510, 612, 900, 112], "label": "Speak, or type instead", "text": "Sellers do not fill in forms. They tap the microphone, or they type." },
+    { "id": "c2", "step": "3 · A seller says what they sell", "screen": "voice-typed", "rect": [544, 444, 832, 308], "label": "One sentence, in the seller's own words", "lang": "ar", "text": "عسل سدر طبيعي من ليوا وتمور خلاص، السعر تسعون درهماً.", "sub": "\"Natural sidr honey from Liwa and Khalas dates, ninety dirhams.\"" },
+
+    { "id": "d1", "step": "4 · Sanaa writes the listing", "screen": "voice-review-2", "rect": [660, 200, 600, 740], "label": "The listing, written from that sentence", "text": "Sanaa turns that one sentence into a listing, with a title, a price and a photo." },
+    { "id": "d2", "step": "4 · Sanaa writes the listing", "screen": "voice-review-3", "rect": [510, 690, 900, 320], "label": "In English and in Arabic", "text": "It is written in English and in Arabic, and the seller checks it before publishing." },
+
+    { "id": "e1", "step": "5 · Buyers order or book", "screen": "market-top", "rect": [186, 390, 1560, 140], "label": "Search, town, category", "text": "Buyers browse everything made, grown and hosted across Al Dhafra." },
+    { "id": "e2", "step": "5 · Buyers order or book", "screen": "market", "rect": [200, 890, 1360, 80], "label": "Order a product, or book an experience", "text": "Products are ordered for delivery or pickup. Experiences are booked." },
+    { "id": "e3", "step": "5 · Buyers order or book", "screen": "market", "rect": [520, 208, 1220, 52], "label": "Made by our two real testers", "labelBelow": true, "text": "Listings made by our two real testers carry a Real user badge." },
+
+    { "id": "f1", "step": "6 · Visitors plan a trip", "screen": "plan-4x4", "rect": [190, 394, 890, 460], "label": "Car, time and interests", "text": "Visitors choose a sedan or a four-by-four, the time they have, and what they enjoy." },
+    { "id": "f2", "step": "6 · Visitors plan a trip", "screen": "plan-result", "rect": [210, 500, 850, 580], "label": "A route of real local places", "text": "Sanaa suggests a route between real local places." },
+    { "id": "f3", "step": "6 · Visitors plan a trip", "screen": "explore", "rect": [190, 290, 1004, 770], "label": "The towns of Al Dhafra", "text": "And every place is on the map, across the towns of Al Dhafra." },
+
+    { "id": "g1", "step": "7 · A hub for sellers", "screen": "hub", "rect": [190, 360, 1050, 720], "label": "Set up a shop in about a minute", "text": "Sellers set up their shop in the Pro Seller Hub, in about a minute." },
+
+    { "id": "h1", "step": "8 · A reason to come back", "screen": "passport", "rect": [190, 360, 1540, 484], "label": "One stamp for each town", "text": "Visitors collect a passport stamp in each of six towns." },
+    { "id": "h2", "step": "8 · A reason to come back", "screen": "passport-offseason", "rect": [186, 144, 1548, 600], "label": "An off-season return offer", "labelBelow": true, "text": "And off-season offers bring them back, after the festival is over." },
+
+    { "id": "z1", "kind": "end", "text": "Sanaa Al Dhafra. From visitors, to lasting opportunity." }
+  ]
+}

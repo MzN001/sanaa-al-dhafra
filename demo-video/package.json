@@ -12,7 +12,9 @@
     "screens:phone": "node scripts/capture-phone.mjs",
     "brag:voice": "node scripts/brag-voice.mjs",
     "brag:music": "node scripts/brag-music.mjs",
-    "brag:render": "remotion render src/index.ts Brag ../brag-output/brag.mp4"
+    "brag:render": "remotion render src/index.ts Brag ../brag-output/brag.mp4",
+    "walk:voice": "node scripts/walk-voice.mjs",
+    "walk:render": "remotion render src/index.ts Walk ../brag-output/sanaa-walkthrough.mp4"
   },
   "dependencies": {
     "@remotion/bundler": "^4.0.550",

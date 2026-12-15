@@ -64,3 +64,14 @@ npm run brag:voice    # record the narration (Edge online TTS, Brian multilingua
 npm run brag:music    # build the beat-snapped timeline and compose the music
 npm run brag:render   # render to ../brag-output/brag.mp4
 ```
+
+## Step-by-step walkthrough (Walk)
+
+The `Walk` composition shows the real site full screen in eight numbered steps, with an orange box and label on the part being explained. Steps, screens, highlight boxes and narration are all in `src/walk/beats.json`.
+
+```bash
+npm run walk:voice    # record the narration, one clip per sentence
+npm run walk:render   # render to ../brag-output/sanaa-walkthrough.mp4
+```
+
+Voice: ElevenLabs is used when a key is available, otherwise the free Edge voice. Set `ELEVENLABS_API_KEY`, or save the key as the only line of `demo-video/.elevenlabs-key` (git-ignored). `ELEVENLABS_VOICE` picks a different voice id.
