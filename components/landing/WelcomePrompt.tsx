@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Compass, Mic, ShoppingBag, X } from "lucide-react";
+import { Compass, Mic, X } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { SanaaMark } from "@/components/SanaaLogo";
@@ -29,13 +29,10 @@ const TEXT = {
   visit: { en: "I'm visiting", ar: "أنا زائر" },
   dismiss: { en: "Just looking", ar: "أتصفّح فقط" },
   // Phone popup
-  phoneQuestion: { en: "Are you buying or selling?", ar: "هل تريد الشراء أم البيع؟" },
+  phoneQuestion: { en: "What would you like to do?", ar: "ماذا تريد أن تفعل؟" },
   phoneHello: { en: "Welcome to Sanaa Al Dhafra", ar: "أهلاً بك في صناعة الظفرة" },
-  buy: { en: "I want to buy", ar: "أريد أن أشتري" },
-  buyHint: { en: "Browse local products and experiences", ar: "تصفّح المنتجات والتجارب المحلية" },
-  sellShort: { en: "I want to sell", ar: "أريد أن أبيع" },
   sellHint: { en: "List by voice or by typing", ar: "أضف عرضك بالصوت أو بالكتابة" },
-  trip: { en: "Plan a trip instead", ar: "أو خطّط لرحلة" },
+  visitHint: { en: "Plan a trip around local places", ar: "خطّط لرحلة بين الأماكن المحلية" },
 } as const;
 
 /** Phones get the big popup; wider screens keep the slim bar. */
@@ -160,23 +157,17 @@ export function WelcomePrompt() {
                 </div>
               </div>
               <div className="mt-5 flex flex-col gap-3">
-                <BigChoice href="/marketplace/" icon={ShoppingBag} pair={TEXT.buy} hint={TEXT.buyHint} order={order} onPick={close} />
-                <BigChoice href="/voice-sell/" icon={Mic} pair={TEXT.sellShort} hint={TEXT.sellHint} order={order} primary onPick={close} />
+                <BigChoice href="/voice-sell/" icon={Mic} pair={TEXT.sell} hint={TEXT.sellHint} order={order} primary onPick={close} />
+                <BigChoice href="/plan/" icon={Compass} pair={TEXT.visit} hint={TEXT.visitHint} order={order} onPick={close} />
               </div>
-              <div className="mt-3 flex items-center justify-between gap-2">
-                <Link
-                  href="/plan/"
-                  onClick={close}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full px-2 text-[0.9375rem] font-medium text-accent-ink underline-offset-4 hover:underline"
-                >
-                  <Compass aria-hidden className="size-[1.125rem]" />
-                  <span lang={order[0]} dir={order[0] === "ar" ? "rtl" : "ltr"}>
-                    {TEXT.trip[order[0]]}
-                  </span>
-                </Link>
+              <div className="mt-3 flex justify-center">
                 <button type="button" onClick={close} className="inline-flex min-h-11 items-center rounded-full px-2 text-[0.9375rem] font-medium text-ink-muted underline-offset-4 hover:underline">
                   <span lang={order[0]} dir={order[0] === "ar" ? "rtl" : "ltr"}>
                     {TEXT.dismiss[order[0]]}
+                  </span>
+                  <span aria-hidden className="mx-1.5">/</span>
+                  <span lang={order[1]} dir={order[1] === "ar" ? "rtl" : "ltr"}>
+                    {TEXT.dismiss[order[1]]}
                   </span>
                 </button>
               </div>
