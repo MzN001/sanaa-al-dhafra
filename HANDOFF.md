@@ -93,14 +93,11 @@ command, or to be added to the Vercel project, or their own Vercel project.
 
 ## Open work
 
-1. **Two real seller listings (hackathon requirement: tested with two real
-   people).** Needed from each person: display name and consent to be listed,
-   what they offer and its price in AED, town (Liwa, Madinat Zayed, Al Marfa,
-   Ghayathi, Al Sila, Delma), WhatsApp number, and one or two photos they took
-   themselves. Add them as normal orderable listings (`sample: false`, no
-   `directory` field) in `lib/store/seed.ts` so they persist, with the photos in
-   `public/photos/`. Then have each person place an order on the other's
-   listing and screenshot the WhatsApp message as proof.
+1. **User testing: done with two real people outside the team** (December
+   2026). Their three listings are in `lib/store/community-data.ts`
+   (`sample: false`, illustrative photos, labelled) and the write-up is in
+   `TESTING.md`. Still worth doing: record device, time taken and the
+   testers' own words, and swap in their own photos if they send any.
 2. **Not yet checked after the latest design changes:** phone width, Arabic
    layout, the Explore, Voice Listing, Seller Hub and Passport pages, and
    Sunlight contrast mode.

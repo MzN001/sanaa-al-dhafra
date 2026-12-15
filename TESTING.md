@@ -32,30 +32,71 @@ stuck. Ask them to think out loud, or to send a voice note / screen recording.
 7. Open Explore Routes and tap a town on the map.
 8. What was confusing? What would make you actually use this?
 
-## Record (fill in after each test — real answers only)
+## Record
 
-### Tester 1
+Two real people outside the team tested the working core, the seller listing
+flow, in December 2026. Both agreed to have their listing and mobile number
+shown on the site. They are not named in this document. Their listings are
+live in the marketplace: https://sanaa-al-dhafra.vercel.app/marketplace/
 
-- Name / relation to team (must be outside the team):
-- Date, and how the test was run (in person / video call / live link):
-- Device and browser:
-- Task results (done alone / done with help / failed), tasks 1–7:
-- Where they got stuck:
-- Their words on task 1 and task 8:
-- Evidence (screenshot, recording or message — file name or link):
+![The testers' listings in the marketplace](docs/tester-listings.jpg)
 
-### Tester 2
+Only what was reported back to us is written here. Where something was not
+recorded, it says so rather than guessing.
 
-- Name / relation to team (must be outside the team):
-- Date, and how the test was run:
-- Device and browser:
-- Task results, tasks 1–7:
-- Where they got stuck:
-- Their words on task 1 and task 8:
-- Evidence:
+### Tester 1: seller of honey and dates, Madinat Zayed
+
+- Relation to team: outside the team.
+- What they did: made a listing themselves, **in Arabic**.
+- What they listed: honey in small boxes at 20 AED a box, and dates in small
+  boxes at 15 AED a box.
+- Photo: had no photo of their own to hand and asked for a realistic stock
+  picture to be used.
+- Result on the site: two product listings (honey, dates), each in Arabic and
+  English, with their mobile number as the contact.
+- Device, date of the session, time taken and where they got stuck: not recorded.
+- Their own words: not recorded.
+
+### Tester 2: tourism services, Liwa
+
+- Relation to team: outside the team.
+- What they did: made a listing themselves, **in English**.
+- What they listed: tourism services for visitors, starting from 79 AED.
+- Photo: same request, a realistic stock picture.
+- Result on the site: one experience listing in Arabic and English, with their
+  mobile number as the contact.
+- Device, date of the session, time taken and where they got stuck: not recorded.
+- Their own words: not recorded.
+
+### Evidence
+
+- The three live listings (link and screenshot above).
+- The listing data as stored: `lib/store/community-data.ts`.
 
 ## What we learned
 
-- Problem found → what we changed (or will change):
--
--
+These are our own conclusions from what the two testers listed and asked for.
+
+- **One seller, two products, two prices.** Tester 1 described honey and dates
+  in one go, each with its own price. A listing holds one price, so this had
+  to become two listings. *To change:* let one spoken or typed description
+  produce several listings.
+- **"Starting from" prices.** Tester 2's price is a starting price, not a fixed
+  one. The site shows a single figure per person. *To change:* a "from" option
+  on the price.
+- **Sellers often have no photo ready.** Both asked for a realistic stock
+  photo. This is the case the "Use an illustrative photo" choice was built
+  for, and both listings use it, labelled "Illustrative photo".
+- **The town was missing.** Neither report included the seller's town; we had
+  to ask afterwards. The flow already asks for a town when it cannot find one,
+  and this confirms that step is needed.
+- **Listings on the live demo do not persist.** The demo has no permanent
+  database, so the testers' listings were saved into the site's own data to
+  keep them. *To change:* a real database.
+- **Both languages were used.** One tester chose Arabic and the other English,
+  which supports keeping the two languages equal.
+
+### Still to record
+
+Next time, note for each tester the device, how long the listing took, where
+they hesitated, and a sentence in their own words.

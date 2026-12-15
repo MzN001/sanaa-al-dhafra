@@ -50,6 +50,19 @@ WhatsApp. No forms, no app to download, no middleman taking a cut.
 | 👨‍👩‍👧 | **Families, elders and People of Determination** | Large text, sunlight contrast, read-aloud and an accessibility filter built in from the first screen, not bolted on. |
 | 🏛️ | **The region** | Spending that stays local and spreads across all six towns instead of pooling in one. |
 
+## Tested by real people
+
+Two real people outside the team used the listing flow themselves, one in
+Arabic and one in English, and their listings are live in the marketplace
+today: honey and dates from Madinat Zayed, and tourism services in Liwa.
+
+<p align="center">
+  <img src="docs/tester-listings.jpg" alt="Marketplace showing the listings made by the two testers" width="100%">
+</p>
+
+What we learned from them, and what we are changing because of it, is written
+up in [TESTING.md](TESTING.md).
+
 ## Accessibility: built for elders and People of Determination
 
 Many of the people Sanaa is meant for are older sellers, people with low
@@ -106,7 +119,7 @@ remembered on the device.
 | | |
 | --- | --- |
 | 🎙️ **List by voice or by typing** | A seller says or writes one sentence, in Arabic or English. Sanaa turns it into a listing in both languages, with the town and price filled in. |
-| 🛍️ **Marketplace of real local businesses** | 25 real Al Dhafra businesses from public sources, each with its source link, a Call button, and WhatsApp only where the business publishes one. |
+| 🛍️ **Marketplace of real local businesses and sellers** | Listings from real community sellers, plus 25 real Al Dhafra businesses from public sources, each with its source link, a Call button, and WhatsApp only where the business publishes one. |
 | 🧭 **Trip planner** | Pick a vehicle, how much time you have and what you enjoy. Sanaa suggests a route between local places. |
 | 🔊 **Arabic voice guide** | Recorded Arabic narration walks sellers through every step, for people who prefer listening to reading. |
 | ♿ **Comfort controls** | Large text, sunlight contrast, read-aloud, and an accessibility and family filter on every page. |
@@ -135,7 +148,7 @@ remembered on the device.
 - Listed businesses are real and taken from public pages; their photos are illustrative, free-licence images and are labelled as such (credits in `public/photos/CREDITS.txt`).
 - The live demo has no permanent database, so listings created there can disappear.
 - Without an `ANTHROPIC_API_KEY` the AI features fall back to a simpler built-in writer.
-- User testing notes are in [TESTING.md](TESTING.md); a project handoff is in [HANDOFF.md](HANDOFF.md).
+- User testing with two real people is recorded in [TESTING.md](TESTING.md); a project handoff is in [HANDOFF.md](HANDOFF.md).
 
 ---
 
