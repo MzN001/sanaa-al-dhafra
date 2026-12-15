@@ -325,9 +325,9 @@ export function ListenStep({
           {!listening && !cannotListen && (
             <fieldset className="w-full">
               <legend className="mb-2 w-full text-center text-[1.0625rem] font-medium text-ink-muted">{s.speakIn}</legend>
-              <div className="grid grid-cols-4 gap-2 sm:gap-3">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
                 {LANGS.map((l) => (
-                  <Tile key={l.id} lang={l.lang} selected={spokenLang === l.id} onClick={() => onSpokenLang(l.id)} className="min-h-14 justify-center px-2 text-center">
+                  <Tile key={l.id} lang={l.lang} selected={spokenLang === l.id} onClick={() => onSpokenLang(l.id)} className="min-h-14 min-w-0 justify-center px-2 text-center whitespace-nowrap">
                     {l.label}
                   </Tile>
                 ))}
