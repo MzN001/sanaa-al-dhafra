@@ -1,9 +1,69 @@
-# Sanaa Al Dhafra · صناعة الظفرة
+<p align="center">
+  <img src="docs/banner.jpg" alt="Sanaa Al Dhafra: say what you sell, Sanaa writes your listing" width="100%">
+</p>
 
-A bilingual (English / Arabic, RTL) heritage marketplace for the Al Dhafra
-region of Abu Dhabi. Visitors buy local products, book experiences and plan
-routes between the six towns. Sellers list by voice and manage orders in the
-Pro Seller Hub.
+<h1 align="center">
+  <img src="docs/logo.png" alt="" width="72"><br>
+  Sanaa Al Dhafra · صناعة الظفرة
+</h1>
+
+<p align="center">
+  <b>The local marketplace and trip planner of Al Dhafra, Abu Dhabi.</b><br>
+  Farms, home kitchens, craft makers and hosts list what they sell by speaking or typing,<br>
+  in Arabic or English, and Sanaa writes the listing in both languages.
+</p>
+
+<p align="center">
+  <a href="https://sanaa-al-dhafra.vercel.app"><b>Open the live site →</b></a>
+</p>
+
+<p align="center">
+  <img alt="Next.js 15" src="https://img.shields.io/badge/Next.js-15-1e3f32">
+  <img alt="React 19" src="https://img.shields.io/badge/React-19-1e3f32">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-1e3f32">
+  <img alt="Tailwind CSS v4" src="https://img.shields.io/badge/Tailwind_CSS-v4-1e3f32">
+  <img alt="Arabic and English" src="https://img.shields.io/badge/العربية_·_English-RTL-2f7d5b">
+</p>
+
+## What it does
+
+| | |
+| --- | --- |
+| 🎙️ **List by voice or by typing** | A seller says or writes one sentence, in Arabic or English. Sanaa turns it into a listing in both languages, with the town and price filled in. |
+| 🛍️ **Marketplace of real local businesses** | 25 real Al Dhafra businesses from public sources, each with its source link, a Call button, and WhatsApp only where the business publishes one. |
+| 🧭 **Trip planner** | Pick a vehicle, how much time you have and what you enjoy. Sanaa suggests a route between local places. |
+| 🔊 **Arabic voice guide** | Recorded Arabic narration walks sellers through every step, for people who prefer listening to reading. |
+| ♿ **Comfort controls** | Large text, sunlight contrast, read-aloud, and an accessibility and family filter on every page. |
+| 📱 **Feels like an app on phones** | Bottom tab bar, slide-in side menu, and a big "buying or selling?" welcome in both languages. |
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/home.jpg" alt="Home page: seller-first hero with Sanaa's welcome bar" width="100%">
+</p>
+
+<p align="center">
+  <img src="docs/phone-welcome.jpg" alt="Phone: buying or selling welcome popup" width="31%">
+  &nbsp;
+  <img src="docs/phone-type.jpg" alt="Phone: type a listing in Arabic or English" width="31%">
+  &nbsp;
+  <img src="docs/phone-market.jpg" alt="Phone: marketplace with the bottom tab bar" width="31%">
+</p>
+
+<p align="center">
+  <img src="docs/plan.jpg" alt="Plan Your Trip page" width="100%">
+</p>
+
+## Good to know
+
+- Listed businesses are real and taken from public pages; their photos are illustrative, free-licence images and are labelled as such (credits in `public/photos/CREDITS.txt`).
+- The live demo has no permanent database, so listings created there can disappear.
+- Without an `ANTHROPIC_API_KEY` the AI features fall back to a simpler built-in writer.
+- User testing notes are in [TESTING.md](TESTING.md); a project handoff is in [HANDOFF.md](HANDOFF.md).
+
+---
+
+# For developers
 
 Next.js 15 (App Router) · TypeScript · Tailwind CSS v4 · `motion` ·
 lucide-react · lottie-web · `qrcode` · @anthropic-ai/sdk.
@@ -46,7 +106,7 @@ All internal links use trailing slashes (`trailingSlash: true`).
 From top to bottom, every page has:
 
 1. **Comfort Bar** (`components/shell/ComfortBar.tsx`). This is the persistent accessibility strip. It is 56px tall (`--comfort-h`) plus a 1px hairline, and it is **not sticky**. It holds four switches: Large Text, Sunlight High-Contrast, Read-Aloud (ar-AE / en-US) and POD & Family Filter. When the POD filter is on, a row of need chips appears below it.
-2. **TopBar**. It is `sticky top-0 z-40` and its height is `--bar-h`: 64px on phones and 72px from 1024px up. The nav links collapse into the `MenuSheet` below 1100px. Offset your own sticky elements with `top-[calc(var(--bar-h)+1rem)]`.
+2. **TopBar** (plus, under 768px, an app-style **bottom tab bar**, `components/shell/BottomTabs.tsx`). It is `sticky top-0 z-40` and its height is `--bar-h`: 64px on phones and 72px from 1024px up. The nav links collapse into the `MenuSheet` below 1100px. Offset your own sticky elements with `top-[calc(var(--bar-h)+1rem)]`.
 3. **`<main id="main">`**. It is already padded and capped at 1240px wide. The exception is `/`, which is full-bleed.
 4. **Footer**.
 
@@ -54,16 +114,12 @@ The opening animation is `components/shell/IntroReveal.tsx`. It plays once per s
 
 ## Design system
 
-- **Colours:**
-  - Cream `#F3EEE3`: the page background (`bg-sand` / `bg-cream`).
-  - Ink `#111111`: text (`text-ink`).
-  - Burnt orange `#D9541E`: the accent (`bg-accent`, `text-accent-ink` for small text).
-  - Cards are `#FBF8F2` (`bg-card`) with a hairline `#E0D8C8` (`border-line`).
-  - The dark theme uses an ink canvas with `#1A1917` cards. High-contrast and Large Text are applied as `html` data attributes.
-- **Rules:**
-  - Ink text on an orange fill. Orange *text* only at large sizes; use `text-accent-ink` for small text.
-  - Never use colour alone to convey meaning.
-- **Fonts:** Jost (`font-display`) for the wordmark and headings; Readex Pro (`font-sans`) for body text and Arabic.
+- **Colours** (tokens in `app/globals.css`; some token names are historical):
+  - Page background: soft green-white `#E3EDE5` (`bg-sand`).
+  - Brand: deep green `#1E3F32` (`--brand`); the accent tokens (`bg-accent`, `text-accent-ink`) are emerald.
+  - A dark theme, Sunlight High-Contrast and Large Text are applied as `html` data attributes.
+- **Rule:** never use colour alone to convey meaning.
+- **Fonts:** Plus Jakarta Sans for Latin text; IBM Plex Sans Arabic for Arabic.
 - **Utilities:** `eyebrow`, `display`, `link`, `link-quiet`, `hairline`, `tabular`, `sadu sadu-band|sadu-zigzag|sadu-triangles`.
 - **Brand components:**
   - `components/SanaaLogo.tsx`: `<SanaaMark>`, `<SanaaLogo>`, `emblemSvgString()`.
@@ -79,7 +135,8 @@ The opening animation is `components/shell/IntroReveal.tsx`. It plays once per s
 | File | Contents |
 | --- | --- |
 | `lib/store/types.ts` | Listing, Seller, Order, Booking, PassInfo, ReturnAlert, ImpactSnapshot |
-| `lib/store/seed.ts` | 39 sample listings (the 28 legacy hosts plus 11 products), sellers, orders and bookings. All are `sample: true` |
+| `lib/store/directory-data.ts` | 25 real Al Dhafra businesses from public sources, each with its source link |
+| `lib/store/seed.ts` | Seeds the store: the real directory plus sample records (samples are hidden, see `lib/store/visibility.ts`) |
 | `lib/store/engine.ts` | Pure validators, mutations and `computeImpact`, shared by the server and local mode |
 | `lib/store/server.ts` | JSON-file store (`.data/store.json`) with atomic writes, a mutex and photo files |
 | `lib/store/client.tsx` | `StoreProvider` plus hooks |
