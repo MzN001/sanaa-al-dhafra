@@ -116,3 +116,10 @@ export function communityListings(): Listing[] {
     } satisfies Listing;
   });
 }
+
+const COMMUNITY_SELLER_IDS = new Set(SELLERS.map((s) => s.id));
+
+/** True for listings made by the real people who tested the listing flow. */
+export function isCommunityListing(l: Pick<Listing, "sellerId">): boolean {
+  return COMMUNITY_SELLER_IDS.has(l.sellerId);
+}

@@ -1,6 +1,6 @@
 "use client";
 
-import { CarFront, Check, Mountain } from "lucide-react";
+import { BadgeCheck, CarFront, Check, Mountain } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useT } from "@/lib/i18n";
 import type { ListingKind } from "@/lib/store/types";
@@ -34,6 +34,20 @@ export function PublicTag({ className }: { className?: string }) {
       className={cn("eyebrow inline-flex h-6 items-center rounded-full border border-accent/50 bg-accent-soft px-2 !text-[0.625rem] text-accent-ink", className)}
     >
       {locale === "ar" ? "منشأة حقيقية" : "Real business"}
+    </span>
+  );
+}
+
+/** Marks a listing made by a real person outside the team during user testing. */
+export function RealUserTag({ className }: { className?: string }) {
+  const { locale } = useT();
+  return (
+    <span
+      title={locale === "ar" ? "أضافه شخص حقيقي من خارج الفريق أثناء اختبار الموقع" : "Listed by a real person outside the team during user testing"}
+      className={cn("eyebrow inline-flex h-6 items-center gap-1 rounded-full border border-accent/50 bg-accent-soft px-2 !text-[0.625rem] text-accent-ink", className)}
+    >
+      <BadgeCheck aria-hidden className="size-3.5" strokeWidth={2.2} />
+      {locale === "ar" ? "مستخدم حقيقي" : "Real user"}
     </span>
   );
 }

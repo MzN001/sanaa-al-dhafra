@@ -7,7 +7,8 @@ import { useEffect, useState } from "react";
 import { getStop, getTown } from "@/data/aldhafra";
 import { PodBadges } from "@/components/hosts/PodBadges";
 import { CategoryArt } from "@/components/market/CategoryArt";
-import { KindTag, PublicTag, SampleTag, VehicleBadge } from "@/components/market/Tags";
+import { KindTag, PublicTag, RealUserTag, SampleTag, VehicleBadge } from "@/components/market/Tags";
+import { isCommunityListing } from "@/lib/store/community-data";
 import { formatPhone } from "@/lib/links";
 import { listingUrl, whatsappShareMessage } from "@/components/market/whatsapp";
 import { copyText } from "@/components/passport/ReturnAlertList";
@@ -84,6 +85,7 @@ export function ListingDetailSheet({ listing, open, onClose, onAction }: { listi
       <div className="mt-5 flex flex-wrap items-center gap-2">
         {listing.directory ? <PublicTag /> : <KindTag kind={listing.kind} />}
         {listing.sample && <SampleTag />}
+        {isCommunityListing(listing) && <RealUserTag />}
         <span className="eyebrow ms-1 text-ink-muted">{l(cat.name)}</span>
         <span className="ms-auto">
           <SpeakButton text={speech} size="icon" />

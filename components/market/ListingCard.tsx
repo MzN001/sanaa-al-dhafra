@@ -5,7 +5,8 @@ import type { MouseEvent, ReactNode, Ref } from "react";
 import { getStop, getTown } from "@/data/aldhafra";
 import { PodBadges } from "@/components/hosts/PodBadges";
 import { CategoryArt } from "@/components/market/CategoryArt";
-import { KindTag, PublicTag, SampleTag, VehicleBadge } from "@/components/market/Tags";
+import { KindTag, PublicTag, RealUserTag, SampleTag, VehicleBadge } from "@/components/market/Tags";
+import { isCommunityListing } from "@/lib/store/community-data";
 import { Button } from "@/components/ui/Button";
 import { SpeakButton } from "@/components/ui/SpeakButton";
 import { cn } from "@/lib/cn";
@@ -114,6 +115,7 @@ export function ListingCard({
         <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
           {dir ? <PublicTag className="border-transparent bg-card" /> : <KindTag kind={l.kind} tone="solid" />}
           {l.sample && <SampleTag className="border-cream/70 bg-cream/90 text-ink" />}
+          {isCommunityListing(l) && <RealUserTag className="border-transparent bg-card" />}
         </div>
       )}
     </div>
@@ -178,6 +180,7 @@ export function ListingCard({
           <div className="flex items-center gap-2">
             {dir ? <PublicTag /> : <KindTag kind={l.kind} />}
             {l.sample && <SampleTag />}
+            {isCommunityListing(l) && <RealUserTag />}
           </div>
         )}
         <div className="flex items-start gap-2">
