@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { Callout, IllustrationTag, PhoneDive, Ring, Shots, Subtitles, arText, glass, prog } from "./parts";
+import { Callout, ClipFrame, PhoneDive, Ring, Shots, Subtitles, arText, glass, pingPong, prog } from "./parts";
 import type { Shot } from "./parts";
 import { C, FONT, FONT_AR, H, T, W, sec } from "./theme";
 import voiceover from "./voiceover.json";
@@ -8,104 +8,36 @@ import voiceover from "./voiceover.json";
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const inOut = Easing.bezier(0.65, 0, 0.35, 1);
 
-const SCENE_QR = "scenes/liwa-qr-scan.jpg";
-const SCENE_SHOP = "scenes/heritage-shopkeeper.jpg";
 /** Where the phone is in each illustration (0–1 of the frame). */
-const PHONE_QR = { x: 0.575, y: 0.45 };
 const PHONE_SHOP = { x: 0.556, y: 0.47 };
 
 /* ------------------------------------------------------------------ */
 /* Scene 1 — Liwa Festival, QR scan, dive into the phone                */
 /* ------------------------------------------------------------------ */
 
+/** The animated clips are 24 fps; the video is 30 fps. */
+const CLIP_SPEED = 24 / 30;
+const WALK_END = 300; // sky-to-market walk-up (10 s)
+const SCAN_END = 600; // scan, then over the shoulder into the phone screen (10 s)
+
 function Scene1() {
   const frame = useCurrentFrame();
-  const p = prog(frame, T.dive1, T.s2, inOut);
-  const kenBurns = 1.02 + 0.07 * interpolate(frame, [0, T.dive1], [0, 1], clamp);
-  const fx = interpolate(p, [0, 0.35], [1, 0], clamp);
-
-  // Scan line over the QR plaque (plaque interior ≈ x 1380–1590, y 300–680).
-  const scanOn = interpolate(frame, [40, 70, 500, 530], [0, 1, 1, 0], clamp) * fx;
-  const cycle = ((frame - 40) % 80) / 80;
-  const scanY = 300 + 380 * (cycle < 0.5 ? cycle * 2 : 2 - cycle * 2);
-  const found = spring({ frame: frame - 380, fps: 30, config: { damping: 14 } });
-
+  // The scan clip ends with the white phone screen filling the frame: the real site fades in from it.
+  const site = prog(frame, SCAN_END - 24, T.s2 - 14, inOut);
   return (
-    <AbsoluteFill>
-      <PhoneDive scene={SCENE_QR} screen="screens/home-welcome.png" phone={PHONE_QR} p={p} baseScale={kenBurns}>
-        {/* lantern shimmer */}
-        {[
-          { x: 1188, y: 262, r: 190, ph: 0 },
-          { x: 1842, y: 300, r: 170, ph: 2.1 },
-          { x: 250, y: 470, r: 120, ph: 4 },
-        ].map((l) => (
-          <div
-            key={l.x}
-            style={{
-              position: "absolute",
-              left: l.x - l.r,
-              top: l.y - l.r,
-              width: l.r * 2,
-              height: l.r * 2,
-              borderRadius: "50%",
-              background: "radial-gradient(circle, rgba(255,205,120,0.55), rgba(255,190,90,0) 65%)",
-              opacity: (0.45 + 0.25 * Math.sin(frame / 9 + l.ph) + 0.1 * Math.sin(frame / 3.1 + l.ph)) * fx,
-              mixBlendMode: "screen",
-            }}
-          />
-        ))}
-        {/* QR scan */}
-        <div style={{ position: "absolute", left: 1376, top: scanY - 46, width: 218, height: 92, background: "linear-gradient(180deg, rgba(47,200,140,0), rgba(47,200,140,0.32) 50%, rgba(47,200,140,0))", opacity: scanOn }} />
-        <div style={{ position: "absolute", left: 1370, top: scanY - 3, width: 230, height: 6, borderRadius: 6, background: "#5ff0b6", boxShadow: "0 0 26px 8px rgba(95,240,182,0.9)", opacity: scanOn }} />
-        {/* corner brackets once it locks on */}
-        {[
-          [1388, 372, 1, 1],
-          [1582, 372, -1, 1],
-          [1388, 600, 1, -1],
-          [1582, 600, -1, -1],
-        ].map(([x, y, sx, sy]) => (
-          <div
-            key={`${x}-${y}`}
-            style={{
-              position: "absolute",
-              left: x - (sx < 0 ? 34 : 0),
-              top: y - (sy < 0 ? 34 : 0),
-              width: 34,
-              height: 34,
-              borderTop: sy > 0 ? `6px solid ${C.gold}` : undefined,
-              borderBottom: sy < 0 ? `6px solid ${C.gold}` : undefined,
-              borderLeft: sx > 0 ? `6px solid ${C.gold}` : undefined,
-              borderRight: sx < 0 ? `6px solid ${C.gold}` : undefined,
-              opacity: found * fx,
-              transform: `scale(${1.5 - 0.5 * found})`,
-            }}
-          />
-        ))}
-        {/* link found */}
-        <div
-          style={{
-            position: "absolute",
-            left: 830,
-            top: 196,
-            padding: "14px 26px",
-            borderRadius: 999,
-            background: "rgba(249,248,246,0.97)",
-            color: C.emerald,
-            fontFamily: FONT,
-            fontSize: 30,
-            fontWeight: 600,
-            boxShadow: "0 14px 40px rgba(10,25,18,0.4)",
-            opacity: spring({ frame: frame - 420, fps: 30, config: { damping: 200 } }) * fx,
-            transform: `translateY(${(1 - spring({ frame: frame - 420, fps: 30, config: { damping: 15 } })) * 24}px)`,
-          }}
-        >
-          <span style={{ color: C.emeraldSoft, marginRight: 12 }}>✓</span>
-          sanaa-al-dhafra.vercel.app
-        </div>
-      </PhoneDive>
-      <IllustrationTag opacity={fx} />
-      <Callout from={24} to={230} title="Liwa Festival, Al Dhafra" sub="A festival-goer scans a QR code on a shop wall" />
-      <Callout from={250} to={T.dive1 - 6} title="One scan. No app to download." sub="The site opens in the phone's own browser" />
+    <AbsoluteFill style={{ backgroundColor: "#fff" }}>
+      {frame < WALK_END ? (
+        <ClipFrame name="h-walk" count={241} at={frame * CLIP_SPEED} />
+      ) : (
+        <ClipFrame name="h-scan" count={241} at={(frame - WALK_END) * CLIP_SPEED} />
+      )}
+      {site > 0 && (
+        <AbsoluteFill style={{ opacity: site, transform: `scale(${1.18 - 0.18 * site})` }}>
+          <Img src={staticFile("screens/home-welcome.png")} style={{ width: W, height: H }} />
+        </AbsoluteFill>
+      )}
+      <Callout from={20} to={WALK_END - 20} title="Liwa Festival, Al Dhafra" sub="Every December, the desert fills with visitors" />
+      <Callout from={WALK_END + 10} to={SCAN_END - 70} title="One scan. No app to download." sub="A QR code on a shop wall opens the site in the phone's browser" />
     </AbsoluteFill>
   );
 }
@@ -167,67 +99,43 @@ function Scene2() {
 
 const AR_WORDS = "عسل سدر طبيعي من ليوا وتمور خلاص، السعر ٩٠ درهم والتوصيل متاح لكل الإمارات".split(" ");
 
-function Soundwaves({ on }: { on: number }) {
-  const frame = useCurrentFrame();
-  const cx = PHONE_SHOP.x * W;
-  const cy = PHONE_SHOP.y * H;
-  return (
-    <>
-      {[0, 1, 2].map((i) => {
-        const t = ((frame + i * 20) % 60) / 60;
-        return (
-          <div
-            key={i}
-            style={{
-              position: "absolute",
-              left: cx - 60 - t * 190,
-              top: cy - 60 - t * 190,
-              width: 120 + t * 380,
-              height: 120 + t * 380,
-              borderRadius: "50%",
-              border: "5px solid rgba(95,240,182,0.9)",
-              boxShadow: "0 0 30px rgba(95,240,182,0.7)",
-              opacity: (1 - t) * 0.8 * on,
-            }}
-          />
-        );
-      })}
-      <div style={{ position: "absolute", left: cx - 330, top: cy - 60, display: "flex", alignItems: "center", gap: 9, height: 120, opacity: on }}>
-        {Array.from({ length: 13 }).map((_, i) => {
-          const h = 18 + 82 * Math.abs(Math.sin(frame / 4.2 + i * 0.9) * Math.cos(frame / 7 + i * 0.4));
-          return <div key={i} style={{ width: 10, height: h, borderRadius: 10, background: "#7df5c2", boxShadow: "0 0 18px rgba(95,240,182,0.9)" }} />;
-        })}
-      </div>
-    </>
-  );
-}
-
 function Scene3() {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const rise = 1 - prog(frame, T.rise3, T.shop, inOut);
   const speak0 = T.shop + 30;
-  const panel0 = T.shop + 440;
-  const kb = 1 + 0.05 * interpolate(frame, [T.shop, T.s4], [0, 1], clamp);
-  const speaking = interpolate(frame, [speak0, speak0 + 20, panel0 + 60, panel0 + 110], [0, 1, 1, 0.25], clamp);
-  const shown = Math.floor(interpolate(frame, [speak0 + 30, speak0 + 330], [0, AR_WORDS.length], clamp));
-  const cardIn = spring({ frame: frame - speak0, fps, config: { damping: 18 } });
+  const panel0 = T.shop + 250;
+  // The talking clip plays back and forth and is timed to be back on its first frame when the scene ends.
   const panelIn = spring({ frame: frame - panel0, fps, config: { damping: 20, stiffness: 90 } });
-  const step = (n: number) => spring({ frame: frame - (panel0 + 40 + n * 170), fps, config: { damping: 16 } });
+  // Plays once at normal speed, then keeps him alive by drifting back and forth over the last two seconds.
+  const played = (frame - T.shop) * CLIP_SPEED;
+  const shopAt = frame < T.shop ? 0 : played <= 240 ? played : 240 - pingPong((played - 240) * 0.45, 50);
+  // Slide the picture left a little once the listing panel is in, so his face stays clear of it.
+  const shop = (
+    <AbsoluteFill style={{ transform: `translateX(${-150 * panelIn}px) scale(${1 + 0.16 * panelIn})` }}>
+      <ClipFrame name="h-shop" count={241} at={shopAt} />
+    </AbsoluteFill>
+  );
+  const speaking = interpolate(frame, [speak0, speak0 + 20, panel0 + 60, panel0 + 110], [0, 1, 1, 0.25], clamp);
+  const shown = Math.floor(interpolate(frame, [speak0 + 10, speak0 + 190], [0, AR_WORDS.length], clamp));
+  const cardIn = spring({ frame: frame - speak0, fps, config: { damping: 18 } });
+  const step = (n: number) => spring({ frame: frame - (panel0 + 40 + n * 120), fps, config: { damping: 16 } });
 
   return (
     <AbsoluteFill>
-      <PhoneDive scene={SCENE_SHOP} screen="screens/market.png" phone={PHONE_SHOP} p={rise} baseScale={kb}>
-        <Soundwaves on={speaking * (1 - rise)} />
-      </PhoneDive>
-      <IllustrationTag opacity={(1 - rise) * (1 - panelIn)} />
+      <PhoneDive scene={shop} screen="screens/market.png" phone={PHONE_SHOP} p={rise} />
 
       {/* live transcription */}
       {frame >= speak0 && (
-        <div style={{ ...glass, position: "absolute", left: 60, top: 56, width: 900, padding: "24px 32px 28px", opacity: cardIn, transform: `translateY(${(1 - cardIn) * -30}px)` }}>
+        <div style={{ ...glass, position: "absolute", left: 60, top: 690, width: 900, padding: "24px 32px 28px", opacity: cardIn, transform: `translateY(${(1 - cardIn) * 30}px)` }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 24, fontWeight: 600, color: C.emeraldSoft, letterSpacing: 0.6, textTransform: "uppercase" }}>
             <span style={{ width: 14, height: 14, borderRadius: 14, background: "#d14b3a", opacity: 0.5 + 0.5 * Math.sin(frame / 5) }} />
             Speaking Arabic · live transcription
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 5, height: 30, marginLeft: 8, opacity: speaking }}>
+              {Array.from({ length: 11 }).map((_, i) => (
+                <span key={i} style={{ width: 5, borderRadius: 5, background: C.emeraldSoft, height: 6 + 24 * Math.abs(Math.sin(frame / 4.2 + i * 0.9) * Math.cos(frame / 7 + i * 0.4)) }} />
+              ))}
+            </span>
           </div>
           <div style={{ ...arText, marginTop: 14, fontSize: 44, lineHeight: 1.55, fontWeight: 500, minHeight: 136 }}>
             {AR_WORDS.slice(0, shown).join(" ")}
@@ -238,7 +146,7 @@ function Scene3() {
 
       {/* what Sanaa builds from it */}
       {frame >= panel0 && (
-        <div style={{ ...glass, position: "absolute", right: 50, top: 56, width: 860, height: 900, padding: 30, opacity: panelIn, transform: `translateX(${(1 - panelIn) * 120}px)` }}>
+        <div style={{ ...glass, position: "absolute", right: 40, top: 44, width: 860, height: 900, padding: 30, opacity: panelIn, transformOrigin: "100% 0", transform: `translateX(${(1 - panelIn) * 120}px) scale(0.84)` }}>
           <div style={{ fontSize: 34, fontWeight: 700, color: C.emerald, letterSpacing: -0.3 }}>Sanaa builds the listing</div>
           <div style={{ fontSize: 22, color: "#55615b", marginTop: 4 }}>From one spoken sentence, in Arabic and English</div>
 
@@ -306,7 +214,7 @@ function Scene4() {
   if (frame < T.hub) {
     return (
       <AbsoluteFill>
-        <PhoneDive scene={SCENE_SHOP} screen="screens/hub.png" phone={PHONE_SHOP} p={p} baseScale={1.05} />
+        <PhoneDive scene={<ClipFrame name="h-shop" count={241} at={240 - pingPong(((T.s4 - T.shop) * CLIP_SPEED - 240) * 0.45, 50)} />} screen="screens/hub.png" phone={{ x: 0.68, y: 0.58 }} p={p} />
       </AbsoluteFill>
     );
   }

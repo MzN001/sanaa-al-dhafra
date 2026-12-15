@@ -40,7 +40,7 @@ export function Shots({ shots, fade = 14 }: { shots: Shot[]; fade?: number }) {
  * Camera move between an illustrated scene and a site screen, through the
  * phone in the picture. p = 0: the scene; p = 1: the screen fills the frame.
  */
-export function PhoneDive({ scene, screen, phone, p, baseScale = 1, children }: { scene: string; screen: string; phone: { x: number; y: number }; p: number; baseScale?: number; children?: ReactNode }) {
+export function PhoneDive({ scene, screen, phone, p, baseScale = 1, children }: { scene: string | ReactNode; screen: string; phone: { x: number; y: number }; p: number; baseScale?: number; children?: ReactNode }) {
   const sceneScale = baseScale * (1 + Math.pow(p, 1.7) * 10);
   const k = interpolate(p, [0, 1], [0.05, 1]);
   const cx = interpolate(p, [0, 1], [phone.x * W, W / 2]);
@@ -55,7 +55,7 @@ export function PhoneDive({ scene, screen, phone, p, baseScale = 1, children }: 
           filter: `blur(${interpolate(p, [0.2, 0.9], [0, 10], clamp)}px)`,
         }}
       >
-        <Img src={staticFile(scene)} style={{ width: W, height: H }} />
+        {typeof scene === "string" ? <Img src={staticFile(scene)} style={{ width: W, height: H }} /> : scene}
         {children}
       </AbsoluteFill>
       <div
@@ -182,3 +182,28 @@ export const glass: CSSProperties = {
   color: C.ink,
 };
 export const arText: CSSProperties = { fontFamily: FONT_AR, direction: "rtl" };
+
+/**
+ * Plays an animated clip that was split into numbered frames (public/clips/<name>/001.jpg ...).
+ * `at` is a position in clip frames and may be fractional: neighbouring frames are blended,
+ * which keeps slowed-down footage smooth.
+ */
+export function ClipFrame({ name, count, at }: { name: string; count: number; at: number }) {
+  const pos = Math.min(count - 1, Math.max(0, at));
+  const i = Math.floor(pos);
+  const frac = pos - i;
+  const src = (n: number) => staticFile(`clips/${name}/${String(Math.min(count, n + 1)).padStart(3, "0")}.jpg`);
+  const style: CSSProperties = { position: "absolute", inset: 0, width: W, height: H, objectFit: "cover" };
+  return (
+    <AbsoluteFill>
+      <Img src={src(i)} style={style} />
+      {frac > 0.02 && i + 1 < count && <Img src={src(i + 1)} style={{ ...style, opacity: frac }} />}
+    </AbsoluteFill>
+  );
+}
+/** Back-and-forth position inside a clip of `count` frames. */
+export const pingPong = (x: number, count: number) => {
+  const period = 2 * (count - 1);
+  const m = ((x % period) + period) % period;
+  return m <= count - 1 ? m : period - m;
+};
