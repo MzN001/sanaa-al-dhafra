@@ -13,7 +13,6 @@ import { cn } from "@/lib/cn";
 import { useStrings, useT } from "@/lib/i18n";
 import { resolvePhotoUrl, useStore } from "@/lib/store/client";
 import type { Listing } from "@/lib/store/types";
-import { DesertScene } from "./DesertScene";
 import { QuietPanel } from "./QuietPanel";
 import { RouteMap } from "./RouteMap";
 import { LANDING } from "./strings";
@@ -65,16 +64,17 @@ export function HeroShowcase() {
     reduced ? {} : { initial: { opacity: 0, y: 10 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.5, delay, ease: EASE_OUT } };
 
   return (
-    <div className="relative pt-12 sm:ps-[12%] sm:pt-12 sm:pb-28">
+    <div className="relative pt-12 sm:pe-[22%] sm:pt-12 sm:pb-28">
       {/* Scene */}
-      <div className="paper relative aspect-[5/4] overflow-hidden rounded-panel border border-line shadow-float lg:aspect-[16/15]">
-        <DesertScene label={s.sceneLabel} className="absolute inset-0" />
+      <div className="relative aspect-[5/4] overflow-hidden rounded-panel border border-line bg-cream-deep shadow-float sm:aspect-square">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/photos/hero-drive.webp" alt={s.sceneLabel} width={1600} height={1600} fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover object-[30%_60%]" />
       </div>
 
       {/* Route card */}
       <motion.div
-        {...enter(0.7)}
-        className="relative z-10 mx-3 -mt-14 rounded-2xl border border-line bg-card p-3.5 shadow-float sm:absolute sm:start-0 sm:bottom-0 sm:mx-0 sm:mt-0 sm:w-[min(66%,17rem)]"
+        {...enter(0.15)}
+        className="relative z-10 mx-3 -mt-14 rounded-2xl border border-line bg-card p-3.5 shadow-float sm:absolute sm:end-0 sm:bottom-0 sm:mx-0 sm:mt-0 sm:w-[min(58%,15.5rem)]"
       >
         <p className="font-display text-[1rem] leading-snug font-medium">
           {s.showcaseRoute}:
@@ -82,7 +82,7 @@ export function HeroShowcase() {
           {s.showcaseRouteTitle}
         </p>
         <div className="hairline relative mt-2.5 aspect-[16/9] overflow-hidden rounded-lg">
-          {plan.stops.length ? <RouteMap start={plan.start} stops={plan.stops} ratio={16 / 9} delay={0.9} className="absolute inset-0" title={s.mapLabel} /> : null}
+          {plan.stops.length ? <RouteMap start={plan.start} stops={plan.stops} ratio={16 / 9} delay={0.2} className="absolute inset-0" title={s.mapLabel} /> : null}
         </div>
         <ol className="mt-2.5 flex flex-col gap-1.5">
           {!ready
@@ -108,7 +108,7 @@ export function HeroShowcase() {
       {/* Host card */}
       {host && (
         <motion.div
-          {...enter(0.85)}
+          {...enter(0.25)}
           className={cn(
             "absolute end-3 top-0 z-10 w-40 overflow-hidden rounded-2xl border border-line bg-card shadow-float sm:-end-2 sm:w-40",
           )}
