@@ -1,10 +1,8 @@
 "use client";
 
-import { motion } from "motion/react";
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
-import { SPRING } from "@/lib/motion";
 
 export type ToggleProps = {
   checked: boolean;
@@ -28,26 +26,7 @@ export type ToggleProps = {
 };
 
 function Track({ checked, small }: { checked: boolean; small?: boolean }) {
-  return (
-    <span
-      aria-hidden
-      className={cn(
-        "relative inline-flex shrink-0 items-center rounded-full border transition-colors duration-200",
-        small ? "h-6 w-10" : "h-7 w-12",
-        checked ? "border-terracotta bg-terracotta" : "border-line-strong bg-sand-deep",
-      )}
-    >
-      <motion.span
-        layout
-        transition={SPRING}
-        className={cn(
-          "absolute rounded-full border border-line-strong bg-knob shadow-sm",
-          small ? "size-[1.125rem]" : "size-[1.375rem]",
-          checked ? "end-[3px]" : "start-[3px]",
-        )}
-      />
-    </span>
-  );
+  return <span aria-hidden data-on={checked} className={cn("ios-switch", !small && "lg")} />;
 }
 
 /** Accessible switch: <button role="switch" aria-checked>. Always ≥44px tall. */

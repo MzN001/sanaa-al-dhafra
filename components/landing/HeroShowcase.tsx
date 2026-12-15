@@ -66,7 +66,7 @@ export function HeroShowcase() {
   return (
     <div className="relative pt-12 sm:pe-[26%] sm:pt-24 sm:pb-52">
       {/* Scene */}
-      <div className="relative aspect-[5/4] overflow-hidden rounded-panel border border-line bg-cream-deep shadow-float sm:aspect-square">
+      <div className="relative aspect-[5/4] overflow-hidden rounded-panel border-[1.5px] border-accent/45 bg-cream-deep shadow-float sm:aspect-square">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/photos/hero-drive.webp" alt={s.sceneLabel} width={1600} height={1600} fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover object-[30%_60%]" />
       </div>
@@ -74,7 +74,7 @@ export function HeroShowcase() {
       {/* Route card */}
       <motion.div
         {...enter(0.15)}
-        className="relative z-10 mx-3 -mt-14 rounded-2xl border border-line bg-card p-3.5 shadow-float sm:absolute sm:end-0 sm:bottom-0 sm:mx-0 sm:mt-0 sm:w-[min(58%,15.5rem)]"
+        className="relative z-10 mx-3 -mt-14 rounded-2xl border-[1.5px] border-accent/45 bg-card p-3.5 shadow-float sm:absolute sm:end-0 sm:bottom-0 sm:mx-0 sm:mt-0 sm:w-[min(58%,15.5rem)]"
       >
         <p className="font-display text-[1rem] leading-snug font-medium">
           {s.showcaseRoute}:
@@ -110,7 +110,7 @@ export function HeroShowcase() {
         <motion.div
           {...enter(0.25)}
           className={cn(
-            "absolute end-3 top-0 z-10 w-40 overflow-hidden rounded-2xl border border-line bg-card shadow-float sm:-end-4 sm:w-40",
+            "absolute end-3 top-0 z-10 w-40 overflow-hidden rounded-2xl border-[1.5px] border-accent/45 bg-card shadow-float sm:-end-4 sm:w-40",
           )}
         >
           <div className="relative aspect-[2/1] bg-cream-deep">

@@ -109,7 +109,7 @@ function ComfortSwitch({ icon: Icon, label, short, checked, onChange }: { icon: 
         "group/cs relative flex h-full min-h-14 w-full items-center justify-center font-medium transition-colors duration-200",
         "flex-col gap-0.5 px-1 text-[0.75rem] leading-tight",
         "md:w-auto md:flex-row md:gap-2.5 md:rounded-full md:ps-3.5 md:pe-2.5 md:text-[0.875rem]",
-        checked ? "text-ink" : "text-ink-muted hover:text-ink",
+        checked ? "text-ink" : "text-ink hover:text-ink",
       )}
     >
       {/* hover wash (desktop pill) */}
@@ -124,15 +124,7 @@ function ComfortSwitch({ icon: Icon, label, short, checked, onChange }: { icon: 
       <span aria-hidden className="relative hidden whitespace-nowrap lg:inline">
         {label}
       </span>
-      <span
-        aria-hidden
-        className={cn(
-          "relative hidden h-5 w-8 shrink-0 items-center rounded-full border transition-colors duration-200 md:inline-flex",
-          checked ? "border-ink bg-ink" : "border-line-strong bg-cream-deep",
-        )}
-      >
-        <span className={cn("absolute size-3.5 rounded-full transition-[inset-inline-start,background-color] duration-200", checked ? "start-[0.875rem] bg-accent" : "start-[2px] bg-card shadow-sm")} />
-      </span>
+      <span aria-hidden data-on={checked} className="ios-switch !hidden md:!inline-flex" />
     </button>
   );
 }
