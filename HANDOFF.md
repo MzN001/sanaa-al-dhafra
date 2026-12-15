@@ -37,7 +37,7 @@ animation, `lucide-react` icons. No database.
 
 | Where | What |
 | --- | --- |
-| `app/` | Pages: `/` (landing + trip planner), `/marketplace`, `/explore` (map), `/voice-sell`, `/seller-hub`, `/impact`, `/passport` |
+| `app/` | Pages: `/` (landing, seller-first), `/plan` (trip planner), `/marketplace`, `/explore` (map), `/voice-sell`, `/seller-hub`, `/impact`, `/passport` |
 | `app/api/**/route.api.ts` | API routes. Named `route.api.ts` on purpose (mobile export); `scripts/vercel-prep.mjs` renames them to `route.ts` on Vercel via the `vercel-build` script |
 | `app/globals.css` | All design tokens, light/dark/high-contrast themes, the background wash, drifting green shapes, iPhone-style switches (appended at the end of the file) |
 | `components/landing/` | Hero (`HeroShowcase.tsx`), planner, "How It Works" scroll animation, trip logic (`trip.ts`) |

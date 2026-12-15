@@ -1,63 +1,40 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { Star } from "lucide-react";
+import { ArrowDown, Languages, MessageCircle, Mic, Star } from "lucide-react";
 import { EASE_OUT } from "@/lib/motion";
 import Link from "next/link";
 import { useMemo } from "react";
-import type { TownId } from "@/data/aldhafra";
 import { getTown } from "@/data/aldhafra";
 import { SampleTag } from "@/components/market/Tags";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { cn } from "@/lib/cn";
 import { useStrings, useT } from "@/lib/i18n";
 import { resolvePhotoUrl, useStore } from "@/lib/store/client";
-import type { Listing } from "@/lib/store/types";
 import { QuietPanel } from "./QuietPanel";
-import { RouteMap } from "./RouteMap";
 import { LANDING } from "./strings";
-import { buildTripPlan } from "./trip";
 
-/** Preferred showcase stops (Liwa → Madinat Zayed → Al Marfa); falls back to the best-rated live experience in that town. */
-const SHOWCASE: Array<{ id: string; town: TownId }> = [
-  { id: "liwa-camel-farm", town: "liwa" },
-  { id: "mz-date-farm", town: "madinat-zayed" },
-  { id: "marfa-mangrove-kayak", town: "al-marfa" },
-];
 const HOST_PREF = "marfa-mangrove-kayak";
 
-function pickFor(listings: Listing[], want: { id: string; town: TownId }, used: Set<string>): Listing | undefined {
-  const live = listings.filter((l) => l.status === "live" && !used.has(l.id) && l.sedanOk);
-  return (
-    live.find((l) => l.id === want.id) ??
-    live.filter((l) => l.town === want.town && l.kind === "experience").sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0))[0]
-  );
-}
-
+/**
+ * Hero visual: the photo with two green-outlined cards.
+ *   bottom-end — "Example" listing preview: a spoken sentence becomes a
+ *                bilingual listing (a mock, clearly labelled; not a real seller)
+ *   top-end    — a real local host from the store
+ * The offsets (pe-[26%], pt-24, pb-52) keep most of the photo uncovered.
+ */
 export function HeroShowcase() {
   const s = useStrings(LANDING);
   const { l, fmtAED } = useT();
   const { listings, ready } = useStore();
   const reduced = useReducedMotion();
 
-  const { plan, host } = useMemo(() => {
-    const used = new Set<string>();
-    const picks = SHOWCASE.map((w) => {
-      const x = pickFor(listings, w, used);
-      if (x) used.add(x.id);
-      return x;
-    }).filter((x): x is Listing => !!x);
-    const p = buildTripPlan(
-      listings,
-      { vehicle: "sedan", time: "1d", interests: [], pod: null },
-      picks.map((x) => ({ listingId: x.id, reason: x.title })),
-      { source: "ai" },
-    );
-    const h =
+  const host = useMemo(
+    () =>
       listings.find((x) => x.id === HOST_PREF && x.status === "live") ??
-      listings.filter((x) => x.status === "live" && x.kind === "experience" && (typeof x.rating === "number" || !!x.directory)).sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0))[0];
-    return { plan: p, host: h };
-  }, [listings]);
+      listings.filter((x) => x.status === "live" && x.kind === "experience" && (typeof x.rating === "number" || !!x.directory)).sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0))[0],
+    [listings],
+  );
 
   /** One short entrance per card: fade + small rise. No loops. */
   const enter = (delay: number) =>
@@ -71,39 +48,43 @@ export function HeroShowcase() {
         <img src="/photos/hero-drive.webp" alt={s.sceneLabel} width={1600} height={1600} fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover object-[30%_60%]" />
       </div>
 
-      {/* Route card */}
-      <motion.div
+      {/* Example listing preview (mock) */}
+      <motion.figure
         {...enter(0.15)}
-        className="relative z-10 mx-3 -mt-14 rounded-2xl border-[1.5px] border-accent/45 bg-card p-3.5 shadow-float sm:absolute sm:end-0 sm:bottom-0 sm:mx-0 sm:mt-0 sm:w-[min(58%,15.5rem)]"
+        aria-label={s.exampleLabel}
+        className="relative z-10 mx-3 -mt-14 rounded-2xl border-[1.5px] border-accent/45 bg-card p-3.5 shadow-float sm:absolute sm:end-0 sm:bottom-0 sm:mx-0 sm:mt-0 sm:w-[min(62%,16.5rem)]"
       >
-        <p className="font-display text-[1rem] leading-snug font-medium">
-          {s.showcaseRoute}:
-          <br />
-          {s.showcaseRouteTitle}
-        </p>
-        <div className="hairline relative mt-2.5 aspect-[16/9] overflow-hidden rounded-lg">
-          {plan.stops.length ? <RouteMap start={plan.start} stops={plan.stops} ratio={16 / 9} delay={0.2} className="absolute inset-0" title={s.mapLabel} /> : null}
+        <div className="flex items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 text-[0.75rem] font-medium text-ink-muted">
+            <Mic aria-hidden className="size-3.5 text-accent" />
+            {s.exampleYouSay}
+          </span>
+          <span className="inline-flex h-5 items-center rounded-full border border-line-strong px-2 text-[0.625rem] font-semibold tracking-wide text-ink-muted uppercase">
+            {s.exampleTag}
+          </span>
         </div>
-        <ol className="mt-2.5 flex flex-col gap-1.5">
-          {!ready
-            ? [0, 1, 2].map((i) => <Skeleton key={i} className="h-5" />)
-            : plan.stops.map((st, i) => (
-                <li key={st.listingId} className="flex min-w-0 items-start gap-2 text-[0.8125rem] leading-tight">
-                  <span aria-hidden className="tabular mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-ink text-[0.6875rem] font-medium text-cream">
-                    {i + 1}
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-[0.6875rem] text-ink-subtle">
-                      {s.step} {i + 1}: {l(getTown(st.listing.town).name)}
-                    </span>
-                    <Link href={`/marketplace/?l=${encodeURIComponent(st.listingId)}`} className="link-quiet block truncate font-medium text-ink">
-                      {l(st.listing.title)}
-                    </Link>
-                  </span>
-                </li>
-              ))}
-        </ol>
-      </motion.div>
+        <blockquote lang="ar" dir="rtl" className="mt-1.5 rounded-xl bg-cream-deep px-3 py-2 text-[0.875rem] leading-snug text-ink">
+          {s.exampleSpoken}
+        </blockquote>
+
+        <p className="mt-2 flex items-center gap-1.5 text-[0.75rem] font-medium text-ink-muted">
+          <ArrowDown aria-hidden className="size-3.5 text-accent" />
+          {s.exampleWrites}
+          <Languages aria-hidden className="ms-auto size-3.5 text-ink-subtle" />
+        </p>
+        <div className="mt-1.5 flex flex-col gap-1 rounded-xl border border-line px-3 py-2">
+          <p lang="ar" dir="rtl" className="text-[0.875rem] leading-snug font-medium text-ink">
+            {s.exampleTitleAr}
+          </p>
+          <p lang="en" dir="ltr" className="text-[0.8125rem] leading-snug text-ink-muted">
+            {s.exampleTitleEn}
+          </p>
+        </div>
+        <figcaption className="mt-2 flex items-center gap-1.5 text-[0.75rem] font-medium text-accent-ink">
+          <MessageCircle aria-hidden className="size-3.5" />
+          {s.exampleWhatsApp}
+        </figcaption>
+      </motion.figure>
 
       {/* Host card */}
       {host && (
@@ -151,4 +132,3 @@ export function HeroShowcase() {
     </div>
   );
 }
-

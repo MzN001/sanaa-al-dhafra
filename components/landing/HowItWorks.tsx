@@ -1,11 +1,12 @@
 "use client";
 
-import { HeartHandshake, QrCode, Route, ShoppingBasket } from "lucide-react";
+import { Camera, Languages, MessageCircle, Mic } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useStrings } from "@/lib/i18n";
 import { LANDING } from "./strings";
 
-const ICONS = [QrCode, Route, ShoppingBasket, HeartHandshake] as const;
+/** Seller journey: speak or type → bilingual listing → photo → WhatsApp. */
+const ICONS = [Mic, Languages, Camera, MessageCircle] as const;
 const STEP = 0.28; // seconds between cards
 
 /**

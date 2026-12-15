@@ -28,6 +28,13 @@ export const PRODUCT_UNITS: readonly PriceUnit[] = ["item", "jar", "bottle", "bo
 export const EXPERIENCE_UNITS: readonly PriceUnit[] = ["person", "group", "vehicle", "workshop"] as const;
 
 export const TRANSCRIPT_MAX = 2000;
+/** Typed descriptions shorter than this (after tidying) are not sent. */
+export const TYPED_MIN = 8;
+
+/** Language of a TYPED description: any Arabic-script letter → Arabic, otherwise English. */
+export function detectTypedLang(text: string): SpokenLang {
+  return /[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]/.test(text) ? "ar-AE" : "en-US";
+}
 
 export type MissingField = "town" | "price" | "whatsapp" | "sellerName";
 

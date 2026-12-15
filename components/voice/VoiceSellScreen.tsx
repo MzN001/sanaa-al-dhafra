@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { Camera, CircleCheck, ClipboardCheck, Mic } from "lucide-react";
+import { Camera, CircleCheck, ClipboardCheck, Keyboard, Mic } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
@@ -15,13 +15,16 @@ import type { Bilingual } from "@/lib/i18n";
 import { DURATION, EASE_OUT } from "@/lib/motion";
 import { cancelSpeech, playClip, speak, useSpeech } from "@/lib/speech";
 import { createListing, forgetSeller, StoreError, useStore } from "@/lib/store/client";
-import type { Listing, ListingInput } from "@/lib/store/types";
+import type { Listing, ListingInput, PhotoKind } from "@/lib/store/types";
+import { useRecognitionSupport } from "./browser";
 import { EXPERIENCE_UNITS, parseDraft, PRODUCT_UNITS, VOICE_DEMO_WHATSAPP } from "./contract";
 import type { SpokenLang, VoiceDraft, VoiceResponse } from "./contract";
 import { DoneStep } from "./DoneStep";
 import { fallbackDraft } from "./fallback";
 import { ListenStep } from "./ListenStep";
+import type { EntryVia, InputMode } from "./ListenStep";
 import { PhoneStep, PriceStep, TownStep } from "./MissingSteps";
+import { NoPhotoStep } from "./NoPhotoStep";
 import { PhotoStep } from "./PhotoStep";
 import { ReviewStep } from "./ReviewStep";
 import type { SellerChoice } from "./ReviewStep";
@@ -29,7 +32,7 @@ import { VOICE_STRINGS } from "./strings";
 import type { VoiceStrings } from "./strings";
 import { GuideToggle } from "./ui";
 
-type Step = "listen" | "photo" | "thinking" | "town" | "price" | "phone" | "review" | "done";
+type Step = "listen" | "photo" | "thinking" | "town" | "price" | "phone" | "nophoto" | "review" | "done";
 
 /* ------------------------------------------------------- voice guide */
 
@@ -92,15 +95,30 @@ async function buildDraft(transcript: string, spokenLang: SpokenLang, uiLocale: 
   return { draft: fallbackDraft({ transcript }), source: "fallback" };
 }
 
-/** Next screen: ask for whatever is still missing, one big-choice screen at a time. */
-function nextAfterDraft(d: VoiceDraft, phoneSkipped: boolean): Step {
+/**
+ * Next screen: ask for whatever is still missing, one big-choice screen at a
+ * time. With no photo yet, the "your listing has no photo" choice comes once,
+ * right before the review (the category is known by then, so an illustrative
+ * photo can be offered).
+ */
+function nextAfterDraft(d: VoiceDraft, phoneSkipped: boolean, askPhoto: boolean): Step {
   if (!d.town) return "town";
   if (d.priceAED === null) return "price";
   if (!d.whatsapp && !phoneSkipped) return "phone";
-  return "review";
+  return askPhoto ? "nophoto" : "review";
 }
 
-const STEP_INDEX: Record<Step, number> = { listen: 0, photo: 1, thinking: 2, town: 2, price: 2, phone: 2, review: 2, done: 3 };
+const STEP_INDEX: Record<Step, number> = { listen: 0, photo: 1, thinking: 2, town: 2, price: 2, phone: 2, nophoto: 1, review: 2, done: 3 };
+
+/** /voice-sell/?mode=type opens with the typing box (read on the client; the page stays static). */
+const noopSubscribe = () => () => {};
+const readTypeQuery = () => {
+  try {
+    return new URLSearchParams(window.location.search).get("mode") === "type";
+  } catch {
+    return false;
+  }
+};
 
 /** Guide prompts that have a recorded Arabic clip in public/audio/guide-ar/<key>.wav. */
 const GUIDE_CLIPS = ["intro", "heardPrompt", "photoPrompt", "thinkingPrompt", "townPrompt", "pricePrompt", "phonePrompt", "reviewPrompt", "livePrompt"] as const;
@@ -119,6 +137,14 @@ export function VoiceSellScreen() {
   const [transcript, setTranscript] = useState("");
   const [heardLang, setHeardLang] = useState<SpokenLang>("en-US");
   const [photo, setPhoto] = useState<string | null>(null);
+  const [photoKind, setPhotoKind] = useState<PhotoKind>("own");
+  /** The no-photo question was answered for this draft (do not ask twice). */
+  const [photoAsked, setPhotoAsked] = useState(false);
+  const typeQuery = useSyncExternalStore(noopSubscribe, readTypeQuery, () => false);
+  const [inputChoice, setInputChoice] = useState<InputMode>(null);
+  const inputMode: InputMode = inputChoice ?? (typeQuery ? "type" : null);
+  const [entryVia, setEntryVia] = useState<EntryVia>("voice");
+  const recognition = useRecognitionSupport();
   const [draft, setDraft] = useState<VoiceDraft | null>(null);
   const [source, setSource] = useState<"ai" | "fallback">("ai");
   const [phoneSkipped, setPhoneSkipped] = useState(false);
@@ -166,7 +192,7 @@ export function VoiceSellScreen() {
 
   const promptFor = useCallback(
     (st: Step, str: VoiceStrings): string | null =>
-      ({ listen: null, photo: str.photoPrompt, thinking: str.thinkingPrompt, town: str.townPrompt, price: str.pricePrompt, phone: str.phonePrompt, review: str.reviewPrompt, done: str.livePrompt })[st],
+      ({ listen: null, photo: str.photoPrompt, thinking: str.thinkingPrompt, town: str.townPrompt, price: str.pricePrompt, phone: str.phonePrompt, nophoto: str.noPhotoPrompt, review: str.reviewPrompt, done: str.livePrompt })[st],
     [],
   );
 
@@ -208,7 +234,8 @@ export function VoiceSellScreen() {
         setPhoneSkipped(false);
         setFixing(false);
         setError(null);
-        setStep(nextAfterDraft(r.draft, false));
+        setPhotoAsked(false);
+        setStep(nextAfterDraft(r.draft, false, !hasPhoto));
       } catch {
         /* aborted */
       }
@@ -218,7 +245,7 @@ export function VoiceSellScreen() {
   useEffect(() => () => abortRef.current?.abort(), []);
 
   /* --------------------------------------------------------- edits */
-  const after = (d: VoiceDraft, skipped = phoneSkipped) => setStep(fixing ? "review" : nextAfterDraft(d, skipped));
+  const after = (d: VoiceDraft, skipped = phoneSkipped) => setStep(fixing ? "review" : nextAfterDraft(d, skipped, !photo && !photoAsked));
 
   const pickTown = (town: TownId) => {
     if (!draft) return;
@@ -255,9 +282,39 @@ export function VoiceSellScreen() {
       deliveryZones: kind === "product" ? (draft.deliveryZones.length ? draft.deliveryZones : ["festival-pickup", "al-dhafra-delivery"]) : [],
     });
   };
-  const fix = (f: "town" | "price" | "phone") => {
+  const fix = (f: "town" | "price" | "phone" | "photo") => {
     setFixing(true);
-    setStep(f);
+    // Own photo → the photo screen (retake / remove); none or an illustrative photo → the photo choice.
+    setStep(f !== "photo" ? f : photo && photoKind === "own" ? "photo" : "nophoto");
+  };
+
+  /* ---------------------------------------------------------- photo */
+  const pickOwnPhoto = (p: string | null) => {
+    setPhoto(p);
+    setPhotoKind("own");
+  };
+  const photoNext = () => {
+    // First time: build the draft. Later (from the no-photo choice or review): back to the review.
+    if (!draft) return void runAi(transcript, heardLang, !!photo);
+    setPhotoAsked(true);
+    setStep(photo ? "review" : "nophoto");
+  };
+  const chooseIllustrative = (src: string) => {
+    setPhoto(src);
+    setPhotoKind("illustrative");
+    setPhotoAsked(true);
+    setStep("review");
+  };
+  const continueWithoutPhoto = () => {
+    if (photoKind !== "own") setPhoto(null);
+    setPhotoKind("own");
+    setPhotoAsked(true);
+    setStep("review");
+  };
+  const addOwnPhoto = () => {
+    if (photoKind !== "own") setPhoto(null);
+    setPhotoKind("own");
+    setStep("photo");
   };
   const sayAgain = () => {
     abortRef.current?.abort();
@@ -265,6 +322,12 @@ export function VoiceSellScreen() {
     setTranscript("");
     setDraft(null);
     setFixing(false);
+    setPhotoAsked(false);
+    // An illustrative photo was chosen for the old words; the new words may need another one.
+    if (photoKind !== "own") {
+      setPhoto(null);
+      setPhotoKind("own");
+    }
     setListenKey((k) => k + 1);
     setStep("listen");
   };
@@ -310,6 +373,7 @@ export function VoiceSellScreen() {
       priceAED: draft.priceAED,
       priceUnit: draft.priceUnit ?? (draft.kind === "product" ? "item" : "person"),
       photos: photo ? [photo] : [],
+      ...(photo ? { photoKind } : {}),
       pod: draft.pod,
       sedanOk: draft.sedanOk,
       whatsapp: phone ?? (willUseExisting && existing ? existing.whatsapp : ""),
@@ -321,7 +385,7 @@ export function VoiceSellScreen() {
       updatedAt: "",
       views: 0,
     };
-  }, [draft, photo, phone, spokenName, willUseExisting, existing]);
+  }, [draft, photo, photoKind, phone, spokenName, willUseExisting, existing]);
 
   const publish = async () => {
     if (!draft || !preview) return;
@@ -340,6 +404,8 @@ export function VoiceSellScreen() {
         priceAED: preview.priceAED,
         priceUnit: preview.priceUnit,
         photos: photo ? [photo] : [],
+        // Marks illustrative / AI pictures so every card and detail sheet labels them.
+        ...(photo ? { photoKind } : {}),
         pod: draft.pod,
         sedanOk: draft.sedanOk,
         ...(phone ? { whatsapp: phone } : willUseExisting ? {} : { whatsapp: VOICE_DEMO_WHATSAPP }),
@@ -364,8 +430,12 @@ export function VoiceSellScreen() {
 
   /* ------------------------------------------------------------ view */
   const stepIdx = STEP_INDEX[step];
+  const typingNow = step === "listen" ? inputMode === "type" || (inputMode === null && recognition === false) : entryVia === "typed";
+  /** Typed sellers get "Write it again" instead of "Say it again" on later screens. */
+  const sf: VoiceStrings = entryVia === "typed" && step !== "listen" ? { ...s, sayAgain: s.writeAgain } : s;
+  const photoLabel = !photo ? s.photoNone : photoKind === "illustrative" ? s.photoIllustrative : s.photoOwn;
   const STEPS: Array<{ label: string; icon: LucideIcon }> = [
-    { label: s.steps.speak, icon: Mic },
+    typingNow ? { label: s.steps.write, icon: Keyboard } : { label: s.steps.speak, icon: Mic },
     { label: s.steps.photo, icon: Camera },
     { label: s.steps.check, icon: ClipboardCheck },
     { label: s.steps.live, icon: CircleCheck },
@@ -438,22 +508,36 @@ export function VoiceSellScreen() {
                   guide={guide}
                   spokenLang={lang}
                   onSpokenLang={setSpokenLang}
+                  inputMode={inputMode}
+                  onInputMode={setInputChoice}
                   initialTranscript={transcript}
-                  onDone={(text, sl) => {
+                  onDone={(text, sl, via) => {
                     setTranscript(text);
                     setHeardLang(sl);
+                    setEntryVia(via);
                     setStep("photo");
                   }}
                 />
               )}
-              {step === "photo" && <PhotoStep s={s} guide={guide} photo={photo} onPhoto={setPhoto} onNext={() => void runAi(transcript, heardLang, !!photo)} />}
-              {step === "thinking" && <Thinking s={s} />}
-              {step === "town" && draft && <TownStep s={s} guide={guide} onSayAgain={sayAgain} value={draft.town} onPick={pickTown} />}
-              {step === "price" && draft && <PriceStep s={s} guide={guide} onSayAgain={sayAgain} kind={draft.kind} value={draft.priceAED} unit={draft.priceUnit} onDone={pickPrice} />}
-              {step === "phone" && draft && <PhoneStep s={s} guide={guide} onSayAgain={sayAgain} onDone={pickPhone} onSkip={skipPhone} />}
+              {step === "photo" && <PhotoStep s={s} guide={guide} photo={photo} onPhoto={pickOwnPhoto} onNext={photoNext} />}
+              {step === "thinking" && <Thinking s={s} typed={entryVia === "typed"} />}
+              {step === "town" && draft && <TownStep s={sf} guide={guide} onSayAgain={sayAgain} value={draft.town} onPick={pickTown} />}
+              {step === "price" && draft && <PriceStep s={sf} guide={guide} onSayAgain={sayAgain} kind={draft.kind} value={draft.priceAED} unit={draft.priceUnit} onDone={pickPrice} />}
+              {step === "phone" && draft && <PhoneStep s={sf} guide={guide} onSayAgain={sayAgain} onDone={pickPhone} onSkip={skipPhone} />}
+              {step === "nophoto" && draft && (
+                <NoPhotoStep
+                  s={s}
+                  guide={guide}
+                  listing={draft}
+                  current={photo && photoKind === "illustrative" ? photo : null}
+                  onOwn={addOwnPhoto}
+                  onIllustrative={chooseIllustrative}
+                  onContinue={continueWithoutPhoto}
+                />
+              )}
               {step === "review" && preview && (
                 <ReviewStep
-                  s={s}
+                  s={sf}
                   guide={guide}
                   preview={preview}
                   hasPhone={!!phone || (willUseExisting && existing?.whatsapp !== VOICE_DEMO_WHATSAPP)}
@@ -462,6 +546,7 @@ export function VoiceSellScreen() {
                   onSellerChoice={setUseNewSeller}
                   onFlipKind={flipKind}
                   onFix={fix}
+                  photoLabel={photoLabel}
                   onPublish={() => void publish()}
                   publishing={publishing}
                   error={error}
@@ -484,7 +569,7 @@ export function VoiceSellScreen() {
 
 /* ------------------------------------------------------------ thinking */
 
-function Thinking({ s }: { s: VoiceStrings }) {
+function Thinking({ s, typed }: { s: VoiceStrings; typed: boolean }) {
   const [i, setI] = useState(0);
   useEffect(() => {
     const id = window.setInterval(() => setI((x) => Math.min(x + 1, s.thinkingSteps.length - 1)), 1600);
@@ -499,7 +584,7 @@ function Thinking({ s }: { s: VoiceStrings }) {
           animate={{ rotate: 360 }}
           transition={{ duration: 1.2, repeat: Infinity, ease: "linear" }}
         />
-        <Mic aria-hidden className="absolute size-12 text-ink" />
+        {typed ? <Keyboard aria-hidden className="absolute size-12 text-ink" /> : <Mic aria-hidden className="absolute size-12 text-ink" />}
       </div>
       <h2 tabIndex={-1} data-step-heading className="text-[2rem] font-semibold leading-tight outline-none sm:text-[2.5rem]">
         {s.thinkingTitle}

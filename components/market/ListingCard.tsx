@@ -76,6 +76,8 @@ export function ListingCard({
     ? `${pick(l.title)}. ${pick(cat.name)}, ${place}. ${pick(l.description)}`
     : `${pick(l.title)}. ${l.kind === "product" ? t("market.product") : t("market.experience")}, ${pick(cat.name)}, ${place}. ${pick(l.description)} ${fmtAED(l.priceAED)} ${unit}.`;
   const cover = l.photos[0];
+  // Directory photos and illustrative seller photos are stock images. The seller's own photos are not labelled.
+  const photoNote = cover && (dir || l.photoKind === "illustrative") ? (locale === "ar" ? "صورة توضيحية" : "Illustrative photo") : null;
 
   const onCardClick = (e: MouseEvent<HTMLElement>) => {
     if (!onSelect) return;
@@ -105,8 +107,8 @@ export function ListingCard({
       ) : (
         <CategoryArt category={l.category} seed={l.id} />
       )}
-      {dir && cover && variant === "default" && (
-        <span className="absolute end-2 bottom-2 rounded-full bg-card/85 px-2 py-0.5 text-[0.625rem] text-ink-muted">{locale === "ar" ? "صورة توضيحية" : "Illustrative photo"}</span>
+      {photoNote && variant === "default" && (
+        <span className="absolute end-2 bottom-2 rounded-full bg-card/85 px-2 py-0.5 text-[0.625rem] text-ink-muted">{photoNote}</span>
       )}
       {variant !== "slim" && (
         <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">

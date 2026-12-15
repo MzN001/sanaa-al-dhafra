@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeftRight, BookOpen, RotateCcw, CalendarCheck, Info, MapPin, MessageCircle, Package, Send, Square, Tag, UserRound, UsersRound, WifiOff } from "lucide-react";
+import { ArrowLeftRight, BookOpen, RotateCcw, CalendarCheck, Camera, Info, MapPin, MessageCircle, Package, Send, Square, Tag, UserRound, UsersRound, WifiOff } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { getTown } from "@/data/aldhafra";
 import { ListingCard } from "@/components/market/ListingCard";
@@ -26,6 +26,7 @@ export function ReviewStep({
   onSellerChoice,
   onFlipKind,
   onFix,
+  photoLabel,
   onPublish,
   publishing,
   error,
@@ -39,7 +40,9 @@ export function ReviewStep({
   sellerChoice: SellerChoice;
   onSellerChoice: (useNew: boolean) => void;
   onFlipKind: () => void;
-  onFix: (f: "town" | "price" | "phone") => void;
+  onFix: (f: "town" | "price" | "phone" | "photo") => void;
+  /** Short words for the current photo: none / own / illustrative / AI. */
+  photoLabel: string;
   onPublish: () => void;
   publishing: boolean;
   error: string | null;
@@ -91,10 +94,11 @@ export function ReviewStep({
       </BigButton>
 
       {/* Zero-typing fixes */}
-      <div className="grid w-full gap-3 sm:grid-cols-3">
+      <div className="grid w-full gap-3 sm:grid-cols-2">
         <FixButton icon={MapPin} label={s.fixTown} value={l(town.name)} onClick={() => onFix("town")} />
         <FixButton icon={Tag} label={s.fixPrice} value={priceLine} onClick={() => onFix("price")} />
         <FixButton icon={MessageCircle} label={s.fixPhone} value={hasPhone ? formatPhone(preview.whatsapp) : "—"} onClick={() => onFix("phone")} />
+        <FixButton icon={Camera} label={s.fixPhoto} value={photoLabel} onClick={() => onFix("photo")} />
       </div>
       {!hasPhone && (
         <p className="flex w-full items-start gap-3 rounded-xl border border-line bg-cream-deep p-4 text-[1rem] leading-snug">

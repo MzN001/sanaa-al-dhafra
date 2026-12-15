@@ -1,14 +1,37 @@
 /** Landing-page strings (EN / AR). Use with useStrings(LANDING) from @/lib/i18n. */
 
+/** Shown in both languages side by side, whatever the locale. */
+const BILINGUAL_TAGLINE = { ar: "بصوتك أو بالكتابة، بالعربي أو بالإنجليزي", en: "By voice or by typing, in Arabic or English" };
+
 const en = {
-  badge: "AI-Powered Local Tourism Marketplace",
+  badge: "For farms, home kitchens, crafts and hosts",
   badgePlace: "Al Dhafra, Abu Dhabi",
-  h1Lead: "Turn Festival Visits into ",
-  h1Em: "Year-Round Journeys",
-  h1Tail: " across Al Dhafra",
-  subAr: "اكتشف كنوز الظفرة",
-  subEn: "AI-Curated Road Trips & Authentic Host Experiences",
-  lede: "The AI companion connecting Liwa Festival visitors with heritage tours, desert stays, and local hosts. No app download needed—just scan, plan, explore, and book.",
+  h1Lead: "Say what you sell. ",
+  h1Em: "Sanaa writes your listing",
+  h1Tail: " for you.",
+  tagline: BILINGUAL_TAGLINE,
+  lede: "Honey from your farm, food from your kitchen, a craft you make, a camp or a tour you host: tell Sanaa about it in your own words. It writes a listing in Arabic and English. No forms to fill and no app to download, and buyers reach you directly on WhatsApp.",
+  ctaVoice: "List by voice",
+  ctaType: "Type it instead",
+  ctaNote: "Works in your phone's browser",
+  visitorsLead: "Visiting Al Dhafra?",
+  visitorsPlan: "Plan a trip",
+  visitorsBrowse: "Browse the marketplace",
+
+  exampleTag: "Example",
+  exampleLabel: "Example: a spoken sentence becomes a bilingual listing",
+  exampleYouSay: "You say",
+  exampleSpoken: "«عندنا عسل سدر من مزرعتنا في ليوا، جديد هالموسم»",
+  exampleWrites: "Sanaa writes",
+  exampleTitleAr: "عسل سدر من مزرعة في ليوا",
+  exampleTitleEn: "Sidr honey from a Liwa farm",
+  exampleWhatsApp: "Buyers message you on WhatsApp",
+
+  planTitle: "Plan your Al Dhafra trip",
+  planSubtitle: "Tell us your vehicle, how much time you have and what you enjoy. Sanaa suggests a route between local places, and you contact them directly.",
+  planAsideNote: "A route built from places listed on Sanaa Al Dhafra. Yours will follow your choices.",
+  planSellerLead: "Do you live in Al Dhafra and make or host something?",
+  planSellerLink: "List it by voice",
 
   planner: "Trip planner",
   tabPlan: "Plan Route",
@@ -57,19 +80,19 @@ const en = {
   mapLabel: "Map of the route with numbered stops",
   error: "Couldn't plan a route. Please try again.",
 
-  showcaseRoute: "Your Curated AI Route",
+  showcaseRoute: "Example route",
   showcaseRouteTitle: "Liwa to Mirfa",
   step: "Step",
   localHost: "Local host",
-  sceneLabel: "Contour map of the Liwa dunes and the route to the coast",
+  sceneLabel: "A 4x4 on a dirt track through open grassland under a wide, cloudy sky",
 
   howEyebrow: "How it works",
-  howTitle: "How Sanaa Al Dhafra Works — Scan, Plan, Explore, Book, Return",
+  howTitle: "From your words to a listing, in four steps",
   steps: [
-    { title: "1. Scan QR", body: "No app download at Liwa Festival" },
-    { title: "2. AI Plan", body: "Tailored to your vehicle & available time" },
-    { title: "3. Discover Locals", body: "Book farms, youth guides, stargazing & hospitality" },
-    { title: "4. Support Heritage", body: "Direct income for Emirati families & farmers" },
+    { title: "1. Speak or type", body: "Describe what you sell or host, in Arabic or English, the way you would tell a neighbour." },
+    { title: "2. Sanaa writes it", body: "Your listing is written in Arabic and English. You check it before it goes live." },
+    { title: "3. Add a photo", body: "One clear photo from your phone is enough to show buyers what you offer." },
+    { title: "4. Buyers message you", body: "People reach you directly on WhatsApp, and you agree the details together." },
   ],
 
   featuredEyebrow: "From the marketplace",
@@ -91,7 +114,7 @@ const en = {
 
   audienceTitle: "Find your way in",
   audiences: [
-    { who: "Visitors", body: "Plan a route between the six towns and buy straight from the people who make it.", links: [{ label: "Explore Routes", href: "/explore/" }, { label: "Marketplace", href: "/marketplace/" }] },
+    { who: "Visitors", body: "Plan a route between the six towns and buy straight from the people who make it.", links: [{ label: "Plan Your Trip", href: "/plan/" }, { label: "Explore Routes", href: "/explore/" }, { label: "Marketplace", href: "/marketplace/" }] },
     { who: "Voice sellers", body: "Farmers, families and young makers: list a product or experience by speaking, in Arabic or English.", links: [{ label: "Voice Listing", href: "/voice-sell/" }] },
     { who: "Business owners", body: "Garages, guides and kitchens: manage listings, orders and bookings in one place.", links: [{ label: "Pro Seller Hub", href: "/seller-hub/" }] },
   ],
@@ -100,14 +123,34 @@ const en = {
 export type LandingStrings = typeof en;
 
 const ar: LandingStrings = {
-  badge: "سوق سياحي محلي مدعوم بالذكاء الاصطناعي",
+  badge: "لأصحاب المزارع والمطابخ المنزلية والحِرف والضيافة",
   badgePlace: "الظفرة، أبوظبي",
-  h1Lead: "حوِّل زيارة المهرجان إلى ",
-  h1Em: "رحلات على مدار العام",
-  h1Tail: " في ربوع الظفرة",
-  subAr: "اكتشف كنوز الظفرة",
-  subEn: "رحلات برية ينسّقها الذكاء الاصطناعي وتجارب أصيلة مع المضيفين",
-  lede: "رفيقك الذكي الذي يصل زوّار مهرجان ليوا بالجولات التراثية وإقامات الصحراء والمضيفين المحليين. لا حاجة لتنزيل تطبيق: فقط امسح الرمز، خطّط، استكشف، واحجز.",
+  h1Lead: "قل ما تبيعه، ",
+  h1Em: "وصناعة تكتب عرضك",
+  h1Tail: " نيابةً عنك.",
+  tagline: BILINGUAL_TAGLINE,
+  lede: "عسل من مزرعتك، أو أكل من مطبخ بيتك، أو حِرفة تصنعها بيدك، أو مخيّم أو جولة تستضيف فيها الناس: حدّث صناعة عنه بكلامك المعتاد، وهي تكتب لك عرضًا بالعربية والإنجليزية. بلا استمارات ولا تطبيق تنزّله، ويتواصل معك المشترون مباشرة عبر واتساب.",
+  ctaVoice: "اعرض بصوتك",
+  ctaType: "أفضّل الكتابة",
+  ctaNote: "يعمل من متصفح هاتفك",
+  visitorsLead: "في زيارة إلى الظفرة؟",
+  visitorsPlan: "خطّط لرحلتك",
+  visitorsBrowse: "تصفّح السوق",
+
+  exampleTag: "مثال",
+  exampleLabel: "مثال: جملة منطوقة تتحوّل إلى عرض باللغتين",
+  exampleYouSay: "تقول",
+  exampleSpoken: "«عندنا عسل سدر من مزرعتنا في ليوا، جديد هالموسم»",
+  exampleWrites: "صناعة تكتب",
+  exampleTitleAr: "عسل سدر من مزرعة في ليوا",
+  exampleTitleEn: "Sidr honey from a Liwa farm",
+  exampleWhatsApp: "يراسلك المشترون عبر واتساب",
+
+  planTitle: "خطّط لرحلتك في الظفرة",
+  planSubtitle: "أخبرنا بنوع مركبتك والوقت المتاح لديك وما تحبّه، وتقترح عليك صناعة مسارًا بين أماكن محلية، ثم تتواصل معها مباشرة.",
+  planAsideNote: "مسار مبني من أماكن مُدرجة في صناعة الظفرة، ومسارك سيتبع اختياراتك.",
+  planSellerLead: "هل تعيش في الظفرة وتصنع شيئًا أو تستضيف الناس؟",
+  planSellerLink: "اعرضه بصوتك",
 
   planner: "مخطِّط الرحلة",
   tabPlan: "خطّط مسارك",
@@ -156,19 +199,19 @@ const ar: LandingStrings = {
   mapLabel: "خريطة المسار مع المحطات المرقّمة",
   error: "تعذّر تخطيط المسار. حاول مرة أخرى.",
 
-  showcaseRoute: "مسارك المختار بالذكاء الاصطناعي",
+  showcaseRoute: "مثال على مسار",
   showcaseRouteTitle: "من ليوا إلى المرفأ",
   step: "المحطة",
   localHost: "مضيف محلي",
-  sceneLabel: "خريطة كنتورية لكثبان ليوا والطريق إلى الساحل",
+  sceneLabel: "سيارة دفع رباعي على طريق ترابي في أرض عشبية مفتوحة تحت سماء غائمة واسعة",
 
   howEyebrow: "كيف تعمل",
-  howTitle: "كيف تعمل صناعة الظفرة — امسح، خطّط، استكشف، احجز، وعُد",
+  howTitle: "من كلامك إلى عرض جاهز، في أربع خطوات",
   steps: [
-    { title: "1. امسح الرمز", body: "بلا تنزيل تطبيق في مهرجان ليوا" },
-    { title: "2. تخطيط بالذكاء الاصطناعي", body: "مصمّم لمركبتك ووقتك المتاح" },
-    { title: "3. اكتشف أهل المنطقة", body: "احجز المزارع والمرشدين الشباب ورصد النجوم والضيافة" },
-    { title: "4. ادعم التراث", body: "دخل مباشر للأسر والمزارعين الإماراتيين" },
+    { title: "1. تكلّم أو اكتب", body: "صِف ما تبيعه أو تستضيفه، بالعربية أو الإنجليزية، كما تحكيه لجارك." },
+    { title: "2. صناعة تكتب العرض", body: "يُكتب عرضك بالعربية والإنجليزية، وتراجعه بنفسك قبل نشره." },
+    { title: "3. أضِف صورة", body: "تكفي صورة واضحة واحدة من هاتفك ليرى المشترون ما تقدّمه." },
+    { title: "4. يراسلك المشترون", body: "يتواصل معك الناس مباشرة عبر واتساب، وتتفقون على التفاصيل بينكم." },
   ],
 
   featuredEyebrow: "من السوق",
@@ -190,7 +233,7 @@ const ar: LandingStrings = {
 
   audienceTitle: "اختر طريقك",
   audiences: [
-    { who: "الزوّار", body: "خطّط مسارًا بين البلدات الست واشترِ مباشرة ممن يصنعون.", links: [{ label: "استكشف المسارات", href: "/explore/" }, { label: "السوق", href: "/marketplace/" }] },
+    { who: "الزوّار", body: "خطّط مسارًا بين البلدات الست واشترِ مباشرة ممن يصنعون.", links: [{ label: "خطّط لرحلتك", href: "/plan/" }, { label: "استكشف المسارات", href: "/explore/" }, { label: "السوق", href: "/marketplace/" }] },
     { who: "البائعون بالصوت", body: "مزارعون وأسر وشباب مبدعون: اعرض منتجًا أو تجربة بصوتك، بالعربية أو الإنجليزية.", links: [{ label: "العرض الصوتي", href: "/voice-sell/" }] },
     { who: "أصحاب الأعمال", body: "كراجات ومرشدون ومطابخ: أدر العروض والطلبات والحجوزات في مكان واحد.", links: [{ label: "مركز البائع المحترف", href: "/seller-hub/" }] },
   ],

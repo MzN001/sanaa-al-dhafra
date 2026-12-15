@@ -28,7 +28,8 @@ deployed server build.
 
 | Route | Screen |
 | --- | --- |
-| `/` | `components/landing/LandingScreen` (anchors `#how`, `#plan`) |
+| `/` | `components/landing/LandingScreen` (seller-first hero, anchor `#how`, Sanaa welcome prompt) |
+| `/plan` | `components/landing/PlanScreen` (visitor trip planner) |
 | `/explore` | `components/explore/ExploreScreen` (map + routes; reads the store) |
 | `/marketplace` | `components/marketplace/MarketplaceScreen` |
 | `/voice-sell` | `components/voice/VoiceSellScreen` |

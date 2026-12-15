@@ -313,7 +313,7 @@ function Field({ label, icon: Icon, children }: { label: string; icon: LucideIco
 function ScanPrompt() {
   const s = useStrings(LANDING);
   const { hydrated } = usePrefs();
-  const url = hydrated ? `${window.location.origin}/#plan` : "https://sanaa-aldhafra.example/#plan";
+  const url = hydrated ? `${window.location.origin}/plan/` : "https://sanaa-aldhafra.example/plan/";
   const qr = useMemo(() => {
     const m = qrMatrix(url, "M");
     return { d: qrPath(m, 2), n: m.length + 4 };

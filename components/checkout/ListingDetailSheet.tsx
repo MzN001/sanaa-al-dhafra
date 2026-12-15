@@ -215,7 +215,7 @@ export function ListingDetailSheet({ listing, open, onClose, onAction }: { listi
 }
 
 function Gallery({ listing }: { listing: Listing }) {
-  const { l, isRTL } = useT();
+  const { l, isRTL, locale } = useT();
   const s = useStrings(CHECKOUT_STRINGS);
   const photos = listing.photos;
   const [i, setI] = useState(0);
@@ -246,6 +246,10 @@ function Gallery({ listing }: { listing: Listing }) {
           className="absolute inset-0 size-full object-cover"
         />
       </AnimatePresence>
+      {/* photoKind describes the cover (photos[0]); the seller's own photos are never labelled. */}
+      {idx === 0 && !listing.directory && listing.photoKind === "illustrative" && (
+        <span className="absolute end-3 top-3 rounded-full bg-card/85 px-2.5 py-0.5 text-[0.75rem] text-ink-muted">{locale === "ar" ? "صورة توضيحية" : "Illustrative photo"}</span>
+      )}
       {many && (
         <>
           <button type="button" aria-label={s.prevPhoto} onClick={() => setI((idx - 1 + photos.length) % photos.length)} className={cn(nav, "start-3")}>

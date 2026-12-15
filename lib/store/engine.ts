@@ -18,6 +18,7 @@ import {
   DELIVERY_ZONES,
   LISTING_CATEGORIES,
   ORDER_STATUSES,
+  PHOTO_KINDS,
 } from "@/lib/store/types";
 import type {
   ActivityItem,
@@ -306,6 +307,7 @@ export function validateListingPatch(body: unknown, create = false): ListingPatc
     if (!Array.isArray(body.photos) || body.photos.length > LIMITS.photosPerListing) throw bad("photos");
     p.photos = body.photos.map((ph, i) => validatePhoto(ph, `photos.${i}`));
   }
+  if (body.photoKind !== undefined && body.photoKind !== null) p.photoKind = oneOf(body.photoKind, PHOTO_KINDS, "photoKind");
   if (body.pod !== undefined) p.pod = pod(body.pod);
   if (body.sedanOk !== undefined) p.sedanOk = bool(body.sedanOk, "sedanOk");
   if (body.whatsapp !== undefined && body.whatsapp !== "") p.whatsapp = normalizeWhatsapp(body.whatsapp);
@@ -488,6 +490,8 @@ export function applyCreateListing(state: StoreState, seller: SellerRecord, inpu
     priceAED: input.priceAED,
     priceUnit: input.priceUnit,
     photos: input.photos ?? [],
+    // The cover's origin travels with the listing so an illustrative photo is always labelled.
+    ...(input.photoKind && input.photos?.length ? { photoKind: input.photoKind } : {}),
     pod: pod(input.pod),
     sedanOk: input.sedanOk ?? true,
     whatsapp: input.whatsapp ?? seller.whatsapp,
@@ -509,7 +513,10 @@ export function applyCreateListing(state: StoreState, seller: SellerRecord, inpu
 
 export function applyUpdateListing(state: StoreState, l: Listing, patch: ListingPatch, now: string): Listing {
   const { geo, town, pod, ...rest } = patch;
+  const prevCover = l.photos[0];
   Object.assign(l, rest);
+  // photoKind describes the cover: drop it when the cover is gone or replaced without a new kind.
+  if (!l.photos.length || (patch.photos && patch.photoKind === undefined && l.photos[0] !== prevCover)) delete l.photoKind;
   if (pod) l.pod = { ...l.pod, ...pod };
   if (town || geo) {
     l.town = town ?? l.town;

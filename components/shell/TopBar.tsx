@@ -25,7 +25,8 @@ import { usePrefs } from "@/lib/prefs";
  *   start — brand lockup (mark + SANAA AL DHAFRA / صناعة الظفرة) → "/"
  *   links — ≥1100px: How It Works · Explore Routes · Marketplace · Voice
  *           Listing · Pro Seller Hub, sliding burnt-orange underline on the active one
- *   end   — AR/EN · Plan Your Trip (primary) · Become a Seller (outline, ≥1320px)
+ *           (items marked menuOnly, e.g. /plan, appear only in the menu sheet)
+ *   end   — AR/EN · Plan Your Trip → /plan/ (primary) · Become a Seller (outline, ≥1320px)
  *           · Ask Sanaa · dark mode · menu (<1100px)
  * Cream bar; a hairline + slight translucency appear once it is stuck.
  */
@@ -79,7 +80,7 @@ export function TopBar() {
         {/* Links (≥1100px) */}
         <nav aria-label={t("nav.mainNav")} className="mx-auto hidden min-[1100px]:block">
           <ul className="flex items-center">
-            {NAV_ITEMS.map((item) => {
+            {NAV_ITEMS.filter((item) => !item.menuOnly).map((item) => {
               const active = isActive(pathname, item.href);
               return (
                 <li key={item.href}>

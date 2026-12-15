@@ -215,8 +215,8 @@ export function fallbackDraft(req: Pick<VoiceRequest, "transcript">): VoiceDraft
     category,
     title: { en: `${meta.name.en}${placeEn}`.slice(0, 90), ar: `${meta.name.ar}${placeAr}`.slice(0, 90) },
     description: {
-      en: `${who ? `${who} offers` : "A local seller offers"} ${meta.name.en.toLowerCase()}${placeEn}. This listing was spoken, not typed, so ask the seller for any details on WhatsApp.`,
-      ar: `${who ? `يقدّم ${who}` : "يقدّم بائع محلي"} ${meta.name.ar}${placeAr}. هذا الإعلان سُجّل بالصوت، فاسأل البائع عن أي تفاصيل عبر واتساب.`,
+      en: `${who ? `${who} offers` : "A local seller offers"} ${meta.name.en.toLowerCase()}${placeEn}. This listing was made quickly from the seller's own words, so ask the seller for any details on WhatsApp.`,
+      ar: `${who ? `يقدّم ${who}` : "يقدّم بائع محلي"} ${meta.name.ar}${placeAr}. هذا الإعلان كُتب بسرعة من كلام البائع نفسه، فاسأل البائع عن أي تفاصيل عبر واتساب.`,
     },
     sellerName: who ? namePair(who) : null,
     town,

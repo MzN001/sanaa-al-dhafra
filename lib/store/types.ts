@@ -51,6 +51,15 @@ export type ListingStatus = "live" | "paused" | "draft";
 
 export type Pod = { wheelchair: boolean; pavedPath: boolean; kidFriendly: boolean };
 
+/**
+ * Where a seller listing's cover photo (photos[0]) came from.
+ *   own          — the seller's own photo (never labelled)
+ *   illustrative — a free-licence stock photo picked for the category (labelled "Illustrative photo")
+ * Absent = own / unknown (all listings created before this field existed).
+ */
+export type PhotoKind = "own" | "illustrative";
+export const PHOTO_KINDS: readonly PhotoKind[] = ["own", "illustrative"] as const;
+
 export type DiscountCode = {
   /** Uppercase A–Z/0–9, 3–16 chars. */
   code: string;
@@ -92,6 +101,8 @@ export type Listing = {
    * or data: URLs (local/offline mode). May be empty → <CategoryArt>.
    */
   photos: string[];
+  /** Origin of the cover photo. Only set when photos is non-empty. Directory entries use `directory` instead. */
+  photoKind?: PhotoKind;
   pod: Pod;
   /** Reachable by a normal sedan (false = 4x4 only). */
   sedanOk: boolean;
@@ -321,6 +332,8 @@ export type ListingInput = {
   priceAED: number;
   priceUnit: PriceUnit;
   photos?: string[];
+  /** Origin of photos[0]; ignored when there are no photos. */
+  photoKind?: PhotoKind;
   pod?: Partial<Pod>;
   sedanOk?: boolean;
   /** Defaults to the seller's number. */

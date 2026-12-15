@@ -1,13 +1,13 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { Check, ChevronDown, FastForward, Keyboard, MicOff, Play, RotateCcw, Square, Volume2 } from "lucide-react";
+import { ArrowRight, Check, FastForward, Keyboard, Mic, MicOff, Play, RotateCcw, Square, Volume2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { cn } from "@/lib/cn";
+import { interpolate } from "@/lib/i18n";
 import { DURATION, EASE_OUT } from "@/lib/motion";
 import { getRecognitionCtor, speakIn, useRecognitionSupport } from "./browser";
 import type { Recognition } from "./browser";
-import { htmlLang, isRtlLang, TRANSCRIPT_MAX } from "./contract";
+import { detectTypedLang, htmlLang, isRtlLang, TRANSCRIPT_MAX, TYPED_MIN } from "./contract";
 import type { SpokenLang } from "./contract";
 import { DEMOS } from "./demos";
 import type { DemoId } from "./demos";
@@ -28,11 +28,17 @@ type Notice = "denied" | "failed" | "empty" | null;
 
 const tidy = (s: string) => s.replace(/\s+/g, " ").trim();
 
+/** "voice" = microphone, "type" = typing box, null = not chosen yet (typing when speech is unsupported). */
+export type InputMode = "voice" | "type" | null;
+export type EntryVia = "voice" | "typed";
+
 export function ListenStep({
   s,
   guide,
   spokenLang,
   onSpokenLang,
+  inputMode,
+  onInputMode,
   initialTranscript,
   onDone,
 }: {
@@ -40,16 +46,21 @@ export function ListenStep({
   guide: Guide;
   spokenLang: SpokenLang;
   onSpokenLang: (l: SpokenLang) => void;
+  inputMode: InputMode;
+  onInputMode: (m: "voice" | "type") => void;
   initialTranscript: string;
-  onDone: (transcript: string, lang: SpokenLang) => void;
+  onDone: (transcript: string, lang: SpokenLang, via: EntryVia) => void;
 }) {
   const supported = useRecognitionSupport();
-  const [mode, setMode] = useState<Mode>(initialTranscript ? "heard" : "idle");
-  const [finalText, setFinalText] = useState(initialTranscript);
+  const [mode, setMode] = useState<Mode>(initialTranscript && inputMode !== "type" ? "heard" : "idle");
+  const [finalText, setFinalText] = useState(inputMode !== "type" ? initialTranscript : "");
   const [interim, setInterim] = useState("");
   const [notice, setNotice] = useState<Notice>(null);
   const [demoLang, setDemoLang] = useState<SpokenLang | null>(null);
-  const [typed, setTyped] = useState("");
+  const [typed, setTyped] = useState(inputMode === "type" ? initialTranscript : "");
+  const typeRef = useRef<HTMLTextAreaElement>(null);
+  /** Typing is the default where the browser cannot listen. */
+  const typing = inputMode === "type" || (inputMode === null && supported === false);
 
   const recRef = useRef<Recognition | null>(null);
   const finalRef = useRef("");
@@ -188,6 +199,22 @@ export function ListenStep({
   const cannotListen = supported === false;
   const listening = mode === "recording" || mode === "demo";
 
+  const typedText = tidy(typed);
+  const typedReady = typedText.length >= TYPED_MIN;
+  // Typed text goes straight on: it was read while writing, so there is no "this is what I heard" check.
+  const submitTyped = () => {
+    if (!typedReady) return;
+    guide.stop();
+    onDone(typedText.slice(0, TRANSCRIPT_MAX), detectTypedLang(typedText), "typed");
+  };
+  const chooseInput = (m: "voice" | "type") => {
+    if (m === "type" && typing) return;
+    guide.stop();
+    setNotice(null);
+    onInputMode(m);
+    if (m === "type") window.setTimeout(() => typeRef.current?.focus(), 60);
+  };
+
   return (
     <div className="flex flex-col items-center gap-6 sm:gap-8">
       {mode === "heard" ? (
@@ -206,7 +233,7 @@ export function ListenStep({
             {finalText}
           </blockquote>
           <div className="sticky bottom-0 z-10 -mx-2 flex w-[calc(100%+1rem)] flex-col items-stretch gap-3 bg-sand/95 px-2 py-3 backdrop-blur-sm sm:static sm:mx-0 sm:w-full sm:flex-row sm:justify-center sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
-            <BigButton variant="accent" icon={Check} onClick={() => onDone(finalText, heardLang)} className="sm:min-w-64">
+            <BigButton variant="accent" icon={Check} onClick={() => onDone(finalText, heardLang, "voice")} className="sm:min-w-64">
               {s.useThis}
             </BigButton>
             <BigButton variant="secondary" size="lg" icon={RotateCcw} onClick={again} className="sm:self-center">
@@ -217,11 +244,65 @@ export function ListenStep({
       ) : (
         <>
           {!listening && (
-            <BigButton size="lg" variant="secondary" icon={guide.speaking ? Square : Volume2} aria-pressed={guide.speaking} onClick={() => guide.toggle(s.intro)}>
+            <BigButton size="lg" variant="secondary" icon={guide.speaking ? Square : Volume2} aria-pressed={guide.speaking} onClick={() => guide.toggle(typing ? s.typeIntro : s.intro)}>
               {guide.speaking ? s.stopVoice : s.hearInstructions}
             </BigButton>
           )}
 
+          {/* Two equal ways in: speak or type. Always visible, so the seller can switch at any time. */}
+          {!listening && (
+            <div role="group" aria-label={`${s.inputSpeak} · ${s.typeInstead}`} className="grid w-full grid-cols-2 gap-3">
+              <Tile icon={Mic} selected={!typing} onClick={() => chooseInput("voice")} sub={s.inputSpeakSub} className="px-4">
+                {s.inputSpeak}
+              </Tile>
+              <Tile icon={Keyboard} selected={typing} onClick={() => chooseInput("type")} sub={s.typeInsteadSub} className="px-4">
+                {s.typeInstead}
+              </Tile>
+            </div>
+          )}
+
+          {typing ? (
+            <section aria-labelledby="voice-type-title" className="flex w-full flex-col gap-4 rounded-card border-[1.5px] border-accent/45 bg-card p-5 shadow-card sm:p-6">
+              <h2 id="voice-type-title" className="text-center text-[1.75rem] font-semibold leading-tight text-balance sm:text-[2rem]">
+                {s.typeTitle}
+              </h2>
+              <div className="flex flex-col gap-1">
+                <label htmlFor="voice-type" className="text-[1.125rem] font-medium text-ink">
+                  {s.typeLabel}
+                </label>
+                <p id="voice-type-hint" className="text-[1rem] text-ink-muted">
+                  {s.typeHint}
+                </p>
+              </div>
+              <textarea
+                ref={typeRef}
+                id="voice-type"
+                dir="auto"
+                rows={6}
+                maxLength={TRANSCRIPT_MAX}
+                value={typed}
+                placeholder={s.typePlaceholder}
+                aria-describedby="voice-type-hint voice-type-count"
+                onChange={(e) => setTyped(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) submitTyped();
+                }}
+                className="min-h-48 w-full resize-y rounded-xl border-2 border-line-strong bg-sand p-4 text-[1.25rem] leading-relaxed text-ink [overflow-wrap:anywhere] placeholder:text-ink-subtle focus-visible:border-accent focus-visible:outline-none"
+              />
+              <p id="voice-type-count" className="tabular -mt-2 text-end text-[0.9375rem] text-ink-muted">
+                {interpolate(s.typeCount, { n: typed.length, max: TRANSCRIPT_MAX })}
+              </p>
+              <BigButton variant="accent" icon={ArrowRight} iconClassName="rtl:-scale-x-100" disabled={!typedReady} onClick={submitTyped} fullWidth>
+                {s.continue}
+              </BigButton>
+              {!typedReady && typedText.length > 0 && (
+                <p role="status" className="text-center text-[1rem] text-ink-muted">
+                  {s.typeTooShort}
+                </p>
+              )}
+            </section>
+          ) : (
+          <>
           {cannotListen ? (
             <div role="status" className="flex w-full flex-col items-center gap-4 rounded-card border border-line bg-card p-6 text-center">
               <MicOff aria-hidden className="size-12 text-ink-muted" />
@@ -307,32 +388,7 @@ export function ListenStep({
               </div>
             </section>
           )}
-
-          {/* Typing is allowed, never required */}
-          {!listening && (cannotListen || notice) && (
-            <details className="group w-full rounded-card border border-line bg-card">
-              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-center gap-2.5 px-5 text-[1.0625rem] font-medium [&::-webkit-details-marker]:hidden">
-                <Keyboard aria-hidden className="size-6" />
-                {s.typeInstead}
-                <ChevronDown aria-hidden className="size-5 transition-transform group-open:rotate-180" />
-              </summary>
-              <div className="flex flex-col gap-3 px-5 pb-5">
-                <label htmlFor="voice-type" className="text-[1rem] text-ink-muted">
-                  {s.typeLabel}
-                </label>
-                <textarea
-                  id="voice-type"
-                  rows={4}
-                  maxLength={TRANSCRIPT_MAX}
-                  value={typed}
-                  onChange={(e) => setTyped(e.target.value)}
-                  className="w-full rounded-xl border-2 border-line-strong bg-sand p-4 text-[1.25rem] leading-relaxed focus-visible:border-accent focus-visible:outline-none"
-                />
-                <BigButton size="lg" icon={Check} disabled={tidy(typed).length < 3} onClick={() => onDone(tidy(typed), spokenLang)} className={cn("self-center")}>
-                  {s.typeUse}
-                </BigButton>
-              </div>
-            </details>
+          </>
           )}
         </>
       )}
