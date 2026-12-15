@@ -54,3 +54,13 @@ Camera moves use Remotion's `interpolate()` with easing curves and `spring()` fo
 - Every website screen is a screenshot of the live site at https://sanaa-al-dhafra.vercel.app.
 - In scene 3 the listing photo card is a real screenshot from the site's listing flow. The title, WhatsApp message and QR card beside it are drawn for the video to explain what the flow produces.
 - The passport stamp animation in scene 4 is drawn over the real passport page.
+
+## Showcase video (Brag)
+
+A second composition, `Brag`, is a 97-second walkthrough of the site with narration: real screens in a browser window, a cursor clicking the real controls, and the Arabic listing line spoken by the same narrator. Source is in `src/brag/`.
+
+```bash
+npm run brag:voice    # record the narration (Edge online TTS, Brian multilingual)
+npm run brag:music    # build the beat-snapped timeline and compose the music
+npm run brag:render   # render to ../brag-output/brag.mp4
+```

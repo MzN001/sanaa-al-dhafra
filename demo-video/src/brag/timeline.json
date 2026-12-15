@@ -1,0 +1,139 @@
+{
+  "fps": 30,
+  "bpm": 100,
+  "total": 2916,
+  "scenes": [
+    {
+      "id": "hook",
+      "from": 0,
+      "frames": 252
+    },
+    {
+      "id": "reveal",
+      "from": 252,
+      "frames": 360
+    },
+    {
+      "id": "comfort",
+      "from": 612,
+      "frames": 288
+    },
+    {
+      "id": "voice",
+      "from": 900,
+      "frames": 576
+    },
+    {
+      "id": "market",
+      "from": 1476,
+      "frames": 396
+    },
+    {
+      "id": "plan",
+      "from": 1872,
+      "frames": 432
+    },
+    {
+      "id": "return",
+      "from": 2304,
+      "frames": 360
+    },
+    {
+      "id": "outro",
+      "from": 2664,
+      "frames": 252
+    }
+  ],
+  "lines": [
+    {
+      "id": "hook",
+      "scene": "hook",
+      "lang": "en",
+      "text": "Every December, Liwa Festival fills the desert. Then everyone drives home.",
+      "file": "brag/hook.mp3",
+      "from": 14,
+      "frames": 183
+    },
+    {
+      "id": "reveal",
+      "scene": "reveal",
+      "lang": "en",
+      "text": "Sanaa Al Dhafra keeps them connected. It is a local marketplace and trip planner for Al Dhafra, and it opens in any phone browser. Nothing to download.",
+      "file": "brag/reveal.mp3",
+      "from": 266,
+      "frames": 312
+    },
+    {
+      "id": "comfort",
+      "scene": "comfort",
+      "lang": "en",
+      "text": "Every page has a comfort bar: larger text, sunlight contrast, read-aloud, and the whole site in Arabic.",
+      "file": "brag/comfort.mp3",
+      "from": 626,
+      "frames": 250
+    },
+    {
+      "id": "voice1",
+      "scene": "voice",
+      "lang": "en",
+      "text": "Sellers don't fill in forms. They just say what they sell.",
+      "file": "brag/voice1.mp3",
+      "from": 914,
+      "frames": 116
+    },
+    {
+      "id": "voice-ar",
+      "scene": "voice",
+      "lang": "ar",
+      "text": "عسل سدر طبيعي من ليوا وتمور خلاص، السعر تسعون درهماً.",
+      "file": "brag/voice-ar.mp3",
+      "from": 1040,
+      "frames": 177
+    },
+    {
+      "id": "voice2",
+      "scene": "voice",
+      "lang": "en",
+      "text": "Sanaa turns that one sentence into a listing, in Arabic and in English, with a photo, a price, and a WhatsApp contact.",
+      "file": "brag/voice2.mp3",
+      "from": 1227,
+      "frames": 208
+    },
+    {
+      "id": "market",
+      "scene": "market",
+      "lang": "en",
+      "text": "Buyers browse the marketplace. Products to order for delivery or pickup, and experiences to book. Listings from our real testers carry a Real user badge.",
+      "file": "brag/market.mp3",
+      "from": 1490,
+      "frames": 326
+    },
+    {
+      "id": "plan",
+      "scene": "plan",
+      "lang": "en",
+      "text": "Visitors plan a road trip. Choose a sedan or a four-by-four, the time you have, and what you enjoy. Sanaa suggests a route between real local places, across the towns of Al Dhafra.",
+      "file": "brag/plan.mp3",
+      "from": 1886,
+      "frames": 362
+    },
+    {
+      "id": "return",
+      "scene": "return",
+      "lang": "en",
+      "text": "Sellers get a hub, with a QR card for the counter. Visitors collect a passport stamp in each of six towns, and off-season offers give them a reason to come back.",
+      "file": "brag/return.mp3",
+      "from": 2318,
+      "frames": 303
+    },
+    {
+      "id": "outro",
+      "scene": "outro",
+      "lang": "en",
+      "text": "Sanaa Al Dhafra. From visitors, to lasting opportunity.",
+      "file": "brag/outro.mp3",
+      "from": 2678,
+      "frames": 136
+    }
+  ]
+}

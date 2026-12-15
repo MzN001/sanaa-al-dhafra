@@ -1,0 +1,15 @@
+{
+  "voice": "en-US-BrianMultilingualNeural",
+  "lines": [
+    { "id": "hook", "scene": "hook", "text": "Every December, Liwa Festival fills the desert. Then everyone drives home." },
+    { "id": "reveal", "scene": "reveal", "text": "Sanaa Al Dhafra keeps them connected. It is a local marketplace and trip planner for Al Dhafra, and it opens in any phone browser. Nothing to download." },
+    { "id": "comfort", "scene": "comfort", "text": "Every page has a comfort bar: larger text, sunlight contrast, read-aloud, and the whole site in Arabic." },
+    { "id": "voice1", "scene": "voice", "text": "Sellers don't fill in forms. They just say what they sell." },
+    { "id": "voice-ar", "scene": "voice", "lang": "ar", "text": "عسل سدر طبيعي من ليوا وتمور خلاص، السعر تسعون درهماً." },
+    { "id": "voice2", "scene": "voice", "text": "Sanaa turns that one sentence into a listing, in Arabic and in English, with a photo, a price, and a WhatsApp contact." },
+    { "id": "market", "scene": "market", "text": "Buyers browse the marketplace. Products to order for delivery or pickup, and experiences to book. Listings from our real testers carry a Real user badge." },
+    { "id": "plan", "scene": "plan", "text": "Visitors plan a road trip. Choose a sedan or a four-by-four, the time you have, and what you enjoy. Sanaa suggests a route between real local places, across the towns of Al Dhafra." },
+    { "id": "return", "scene": "return", "text": "Sellers get a hub, with a QR card for the counter. Visitors collect a passport stamp in each of six towns, and off-season offers give them a reason to come back." },
+    { "id": "outro", "scene": "outro", "text": "Sanaa Al Dhafra. From visitors, to lasting opportunity." }
+  ]
+}

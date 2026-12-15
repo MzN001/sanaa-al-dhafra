@@ -9,7 +9,10 @@
     "voiceover": "node scripts/generate-voiceover.mjs",
     "render": "remotion render src/index.ts SanaaDemo out/sanaa-al-dhafra-demo.mp4",
     "music": "node scripts/make-music.mjs",
-    "screens:phone": "node scripts/capture-phone.mjs"
+    "screens:phone": "node scripts/capture-phone.mjs",
+    "brag:voice": "node scripts/brag-voice.mjs",
+    "brag:music": "node scripts/brag-music.mjs",
+    "brag:render": "remotion render src/index.ts Brag ../brag-output/brag.mp4"
   },
   "dependencies": {
     "@remotion/bundler": "^4.0.550",
