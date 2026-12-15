@@ -849,3 +849,39 @@ html[data-contrast="high"] { --switch-off: #6b7280; }
 .ios-switch.lg::after { height: 1.5rem; width: 1.5rem; }
 .ios-switch.lg[data-on="true"]::after { inset-inline-start: calc(100% - 1.5rem - 2px); }
 @media (prefers-reduced-motion: reduce) { .ios-switch, .ios-switch::after { transition: none; } }
+
+/* Flowing greenery: soft green shapes that drift on their own across the top
+   of every page (not tied to the cursor). Hidden in Sunlight contrast; still
+   under reduced motion. */
+body { isolation: isolate; overflow-x: clip; position: relative; }
+body::before,
+body::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  top: -8rem; border-radius: 50%; filter: blur(70px); will-change: transform;
+}
+body::before {
+  left: -6%; width: 46rem; height: 34rem; max-width: 90vw;
+  background: radial-gradient(closest-side, rgb(46 139 87 / 0.5), rgb(46 139 87 / 0.18) 60%, transparent);
+  animation: flow-a 26s ease-in-out infinite alternate;
+}
+body::after {
+  left: 48%; top: 4rem; width: 40rem; height: 30rem; max-width: 80vw;
+  background: radial-gradient(closest-side, rgb(30 63 50 / 0.42), rgb(120 170 120 / 0.2) 60%, transparent);
+  animation: flow-b 34s ease-in-out infinite alternate;
+}
+html[data-theme="dark"] body::before, html[data-theme="dark"] body::after { opacity: 0.45; }
+html[data-contrast="high"] body::before, html[data-contrast="high"] body::after { display: none; }
+@keyframes flow-a {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  25% { transform: translate3d(22vw, 6rem, 0) scale(1.15) rotate(12deg); }
+  50% { transform: translate3d(38vw, -2rem, 0) scale(0.9); }
+  75% { transform: translate3d(14vw, 12rem, 0) scale(1.1) rotate(-10deg); }
+  100% { transform: translate3d(48vw, 4rem, 0) scale(1); }
+}
+@keyframes flow-b {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  30% { transform: translate3d(-30vw, 8rem, 0) scale(1.2); }
+  60% { transform: translate3d(-12vw, -5rem, 0) scale(0.85) rotate(15deg); }
+  100% { transform: translate3d(-42vw, 10rem, 0) scale(1.1); }
+}
+@media (prefers-reduced-motion: reduce) { body::before, body::after { animation: none; } }
