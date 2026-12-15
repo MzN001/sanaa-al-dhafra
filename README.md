@@ -92,7 +92,7 @@ remembered on the device.
 - **Voice first, Arabic first.** The listing flow was designed for someone who has never filled in an online form. A recorded Arabic voice guide talks them through every step.
 - **Bilingual by default.** Every listing exists in Arabic and English from the moment it is published, with a proper right-to-left layout rather than a translated afterthought.
 - **Honest by design.** Listed businesses are real, each with a link to its public source. WhatsApp buttons appear only where the business publishes a number. Illustrative photos are labelled as illustrative.
-- **Built for the phone in your hand.** Bottom tabs, a side menu and a big buy-or-sell welcome make it feel like an app, with nothing to install.
+- **Built for the phone in your hand.** Bottom tabs, a side menu and a big welcome popup make it feel like an app, with nothing to install.
 - **Community track, community shaped.** Built for the hackathon's *Track 2: Community*, with the aim of putting real Al Dhafra sellers in front of real buyers.
 
 ## Where it's going
