@@ -55,6 +55,7 @@ let counter = 0;
 /** Speak `text`. Cancels the previous utterance. Returns false if unsupported. */
 export function speak(text: string, locale: Locale, id?: string): boolean {
   if (!isSpeechSupported() || !text.trim()) return false;
+  stopClip();
   const synth = window.speechSynthesis;
   // The device's voice list is loaded and has no voice for this language (common for
   // Arabic on Windows desktops): speaking would be silent, so report failure instead.
@@ -77,7 +78,47 @@ export function speak(text: string, locale: Locale, id?: string): boolean {
   return true;
 }
 
+let clip: HTMLAudioElement | null = null;
+function stopClip() {
+  if (clip) {
+    clip.onended = clip.onerror = null;
+    clip.pause();
+    clip = null;
+  }
+}
+
+/**
+ * Play a recorded clip (used for the Arabic voice guide, so it works on devices
+ * without an Arabic voice). Shares the speaking state with speak(). If the file
+ * cannot play, `onFail` runs so the caller can fall back.
+ */
+export function playClip(url: string, id: string, onFail?: () => void): boolean {
+  if (typeof window === "undefined" || typeof Audio === "undefined") return false;
+  if (isSpeechSupported()) window.speechSynthesis.cancel();
+  stopClip();
+  const a = new Audio(url);
+  clip = a;
+  const end = () => {
+    if (clip === a) clip = null;
+    if (state.speakingId === id) emit({ speakingId: null });
+  };
+  a.onended = end;
+  a.onerror = () => {
+    end();
+    onFail?.();
+  };
+  emit({ speakingId: id });
+  a.play().catch(() => {
+    if (clip === a) {
+      end();
+      onFail?.();
+    }
+  });
+  return true;
+}
+
 export function cancelSpeech() {
+  stopClip();
   if (isSpeechSupported()) window.speechSynthesis.cancel();
   emit({ speakingId: null });
 }

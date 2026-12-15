@@ -13,7 +13,7 @@ import { cn } from "@/lib/cn";
 import { interpolate, useStrings, useT } from "@/lib/i18n";
 import type { Bilingual } from "@/lib/i18n";
 import { DURATION, EASE_OUT } from "@/lib/motion";
-import { cancelSpeech, speak, useSpeech } from "@/lib/speech";
+import { cancelSpeech, playClip, speak, useSpeech } from "@/lib/speech";
 import { createListing, forgetSeller, StoreError, useStore } from "@/lib/store/client";
 import type { Listing, ListingInput } from "@/lib/store/types";
 import { EXPERIENCE_UNITS, parseDraft, PRODUCT_UNITS, VOICE_DEMO_WHATSAPP } from "./contract";
@@ -102,6 +102,9 @@ function nextAfterDraft(d: VoiceDraft, phoneSkipped: boolean): Step {
 
 const STEP_INDEX: Record<Step, number> = { listen: 0, photo: 1, thinking: 2, town: 2, price: 2, phone: 2, review: 2, done: 3 };
 
+/** Guide prompts that have a recorded Arabic clip in public/audio/guide-ar/<key>.wav. */
+const GUIDE_CLIPS = ["intro", "heardPrompt", "photoPrompt", "thinkingPrompt", "townPrompt", "pricePrompt", "phonePrompt", "reviewPrompt", "livePrompt"] as const;
+
 /* ============================================================ screen */
 
 export function VoiceSellScreen() {
@@ -135,11 +138,20 @@ export function VoiceSellScreen() {
   const [caption, setCaption] = useState<string | null>(null);
   const sayGuide = useCallback(
     (text: string) => {
-      const ok = speak(text, locale, GUIDE_ID);
-      setCaption(ok ? null : text);
-      return ok;
+      const viaVoice = () => {
+        const ok = speak(text, locale, GUIDE_ID);
+        setCaption(ok ? null : text);
+        return ok;
+      };
+      // Arabic guide prompts have recorded clips, so they play on every device.
+      const key = locale === "ar" ? GUIDE_CLIPS.find((k) => s[k] === text) : undefined;
+      if (key) {
+        setCaption(null);
+        return playClip(`/audio/guide-ar/${key}.wav`, GUIDE_ID, viaVoice) || viaVoice();
+      }
+      return viaVoice();
     },
-    [locale],
+    [locale, s],
   );
   const guide = useMemo<Guide>(
     () => ({
