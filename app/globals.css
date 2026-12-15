@@ -884,3 +884,14 @@ html[data-contrast="high"] body::before, html[data-contrast="high"] body::after 
   100% { transform: translate3d(-70vw, 12rem, 0) scale(1.05); }
 }
 @media (prefers-reduced-motion: reduce) { body::before, body::after { animation: none; } }
+
+/* Phone tab bar height (components/shell/BottomTabs.tsx); 0 where it is not shown. */
+:root { --tabs-h: 0px; }
+@media (max-width: 767.98px) {
+  body:has(.bottom-tabs) { --tabs-h: calc(4rem + env(safe-area-inset-bottom)); }
+}
+
+/* The drifting background shapes on <body> must never widen the page. Clipping
+   on <body> alone is handed to the viewport, and phones then lay the page out
+   wider than the screen (fixed bars drift off the edge); clip on <html> too. */
+html { overflow-x: clip; }

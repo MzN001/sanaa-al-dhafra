@@ -85,7 +85,7 @@ export function MenuSheet({ open, onClose, readyStamps }: { open: boolean; onClo
             initial={{ x: from }}
             animate={{ x: 0, transition: { duration: 0.45, ease: EASE_OUT } }}
             exit={{ x: from, transition: { duration: 0.25, ease: [0.7, 0, 0.84, 0] } }}
-            className="absolute inset-y-0 end-0 flex w-full max-w-sm flex-col bg-sand text-ink shadow-float"
+            className="absolute inset-y-0 end-0 flex w-[86%] max-w-sm flex-col border-s border-line bg-sand text-ink shadow-float"
           >
             <div className="flex h-[var(--bar-h)] shrink-0 items-center justify-between px-4 sm:px-6">
               <Link href="/" onClick={onClose} className="flex min-h-11 items-center gap-2.5 rounded-full" aria-label={t("nav.home")}>
@@ -120,12 +120,14 @@ export function MenuSheet({ open, onClose, readyStamps }: { open: boolean; onClo
                         aria-current={active ? "page" : undefined}
                         className={cn(
                           "group flex items-center justify-between gap-4 border-b border-line leading-tight text-ink transition-colors hover:text-accent-ink",
-                          i < NAV_ITEMS.length ? "min-h-15 py-3 font-display text-[1.5rem] font-medium" : "min-h-12 py-2 text-lg font-medium text-ink-muted",
+                          i < NAV_ITEMS.length ? "min-h-14 py-2.5 font-display text-[1.1875rem] font-medium" : "min-h-12 py-2 text-[1.0625rem] font-medium text-ink-muted",
                           active && "text-accent-ink",
                         )}
                       >
-                        <span className="flex items-baseline gap-2">
-                          {active && <span aria-hidden className="size-2 translate-y-[-0.3em] rounded-full bg-terracotta" />}
+                        <span className="flex items-center gap-3">
+                          <span aria-hidden className={cn("grid size-10 shrink-0 place-items-center rounded-full", active ? "bg-[var(--brand)] text-[var(--on-brand)]" : "bg-accent-soft text-accent-ink")}>
+                            <item.icon className="size-5" strokeWidth={1.9} />
+                          </span>
                           {t(item.label)}
                           {badge !== null && (
                             <sup aria-hidden className="tabular text-sm font-semibold text-terracotta-ink">
@@ -150,10 +152,7 @@ export function MenuSheet({ open, onClose, readyStamps }: { open: boolean; onClo
                 <span lang={locale === "ar" ? "en" : "ar"}>{t("common.otherLanguage")}</span>
               </button>
               <div className="mt-6 flex flex-col gap-3">
-                <Button href={NAV_CTA.planTrip.href} onClick={onClose} variant="primary" size="lg" fullWidth>
-                  {t(NAV_CTA.planTrip.label)}
-                </Button>
-                <Button href={NAV_CTA.becomeSeller.href} onClick={onClose} variant="secondary" size="lg" fullWidth>
+                <Button href={NAV_CTA.becomeSeller.href} onClick={onClose} variant="primary" size="lg" fullWidth>
                   {t(NAV_CTA.becomeSeller.label)}
                 </Button>
               </div>

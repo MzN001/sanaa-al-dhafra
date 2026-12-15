@@ -41,6 +41,13 @@ export function TopBar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const bar = useRef<HTMLElement>(null);
 
+  // The phone tab bar's "Menu" tab opens the same drawer.
+  useEffect(() => {
+    const open = () => setMenuOpen(true);
+    window.addEventListener("sanaa:menu", open);
+    return () => window.removeEventListener("sanaa:menu", open);
+  }, []);
+
   useEffect(() => {
     const on = () => {
       const top = bar.current?.getBoundingClientRect().top ?? 1;

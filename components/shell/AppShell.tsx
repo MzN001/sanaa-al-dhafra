@@ -3,6 +3,7 @@
 import { MotionConfig } from "motion/react";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { BottomTabs } from "@/components/shell/BottomTabs";
 import { AskMurshidPanel } from "@/components/shell/AskMurshidPanel";
 import { ComfortBar } from "@/components/shell/ComfortBar";
 import { Footer } from "@/components/shell/Footer";
@@ -40,7 +41,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           {t("common.skipToContent")}
         </a>
         <AskMurshidPanel />
-        <div className="flex min-h-dvh flex-col">
+        <div className="flex min-h-dvh flex-col pb-[var(--tabs-h)]">
           <ComfortBar />
           <TopBar />
           <main
@@ -57,6 +58,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </main>
           <Footer />
         </div>
+        <BottomTabs />
         <IntroReveal />
       </ShellProvider>
     </MotionConfig>
