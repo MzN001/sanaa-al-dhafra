@@ -44,3 +44,5 @@ next-env.d.ts
 
 .vercel
 .photo-work/
+demo-video/node_modules/
+demo-video/out/

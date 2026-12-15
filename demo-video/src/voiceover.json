@@ -1,0 +1,112 @@
+{
+  "voice": "en-US-GuyNeural",
+  "scenes": [
+    {
+      "id": "scene1",
+      "file": "audio/scene1.mp3",
+      "startSec": 1,
+      "durationSec": 14.28,
+      "cues": [
+        {
+          "from": 1,
+          "to": 4.47,
+          "text": "Every December, hundreds of thousands visit Liwa Festival,"
+        },
+        {
+          "from": 4.47,
+          "to": 7.75,
+          "text": "yet when they drive home, most of the value leaves with"
+        },
+        {
+          "from": 7.75,
+          "to": 10.62,
+          "text": "them. Watch how one QR scan on a shop wall turns"
+        },
+        {
+          "from": 10.62,
+          "to": 15.28,
+          "text": "festival crowds into year-round opportunity across all six towns of Al Dhafra."
+        }
+      ]
+    },
+    {
+      "id": "scene2",
+      "file": "audio/scene2.mp3",
+      "startSec": 24,
+      "durationSec": 13.46,
+      "cues": [
+        {
+          "from": 24,
+          "to": 28.24,
+          "text": "No app download needed. Visitors filter safe routes for normal sedans"
+        },
+        {
+          "from": 28.24,
+          "to": 32.98,
+          "text": "or four-by-fours, check accessibility for elders and People of Determination,"
+        },
+        {
+          "from": 32.98,
+          "to": 37.46,
+          "text": "and discover authentic farms, shops, and guides across the entire region."
+        }
+      ]
+    },
+    {
+      "id": "scene3",
+      "file": "audio/scene3.mp3",
+      "startSec": 61,
+      "durationSec": 14.35,
+      "cues": [
+        {
+          "from": 61,
+          "to": 65.91,
+          "text": "Even non-technical elders, home kitchens, and People of Determination can list"
+        },
+        {
+          "from": 65.91,
+          "to": 69.94,
+          "text": "their business in seconds. Just speak in Arabic or any language,"
+        },
+        {
+          "from": 69.94,
+          "to": 73.84,
+          "text": "and our AI builds a bilingual storefront and WhatsApp catalog,"
+        },
+        {
+          "from": 73.84,
+          "to": 75.35,
+          "text": "ready for Liwa visitors."
+        }
+      ]
+    },
+    {
+      "id": "scene4",
+      "file": "audio/scene4.mp3",
+      "startSec": 105,
+      "durationSec": 13.2,
+      "cues": [
+        {
+          "from": 105,
+          "to": 109.23,
+          "text": "Tech-savvy youth and businesses manage orders in the Pro Seller Hub,"
+        },
+        {
+          "from": 109.23,
+          "to": 113.84,
+          "text": "while the six-city Explorer Passport brings visitors back from February to"
+        },
+        {
+          "from": 113.84,
+          "to": 117.27,
+          "text": "November. Sanaa Al Dhafra: leaving the region stronger,"
+        },
+        {
+          "from": 117.27,
+          "to": 118.2,
+          "text": "all year round."
+        }
+      ]
+    }
+  ]
+}
