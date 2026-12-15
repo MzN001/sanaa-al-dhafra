@@ -97,6 +97,11 @@ export function Footer() {
             {t("footer.rights")}
           </p>
           <p>{t("footer.sampleNote")}</p>
+          <p>
+            <a href="/photos/CREDITS.txt" className="link">
+              {locale === "ar" ? "مصادر الصور (صور توضيحية بترخيص حر)" : "Photo credits (illustrative, free-licence images)"}
+            </a>
+          </p>
         </div>
       </div>
     </footer>

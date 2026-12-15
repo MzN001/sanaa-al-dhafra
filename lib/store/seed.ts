@@ -26,6 +26,53 @@ import type {
 } from "@/lib/store/types";
 import type { Bilingual, PriceUnit } from "@/lib/store/types";
 
+/**
+ * Cover photo per seeded listing: illustrative, free-licence images in
+ * /public/photos (authors and licences in /photos/CREDITS.txt). They show the
+ * kind of product or place, not the invented sample seller itself.
+ */
+export const SEED_PHOTOS: Record<string, string> = {
+  "liwa-date-kitchen": "/photos/dates.jpg",
+  "liwa-sidr-honey": "/photos/honey-2.jpg",
+  "liwa-sadu-weavers": "/photos/sadu.jpg",
+  "liwa-camel-farm": "/photos/camel.jpg",
+  "liwa-oasis-walk": "/photos/oasis.jpg",
+  "moreb-dune-garage": "/photos/dunes.jpg",
+  "moreb-star-guide": "/photos/stars.jpg",
+  "mz-harees-house": "/photos/stew.jpg",
+  "mz-khoos-studio": "/photos/khoos.jpg",
+  "mz-auto-prep": "/photos/workshop.jpg",
+  "mz-date-farm": "/photos/date-farm.jpg",
+  "mz-festival-guide": "/photos/road.jpg",
+  "marfa-fish-grill": "/photos/fish.jpg",
+  "marfa-fishermen-breakfast": "/photos/breakfast.jpg",
+  "marfa-dhow-models": "/photos/nets-2.jpg",
+  "marfa-mangrove-kayak": "/photos/kayak.jpg",
+  "marfa-tyre-recovery": "/photos/tyre.jpg",
+  "ghayathi-majlis-coffee": "/photos/coffee.jpg",
+  "ghayathi-talli-circle": "/photos/talli.jpg",
+  "ghayathi-desert-garage": "/photos/workshop-2.jpg",
+  "ghayathi-ghaf-farm": "/photos/date-farm-2.jpg",
+  "sila-sea-breeze-kitchen": "/photos/machboos.jpg",
+  "sila-flamingo-guide": "/photos/flamingo.jpg",
+  "sila-net-makers": "/photos/nets.jpg",
+  "sila-camel-dairy": "/photos/camel-2.jpg",
+  "delma-pearl-kitchen": "/photos/fish.jpg",
+  "delma-heritage-walk": "/photos/coast.jpg",
+  "delma-diver-shop": "/photos/pearl.jpg",
+  "p-sidr-honey-jar": "/photos/honey.jpg",
+  "p-khalas-dates-box": "/photos/dates.jpg",
+  "p-luqaimat-box": "/photos/luqaimat.jpg",
+  "p-bakhoor-ghayathi": "/photos/bakhoor.jpg",
+  "p-oud-musk-oil": "/photos/oud.jpg",
+  "p-sadu-cushion": "/photos/sadu.jpg",
+  "p-talli-bracelet": "/photos/talli.jpg",
+  "p-khoos-basket": "/photos/khoos.jpg",
+  "p-dhow-model": "/photos/nets-2.jpg",
+  "p-harees-pot": "/photos/stew.jpg",
+  "p-machboos-spice": "/photos/spice.jpg"
+};
+
 export const SEED_EPOCH = "2026-12-01T08:00:00.000Z";
 
 /* ---------------------------------------------------- return alerts */
@@ -144,7 +191,7 @@ function listingFromHost(h: Host, i: number): Listing {
     y: h.y,
     priceAED: h.priceAED,
     priceUnit: meta.unit ?? h.priceUnit,
-    photos: [],
+    photos: SEED_PHOTOS[h.id] ? [SEED_PHOTOS[h.id]] : [],
     pod: h.pod,
     sedanOk: h.sedanOk,
     whatsapp: h.whatsapp,
@@ -455,7 +502,7 @@ export function buildSeedState(): StoreState {
       y,
       priceAED: p.priceAED,
       priceUnit: p.priceUnit,
-      photos: [],
+      photos: SEED_PHOTOS[p.id] ? [SEED_PHOTOS[p.id]] : [],
       pod: host ? host.pod : { wheelchair: true, pavedPath: true, kidFriendly: true },
       sedanOk: host ? host.sedanOk : true,
       whatsapp: seller.whatsapp,

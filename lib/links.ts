@@ -14,9 +14,24 @@ export function normalizePhone(phone: string): string {
  */
 export const DEMO_CONTACTS = true;
 
+/**
+ * Demo hand-off number (digits with country code, e.g. 9715XXXXXXXX), set as
+ * NEXT_PUBLIC_DEMO_WHATSAPP. The seeded sellers are invented and carry the
+ * fictional +971 50 000 0xxx numbers; when this is set, their WhatsApp buttons
+ * open a REAL chat to this one number (the team's own phone) with the
+ * prefilled message, instead of the "demo" sheet. Empty = demo sheet.
+ */
+export const DEMO_WHATSAPP_NUMBER = (process.env.NEXT_PUBLIC_DEMO_WHATSAPP ?? "").replace(/\D/g, "");
+
+/** The seed's invented numbers: +971 50 000 0xxx. Never dial these. */
+export function isFictionalNumber(phone: string): boolean {
+  return /^9715000000\d{2}$/.test(normalizePhone(phone));
+}
+
 /** https://wa.me/<digits>?text=<message> */
 export function whatsappUrl(phone: string, message?: string): string {
-  const base = `https://wa.me/${normalizePhone(phone)}`;
+  const digits = isFictionalNumber(phone) && DEMO_WHATSAPP_NUMBER ? DEMO_WHATSAPP_NUMBER : normalizePhone(phone);
+  const base = `https://wa.me/${digits}`;
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
 
@@ -49,5 +64,8 @@ export const NO_PHONE_PLACEHOLDER = "971000000000";
 export function isDemoContact(record: { sample?: boolean; whatsapp?: string }): boolean {
   // A seller who skipped the phone step is stored with this placeholder: never dial it.
   if (record.whatsapp === NO_PHONE_PLACEHOLDER) return true;
-  return DEMO_CONTACTS && record.sample !== false;
+  if (record.sample === false) return false;
+  // Sample record: a real chat only when a demo hand-off number is configured.
+  if (DEMO_WHATSAPP_NUMBER && !!record.whatsapp && isFictionalNumber(record.whatsapp)) return false;
+  return DEMO_CONTACTS;
 }

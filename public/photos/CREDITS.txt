@@ -1,0 +1,34 @@
+Listing photos are illustrative, free-licence images (not photos of the sample sellers).
+file | title | author | licence | source
+dates.jpg | "freshly Date Fruit" | Joel_garibay | BY 2.0 | https://www.flickr.com/photos/114480692@N02/29705909636
+date-farm.jpg | "Date Palm Grove, Indio, California" | dianejp | BY 2.0 | https://www.flickr.com/photos/11775760@N06/4470077177
+date-farm-2.jpg | "Date Palm Grove, Coachella Valley, Southern California" | Boston Public Library | BY 2.0 | https://www.flickr.com/photos/24029425@N06/7535831972
+honey.jpg | "2013-02-26: (57/365) Honey Jar P1030297" | lundyd | BY-ND 2.0 | https://www.flickr.com/photos/55252106@N00/8511367537
+honey-2.jpg | "Small Honey Jar with Honeycomb" | Alabama Extension | CC0 1.0 | https://www.flickr.com/photos/184594136@N08/51330849013
+sadu.jpg | "Hand Made in Lakiya" | chany14 | BY-ND 2.0 | https://www.flickr.com/photos/23757173@N00/386974055
+camel.jpg | "Abu Dhabi Camel" | Studio Sarah Lou | BY 2.0 | https://www.flickr.com/photos/86665756@N00/5090411512
+camel-2.jpg | "Camel Ride" | Studio Sarah Lou | BY 2.0 | https://www.flickr.com/photos/86665756@N00/5090356524
+oasis.jpg | "File:Liwa Oasis - panoramio (1).jpg" | Xiaotong Gao | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Liwa_Oasis_-_panoramio_(1).jpg
+dunes.jpg | "Dune Bashing" | Robert Haandrikman | BY 2.0 | https://www.flickr.com/photos/96286724@N02/34524591311
+stars.jpg | "File:February -conservationlands15 Social Media Takeover- Top 15 Places on National Conservation Lands for Night Sky Viewing (16358792937).jpg" | Bureau  of Land Management | Public domain | https://commons.wikimedia.org/wiki/File:February_-conservationlands15_Social_Media_Takeover-_Top_15_Places_on_National_Conservation_Lands_for_Night_Sky_Viewing_(16358792937).jpg
+khoos.jpg | "Borassus flabellifer L.(Toddy palm -male)" | lalithamba | BY 2.0 | https://www.flickr.com/photos/45835639@N04/5706275460
+workshop.jpg | "File:Texas Auto Repair Body Shop 03.jpg" | WhisperToMe | CC0 | https://commons.wikimedia.org/wiki/File:Texas_Auto_Repair_Body_Shop_03.jpg
+workshop-2.jpg | "File:Texas Auto Repair Body Shop 01.jpg" | WhisperToMe | CC0 | https://commons.wikimedia.org/wiki/File:Texas_Auto_Repair_Body_Shop_01.jpg
+tyre.jpg | "Road trip to Buckeye; Tire Shop #3" | kevin dooley | BY 2.0 | https://www.flickr.com/photos/12836528@N00/8687220108
+road.jpg | "Road to Tal Moreb" | Pedronet | BY 2.0 | https://www.flickr.com/photos/40271931@N00/4185679430
+fish.jpg | "Grilled Fish, Ristorante Atrium, Palaca Cindro, Diocletian's Palace, Split, Croatia" | brownpau | BY 2.0 | https://www.flickr.com/photos/44124483743@N01/7176159319
+breakfast.jpg | "syrian breakfast" | دنيال ارث العادل | BY-SA 2.0 | https://www.flickr.com/photos/8577852@N06/2455406320
+kayak.jpg | "Mangrove Kayak Tour" | akasped | BY 2.0 | https://www.flickr.com/photos/26736723@N00/8336026333
+coffee.jpg | "One dallah per guest" | Pedronet | BY 2.0 | https://www.flickr.com/photos/40271931@N00/4569431037
+talli.jpg | "Stuff" | erix! | BY 2.0 | https://www.flickr.com/photos/68387408@N00/4408318185
+machboos.jpg | "File:Kabsa.jpg" | Basel15 at en.wikipedia | Public domain | https://commons.wikimedia.org/wiki/File:Kabsa.jpg
+stew.jpg | "File:Kabsa 2.JPG" | Dr. Bernd Gross | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Kabsa_2.JPG
+flamingo.jpg | "flamingo lagoon" | Chester Zoo | BY-ND 2.0 | https://www.flickr.com/photos/8488209@N07/4034784070
+coast.jpg | "Flamingo lagoon, Camarones" | Tanenhaus | BY 2.0 | https://www.flickr.com/photos/52331048@N00/3386510930
+nets.jpg | "India - Kerala - 074 - Cochin - Chinese fishing nets" | mckaysavage | BY 2.0 | https://www.flickr.com/photos/56796376@N00/2078517950
+nets-2.jpg | "Fishing Nets at Sunset" | www.davidbaxendale.com | BY-ND 2.0 | https://www.flickr.com/photos/68881523@N07/21943031110
+pearl.jpg | "Pinctada margaritifera (black-lipped pearl oyster) (Tuamotu Islands, French Polynesia, Pacific Ocean)" | James St. John | BY 2.0 | https://www.flickr.com/photos/47445767@N05/31410683636
+luqaimat.jpg | "File:Loukoumades.jpg" | Flickr.com user "avlxyz" | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Loukoumades.jpg
+bakhoor.jpg | "File:Bukhoor mstika for sale in Souq Waqif.jpg" | Alex Sergeev (www.asergeev.com) | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Bukhoor_mstika_for_sale_in_Souq_Waqif.jpg
+oud.jpg | "Old little bottle with nards perfume" | jafsegal (Thanks for the 4,5 million views) | BY 2.0 | https://www.flickr.com/photos/67525885@N00/5438342819
+spice.jpg | "Spice Market (Mısır Çarşısı) Istanbul" | exfordy | BY 2.0 | https://www.flickr.com/photos/32659528@N00/376948846
