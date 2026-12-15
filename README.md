@@ -110,7 +110,7 @@ remembered on the device.
 | 🧭 **Trip planner** | Pick a vehicle, how much time you have and what you enjoy. Sanaa suggests a route between local places. |
 | 🔊 **Arabic voice guide** | Recorded Arabic narration walks sellers through every step, for people who prefer listening to reading. |
 | ♿ **Comfort controls** | Large text, sunlight contrast, read-aloud, and an accessibility and family filter on every page. |
-| 📱 **Feels like an app on phones** | Bottom tab bar, slide-in side menu, and a big "buying or selling?" welcome in both languages. |
+| 📱 **Feels like an app on phones** | Bottom tab bar, slide-in side menu, and a big welcome popup in both languages. |
 
 ## Screenshots
 
@@ -119,7 +119,7 @@ remembered on the device.
 </p>
 
 <p align="center">
-  <img src="docs/phone-welcome.jpg" alt="Phone: buying or selling welcome popup" width="31%">
+  <img src="docs/phone-welcome.jpg" alt="Phone: Sanaa welcome popup, sell or host, or visiting" width="31%">
   &nbsp;
   <img src="docs/phone-type.jpg" alt="Phone: type a listing in Arabic or English" width="31%">
   &nbsp;
