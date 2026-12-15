@@ -7,7 +7,9 @@
     "dev": "remotion studio src/index.ts",
     "screens": "node scripts/capture-screens.mjs",
     "voiceover": "node scripts/generate-voiceover.mjs",
-    "render": "remotion render src/index.ts SanaaDemo out/sanaa-al-dhafra-demo.mp4"
+    "render": "remotion render src/index.ts SanaaDemo out/sanaa-al-dhafra-demo.mp4",
+    "music": "node scripts/make-music.mjs",
+    "screens:phone": "node scripts/capture-phone.mjs"
   },
   "dependencies": {
     "@remotion/bundler": "^4.0.550",

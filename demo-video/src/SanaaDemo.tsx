@@ -1,6 +1,10 @@
 import type { ReactNode } from "react";
 import { AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { Callout, ClipFrame, PhoneDive, Ring, Shots, Subtitles, arText, glass, pingPong, prog } from "./parts";
+import { Callout, ClipFrame, Ring, Shots, Subtitles, arText, glass, pingPong, prog } from "./parts";
+import { PinnedScreen, buildTrack } from "./pinned";
+import type { RawTrack } from "./pinned";
+import scanTrack from "./tracks/h-scan.json";
+import overTrack from "./tracks/h-over.json";
 import type { Shot } from "./parts";
 import { C, FONT, FONT_AR, H, T, W, sec } from "./theme";
 import voiceover from "./voiceover.json";
@@ -8,8 +12,6 @@ import voiceover from "./voiceover.json";
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const inOut = Easing.bezier(0.65, 0, 0.35, 1);
 
-/** Where the phone is in each illustration (0–1 of the frame). */
-const PHONE_SHOP = { x: 0.556, y: 0.47 };
 
 /* ------------------------------------------------------------------ */
 /* Scene 1 — Liwa Festival, QR scan, dive into the phone                */
@@ -20,24 +22,32 @@ const CLIP_SPEED = 24 / 30;
 const WALK_END = 300; // sky-to-market walk-up (10 s)
 const SCAN_END = 600; // scan, then over the shoulder into the phone screen (10 s)
 
+const SCAN_TRACK = buildTrack(scanTrack as RawTrack, 211);
+const OVER_TRACK = buildTrack(overTrack as RawTrack, 120);
+
 function Scene1() {
   const frame = useCurrentFrame();
-  // The scan clip ends with the white phone screen filling the frame: the real site fades in from it.
-  const site = prog(frame, SCAN_END - 24, T.s2 - 14, inOut);
+  const scanAt = (frame - WALK_END) * CLIP_SPEED;
+  // The real site is on his phone as the camera comes over his shoulder, then it takes over the frame.
+  const site = interpolate(scanAt, [229, 241], [0, 1], clamp);
+  const settle = prog(frame, SCAN_END - 20, T.s2 - 12, inOut);
   return (
     <AbsoluteFill style={{ backgroundColor: "#fff" }}>
       {frame < WALK_END ? (
         <ClipFrame name="h-walk" count={241} at={frame * CLIP_SPEED} />
       ) : (
-        <ClipFrame name="h-scan" count={241} at={(frame - WALK_END) * CLIP_SPEED} />
+        <>
+          <ClipFrame name="h-scan" count={241} at={scanAt} />
+          <PinnedScreen track={SCAN_TRACK} at={Math.min(scanAt, 240)} src="screens/phone-home.png" opacity={interpolate(scanAt, [210, 215], [0, 1], clamp)} />
+        </>
       )}
       {site > 0 && (
-        <AbsoluteFill style={{ opacity: site, transform: `scale(${1.18 - 0.18 * site})` }}>
+        <AbsoluteFill style={{ opacity: site, transform: `scale(${1.22 - 0.22 * settle})` }}>
           <Img src={staticFile("screens/home-welcome.png")} style={{ width: W, height: H }} />
         </AbsoluteFill>
       )}
       <Callout from={20} to={WALK_END - 20} title="Liwa Festival, Al Dhafra" sub="Every December, the desert fills with visitors" />
-      <Callout from={WALK_END + 10} to={SCAN_END - 70} title="One scan. No app to download." sub="A QR code on a shop wall opens the site in the phone's browser" />
+      <Callout from={WALK_END + 10} to={SCAN_END - 90} title="One scan. No app to download." sub="A QR code on a shop wall opens the site in the phone's browser" />
     </AbsoluteFill>
   );
 }
@@ -99,31 +109,67 @@ function Scene2() {
 
 const AR_WORDS = "عسل سدر طبيعي من ليوا وتمور خلاص، السعر ٩٠ درهم والتوصيل متاح لكل الإمارات".split(" ");
 
+/** Scene 3 timing: over-the-shoulder pull-out, he speaks, over-the-shoulder push back in. */
+const OVER_LEN = 190; // the 10 s camera move, played a little faster
+const OVER_SPEED = 240 / OVER_LEN;
+const CALM0 = T.s3 + OVER_LEN; // he starts speaking
+const IN0 = T.s4 - OVER_LEN; // camera heads back into the phone
+
 function Scene3() {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const rise = 1 - prog(frame, T.rise3, T.shop, inOut);
-  const speak0 = T.shop + 30;
-  const panel0 = T.shop + 250;
-  // The talking clip plays back and forth and is timed to be back on its first frame when the scene ends.
-  const panelIn = spring({ frame: frame - panel0, fps, config: { damping: 20, stiffness: 90 } });
-  // Plays once at normal speed, then keeps him alive by drifting back and forth over the last two seconds.
-  const played = (frame - T.shop) * CLIP_SPEED;
-  const shopAt = frame < T.shop ? 0 : played <= 240 ? played : 240 - pingPong((played - 240) * 0.45, 50);
-  // Slide the picture left a little once the listing panel is in, so his face stays clear of it.
-  const shop = (
-    <AbsoluteFill style={{ transform: `translateX(${-150 * panelIn}px) scale(${1 + 0.16 * panelIn})` }}>
-      <ClipFrame name="h-shop" count={241} at={shopAt} />
-    </AbsoluteFill>
-  );
+  const speak0 = CALM0 + 20;
+  const panel0 = CALM0 + 250;
+  const ui = interpolate(frame, [IN0 - 34, IN0 - 12], [1, 0], clamp);
+  const panelIn = spring({ frame: frame - panel0, fps, config: { damping: 20, stiffness: 90 } }) * ui;
   const speaking = interpolate(frame, [speak0, speak0 + 20, panel0 + 60, panel0 + 110], [0, 1, 1, 0.25], clamp);
   const shown = Math.floor(interpolate(frame, [speak0 + 10, speak0 + 190], [0, AR_WORDS.length], clamp));
-  const cardIn = spring({ frame: frame - speak0, fps, config: { damping: 18 } });
-  const step = (n: number) => spring({ frame: frame - (panel0 + 40 + n * 120), fps, config: { damping: 16 } });
+  const cardIn = spring({ frame: frame - speak0, fps, config: { damping: 18 } }) * ui;
+  const step = (n: number) => spring({ frame: frame - (panel0 + 40 + n * 110), fps, config: { damping: 16 } });
+
+  let picture;
+  if (frame < CALM0) {
+    // Out of the site: the same over-the-shoulder move as scene 1, run backwards.
+    const at = Math.max(0, 240 - (frame - T.s3) * OVER_SPEED);
+    picture = (
+      <>
+        <ClipFrame name="h-over" count={241} at={at} />
+        <PinnedScreen track={OVER_TRACK} at={at} src="screens/phone-market.png" opacity={interpolate(at, [119, 126], [0, 1], clamp)} />
+        <AbsoluteFill style={{ opacity: interpolate(at, [206, 236], [0, 1], clamp), transform: `scale(${1 + 0.2 * interpolate(at, [206, 240], [1, 0], clamp)})` }}>
+          <Img src={staticFile("screens/market.png")} style={{ width: W, height: H }} />
+        </AbsoluteFill>
+      </>
+    );
+  } else if (frame < IN0) {
+    // He records his listing. Plays once, then drifts gently over his last two calm seconds.
+    const played = (frame - CALM0) * CLIP_SPEED;
+    const at = played <= 240 ? played : 240 - pingPong((played - 240) * 0.4, 50);
+    picture = (
+      <AbsoluteFill style={{ transform: `translateX(${-150 * panelIn}px) scale(${1 + 0.16 * panelIn})` }}>
+        <ClipFrame name="h-calm" count={241} at={at} />
+      </AbsoluteFill>
+    );
+  } else {
+    // Back into the site, the same way the first scene went in.
+    const at = Math.min(240, (frame - IN0) * OVER_SPEED);
+    picture = (
+      <>
+        <ClipFrame name="h-over" count={241} at={at} />
+        <PinnedScreen track={OVER_TRACK} at={at} src="screens/phone-market.png" opacity={interpolate(at, [119, 126], [0, 1], clamp)} />
+        <AbsoluteFill style={{ opacity: interpolate(at, [206, 236], [0, 1], clamp), transform: `scale(${1 + 0.2 * interpolate(at, [206, 240], [1, 0], clamp)})` }}>
+          <Img src={staticFile("screens/hub.png")} style={{ width: W, height: H }} />
+        </AbsoluteFill>
+        {/* soften the cut from the talking shot */}
+        <AbsoluteFill style={{ opacity: interpolate(frame, [IN0, IN0 + 10], [1, 0], clamp) }}>
+          <ClipFrame name="h-calm" count={241} at={240 - pingPong(((IN0 - CALM0) * CLIP_SPEED - 240) * 0.4, 50)} />
+        </AbsoluteFill>
+      </>
+    );
+  }
 
   return (
-    <AbsoluteFill>
-      <PhoneDive scene={shop} screen="screens/market.png" phone={PHONE_SHOP} p={rise} />
+    <AbsoluteFill style={{ backgroundColor: "#fff" }}>
+      {picture}
 
       {/* live transcription */}
       {frame >= speak0 && (
@@ -210,11 +256,11 @@ const S4: Shot[] = [
 function Scene4() {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const p = prog(frame, T.dive4, T.hub, inOut);
   if (frame < T.hub) {
+    // Scene 3 ended with the seller hub filling the frame out of the phone.
     return (
       <AbsoluteFill>
-        <PhoneDive scene={<ClipFrame name="h-shop" count={241} at={240 - pingPong(((T.s4 - T.shop) * CLIP_SPEED - 240) * 0.45, 50)} />} screen="screens/hub.png" phone={{ x: 0.68, y: 0.58 }} p={p} />
+        <Img src={staticFile("screens/hub.png")} style={{ width: W, height: H }} />
       </AbsoluteFill>
     );
   }
@@ -302,6 +348,14 @@ function Outro() {
 
 const CUES = voiceover.scenes.flatMap((s) => s.cues);
 
+/** Music sits lower while the narrator is speaking. */
+const VOICE_WINDOWS = voiceover.scenes.map((s) => [s.startSec * 30, (s.startSec + s.durationSec) * 30]);
+function musicVolume(f: number) {
+  let duck = 0;
+  for (const [a, b] of VOICE_WINDOWS) duck = Math.max(duck, interpolate(f, [a - 18, a, b, b + 24], [0, 1, 1, 0], clamp));
+  return 0.5 - 0.3 * duck;
+}
+
 /** Scenes are written against absolute frame numbers (theme.ts), so they are simply shown in their window. */
 function Between({ from, to, children }: { from: number; to: number; children: ReactNode }) {
   const frame = useCurrentFrame();
@@ -329,9 +383,10 @@ export function SanaaDemo() {
 
       {voiceover.scenes.map((s) => (
         <Sequence key={s.id} from={sec(s.startSec)} layout="none">
-          <Audio src={staticFile(s.file)} />
+          <Audio src={staticFile(s.file)} volume={1.9} />
         </Sequence>
       ))}
+      <Audio src={staticFile("audio/music.wav")} volume={musicVolume} />
       <Subtitles cues={CUES} />
     </AbsoluteFill>
   );
