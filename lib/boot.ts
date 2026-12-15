@@ -12,7 +12,7 @@ export const INTRO_SESSION_KEY = "murshid:intro:v1";
 export const RAIL_PIN_KEY = "murshid:rail-pinned:v1";
 
 /** Browser chrome colour per theme and contrast. */
-export const THEME_COLORS = { light: "#EEF3EE", dark: "#121413", lightHigh: "#FFFFFF", darkHigh: "#000000" } as const;
+export const THEME_COLORS = { light: "#E3EDE5", dark: "#121413", lightHigh: "#FFFFFF", darkHigh: "#000000" } as const;
 
 export function themeColorFor(dark: boolean, high: boolean): string {
   return dark ? (high ? THEME_COLORS.darkHigh : THEME_COLORS.dark) : high ? THEME_COLORS.lightHigh : THEME_COLORS.light;

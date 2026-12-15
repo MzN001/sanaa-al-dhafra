@@ -67,10 +67,10 @@
   --ghost: color-mix(in oklab, var(--ink) 6%, var(--sand));
 
   color-scheme: light;
-  --sand: #eef3ee;
-  --sand-deep: #e1e9e3;
+  --sand: #e3ede5;
+  --sand-deep: #d3e0d7;
   --card: #ffffff;
-  --line: #c9d6cd;
+  --line: #b9cabf;
   --line-strong: #7d9186;
   --ink: #111827;
   --ink-muted: #374151;
@@ -101,7 +101,7 @@
   --shadow-float-v: 0 2px 6px rgb(0 0 0 / 0.05), 0 24px 48px -16px rgb(17 24 39 / 0.22);
   --shadow-lift-v: 0 1px 2px rgb(0 0 0 / 0.04), 0 14px 30px -14px rgb(17 24 39 / 0.18);
   --ring: #1e3f32;
-  --ring-offset: #eef3ee;
+  --ring-offset: #e3ede5;
   --switch-off: #aebbb3;
   --brand: #1e3f32;
   --brand-hover: #163026;
@@ -814,9 +814,10 @@ html[data-intro="play"] body::before {
 /* Light theme page wash: soft sage with a warm sand glow, so white cards stand out. */
 html:not([data-theme="dark"]):not([data-contrast="high"]) body {
   background:
-    radial-gradient(60rem 36rem at 88% -6%, rgb(200 138 54 / 0.1), transparent 62%),
-    radial-gradient(52rem 34rem at -8% 18%, rgb(46 90 71 / 0.12), transparent 60%),
-    linear-gradient(180deg, #eef3ee 0%, #e9f0ea 55%, #eef3ee 100%);
+    radial-gradient(64rem 40rem at 92% -4%, rgb(200 138 54 / 0.26), transparent 62%),
+    radial-gradient(56rem 40rem at -6% 22%, rgb(46 90 71 / 0.3), transparent 62%),
+    radial-gradient(50rem 36rem at 70% 105%, rgb(46 90 71 / 0.22), transparent 60%),
+    linear-gradient(180deg, #e6efe8 0%, #dbe8de 55%, #e6efe8 100%);
   background-attachment: fixed;
 }
 html:not([data-theme="dark"]):not([data-contrast="high"]) .comfort-bar {
