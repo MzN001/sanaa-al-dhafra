@@ -9,6 +9,7 @@
  * totals) lives here once so "live" and "local" behave the same.
  */
 
+import { visibleListings } from "@/lib/store/visibility";
 import { impact as BASELINE, PRICE_UNITS, project, towns } from "@/data/aldhafra";
 import type { PriceUnit, StopId, TownId } from "@/data/aldhafra";
 import { experienceTotal, productTotal, RETURN_ALERTS, townPoint } from "@/lib/store/seed";
@@ -357,7 +358,7 @@ export function publicSeller(s: SellerRecord): Seller {
 }
 
 export function snapshotOf(state: StoreState): StoreSnapshot {
-  return { version: state.version, updatedAt: state.updatedAt, listings: state.listings, sellers: state.sellers.map(publicSeller) };
+  return { version: state.version, updatedAt: state.updatedAt, listings: visibleListings(state.listings), sellers: state.sellers.map(publicSeller) };
 }
 
 export function getListingOrThrow(state: StoreState, id: string): Listing {

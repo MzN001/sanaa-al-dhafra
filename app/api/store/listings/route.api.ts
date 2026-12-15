@@ -1,4 +1,5 @@
 import { preflight } from "@/lib/ai/http";
+import { visibleListings } from "@/lib/store/visibility";
 import { applyCreateListing, filterListings, StoreError, validateListingInput } from "@/lib/store/engine";
 import { body, guardWrite, handle, ok } from "@/lib/store/http";
 import { authSeller, ingestPhotos, mutate, readState } from "@/lib/store/server";
@@ -32,7 +33,7 @@ export function GET(req: Request) {
     const s = await readState();
     // Paused/draft listings are private: only the owning seller (headers) may list them.
     if (f.status && f.status !== "live") f.sellerId = authSeller(s, req).id;
-    return ok(req, { listings: filterListings(s.listings, f), version: s.version });
+    return ok(req, { listings: filterListings(visibleListings(s.listings), f), version: s.version });
   });
 }
 

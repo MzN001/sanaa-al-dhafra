@@ -162,11 +162,11 @@ const TEXT = (l: Listing) => `${l.title.en} ${l.description.en} ${l.title.ar} ${
 export function matchesInterest(l: Listing, i: TripInterest): boolean {
   switch (i) {
     case "heritage":
-      return ["guided-tours", "crafts-sadu", "majlis-dining"].includes(l.category) && l.kind === "experience";
+      return ["guided-tours", "crafts-sadu", "majlis-dining", "stays"].includes(l.category) && l.kind === "experience";
     case "coastal":
       return l.town === "al-marfa" || l.town === "al-sila" || l.town === "delma";
     case "camps-farms":
-      return l.category === "farm-visits" || l.category === "honey-dates" || /\bcamp/.test(TEXT(l));
+      return l.category === "farm-visits" || l.category === "honey-dates" || l.category === "stays" || /\bcamp/.test(TEXT(l));
     case "food":
       return l.category === "majlis-dining" || l.category === "home-food" || l.category === "honey-dates";
     case "crafts":
@@ -181,7 +181,7 @@ const isTest = (l: Listing) => /^\s*test\b/i.test(l.title.en);
 /** Live listings a plan may use: reachable by this vehicle, POD-compatible, no 4x4 garages (support, not a stop). */
 export function candidateListings(listings: Listing[], req: TripRequest): Listing[] {
   return listings.filter((l) => {
-    if (l.status !== "live" || isTest(l) || l.directory) return false;
+    if (l.status !== "live" || isTest(l)) return false;
     if (l.category === "garages-4x4") return false;
     if (req.vehicle === "sedan" && !l.sedanOk) return false;
     if (req.pod && (Object.keys(req.pod) as Array<keyof Pod>).some((k) => req.pod![k] && !l.pod[k])) return false;

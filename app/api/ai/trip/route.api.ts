@@ -1,4 +1,5 @@
 import type { RouteNodeId } from "@/data/aldhafra";
+import { visibleListings } from "@/lib/store/visibility";
 import { getStop, getTown } from "@/data/aldhafra";
 import {
   buildTripPlan,
@@ -91,7 +92,7 @@ function candidateLine(l: Listing): string {
   const town = getTown(l.town);
   const stop = l.stop ? ` (${getStop(l.stop)?.name.en ?? l.stop})` : "";
   const cat = getListingCategory(l.category);
-  return `- id=${l.id} | ${l.kind.toUpperCase()}${l.sample ? " SAMPLE" : ""} | ${l.title.en} / ${l.title.ar} | ${cat.name.en} | ${town.name.en}${stop} [node ${nodeName(listingNode(l)).en}] | seller ${l.sellerId} | AED ${l.priceAED} | rating ${l.rating ?? "n/a"} | ${l.description.en.replace(/\s+/g, " ").slice(0, 160)}`;
+  return `- id=${l.id} | ${l.kind.toUpperCase()}${l.sample ? " SAMPLE" : ""} | ${l.title.en} / ${l.title.ar} | ${cat.name.en} | ${town.name.en}${stop} [node ${nodeName(listingNode(l)).en}] | seller ${l.sellerId} | ${l.directory ? "real business, price not listed" : `AED ${l.priceAED}`} | rating ${l.rating ?? "n/a"} | ${l.description.en.replace(/\s+/g, " ").slice(0, 160)}`;
 }
 
 function ok(req: Request, plan: TripPlan): Response {
@@ -112,7 +113,7 @@ export async function POST(req: Request) {
   };
 
   const state = await readState();
-  const listings = state.listings.filter((l) => l.status === "live" && !l.directory);
+  const listings = visibleListings(state.listings).filter((l) => l.status === "live");
   const fallback = () => planFallbackTrip(listings, input);
 
   if (!isAiConfigured()) return ok(req, fallback());

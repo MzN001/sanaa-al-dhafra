@@ -1,3 +1,4 @@
+import { visibleListings } from "@/lib/store/visibility";
 import { preflight } from "@/lib/ai/http";
 import { publicSeller } from "@/lib/store/engine";
 import { handle, ok } from "@/lib/store/http";
@@ -30,7 +31,7 @@ export function GET(req: Request) {
     const snap: StoreSnapshot = {
       version: s.version,
       updatedAt: s.updatedAt,
-      listings: s.listings.filter((l) => l.status === "live" || (me !== null && l.sellerId === me)),
+      listings: visibleListings(s.listings).filter((l) => l.status === "live" || (me !== null && l.sellerId === me)),
       sellers: s.sellers.map(publicSeller),
     };
     return ok(req, snap);

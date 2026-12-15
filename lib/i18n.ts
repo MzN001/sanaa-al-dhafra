@@ -177,7 +177,7 @@ const en = {
     sell: "Sell",
     about: "About",
     rights: "© 2026 Sanaa Al Dhafra · صناعة الظفرة",
-    sampleNote: "Listings marked “Sample” are invented for this demo.",
+    sampleNote: "“Real business” entries come from public sources; those businesses have not registered here yet.",
   },
   pages: {
     landingTitle: "Al Dhafra, made by hand",
@@ -545,7 +545,7 @@ const ar: Dict = {
     sell: "بِع",
     about: "عن المنصة",
     rights: "© 2026 Sanaa Al Dhafra · صناعة الظفرة",
-    sampleNote: "القوائم المعلّمة «تجريبي» مُختلقة لهذا العرض.",
+    sampleNote: "المنشآت المعلّمة «منشأة حقيقية» مأخوذة من مصادر عامة ولم تسجّل في المنصة بعد.",
   },
   pages: {
     landingTitle: "الظفرة، صنعة اليد",

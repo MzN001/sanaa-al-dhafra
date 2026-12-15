@@ -1,5 +1,6 @@
 import "server-only";
 
+import { visibleListings } from "@/lib/store/visibility";
 import {
   categories,
   getStop,
@@ -123,7 +124,7 @@ function listingLine(l: Listing): string {
       : `group up to ${l.capacity ?? "?"}`;
   return (
     `- ${l.title.en} / ${l.title.ar} | ${l.kind.toUpperCase()}${l.sample ? " SAMPLE" : ""} | ${cat.name.en} | ${town.name.en}${stop} | seller: ${l.sellerName.en} | ` +
-    `AED ${l.priceAED} ${UNIT[l.priceUnit] ?? ""} | ${extra} | wheelchair: ${yesNo(l.pod.wheelchair)}, paved path: ${yesNo(l.pod.pavedPath)}, kid-friendly: ${yesNo(l.pod.kidFriendly)} | ` +
+    `${l.directory ? `REAL BUSINESS from a public directory, not a registered seller: no price, no ordering or booking here; contact it on +${l.directory.phone}` : `AED ${l.priceAED} ${UNIT[l.priceUnit] ?? ""} | ${extra}`} | wheelchair: ${yesNo(l.pod.wheelchair)}, paved path: ${yesNo(l.pod.pavedPath)}, kid-friendly: ${yesNo(l.pod.kidFriendly)} | ` +
     `sedan: ${l.sedanOk ? "yes" : "NO, 4x4 needed"} | ${l.description.en.replace(/\s+/g, " ").slice(0, 280)}`
   );
 }
@@ -138,7 +139,7 @@ let listingsCache: { version: number; text: string } | null = null;
 export async function listingsSystemPrompt(): Promise<string> {
   const s = await readState();
   if (listingsCache?.version === s.version) return listingsCache.text;
-  const live = s.listings.filter((l) => l.status === "live" && !l.directory).slice(0, 160);
+  const live = visibleListings(s.listings).filter((l) => l.status === "live").slice(0, 160);
   const text = [
     `## Marketplace listings (${live.length}) — the ONLY products and experiences you may recommend`,
     "Format: English title / Arabic title | PRODUCT or EXPERIENCE (SAMPLE = demo record) | category | town (stop) | seller | price | delivery or group size | access | sedan | description",

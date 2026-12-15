@@ -34,6 +34,7 @@
  * X-Seller-Id / X-Seller-Key.
  */
 
+import { visibleListings } from "@/lib/store/visibility";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
 import {
@@ -167,7 +168,7 @@ const SERVER_SNAP: StoreSnap = {
   ready: false,
   version: SEED.version,
   updatedAt: SEED.updatedAt,
-  listings: SEED.listings,
+  listings: visibleListings(SEED.listings),
   sellers: SEED.sellers.map(publicSeller),
   identity: null,
 };
@@ -267,7 +268,7 @@ function snapFromLocal(): Partial<StoreSnap> {
   return {
     version: s.version,
     updatedAt: s.updatedAt,
-    listings: s.listings.filter((l) => l.status === "live" || l.sellerId === me),
+    listings: visibleListings(s.listings).filter((l) => l.status === "live" || l.sellerId === me),
     sellers: s.sellers.map(publicSeller),
   };
 }
@@ -318,7 +319,7 @@ async function refreshLive(): Promise<void> {
         mode = "live";
         startLive();
       }
-      emit({ syncState: "live", ready: true, version: s.version, updatedAt: s.updatedAt, listings: s.listings, sellers: s.sellers, identity: readIdentity("live") });
+      emit({ syncState: "live", ready: true, version: s.version, updatedAt: s.updatedAt, listings: visibleListings(s.listings), sellers: s.sellers, identity: readIdentity("live") });
     } catch (e) {
       if (e instanceof OfflineError) enterLocal();
       else throw e;

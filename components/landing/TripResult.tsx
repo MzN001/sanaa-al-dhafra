@@ -95,8 +95,12 @@ export function TripResult({ plan, drawKey, onEdit }: { plan: TripPlan; drawKey:
                   </Link>
                   <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.8125rem] text-ink-muted">
                     <span>{l(getTown(st.listing.town).name)}</span>
-                    <span aria-hidden>·</span>
-                    <span className="tabular">{fmtAED(st.listing.priceAED)}</span>
+                    {st.listing.priceAED > 0 && (
+                      <>
+                        <span aria-hidden>·</span>
+                        <span className="tabular">{fmtAED(st.listing.priceAED)}</span>
+                      </>
+                    )}
                     {st.listing.sample && <SampleTag className="h-5" />}
                     {!st.listing.sedanOk && <VehicleBadge sedanOk={false} />}
                   </p>

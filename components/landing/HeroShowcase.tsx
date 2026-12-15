@@ -28,7 +28,7 @@ const SHOWCASE: Array<{ id: string; town: TownId }> = [
 const HOST_PREF = "marfa-mangrove-kayak";
 
 function pickFor(listings: Listing[], want: { id: string; town: TownId }, used: Set<string>): Listing | undefined {
-  const live = listings.filter((l) => l.status === "live" && !l.directory && !used.has(l.id) && l.sedanOk);
+  const live = listings.filter((l) => l.status === "live" && !used.has(l.id) && l.sedanOk);
   return (
     live.find((l) => l.id === want.id) ??
     live.filter((l) => l.town === want.town && l.kind === "experience").sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0))[0]
@@ -56,7 +56,7 @@ export function HeroShowcase() {
     );
     const h =
       listings.find((x) => x.id === HOST_PREF && x.status === "live") ??
-      listings.filter((x) => x.status === "live" && !x.directory && x.kind === "experience" && typeof x.rating === "number").sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0))[0];
+      listings.filter((x) => x.status === "live" && x.kind === "experience" && (typeof x.rating === "number" || !!x.directory)).sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0))[0];
     return { plan: p, host: h };
   }, [listings]);
 
@@ -141,7 +141,7 @@ export function HeroShowcase() {
                       <span aria-hidden>·</span>
                     </>
                   )}
-                  <span className="font-medium text-ink">{fmtAED(host.priceAED)}</span>
+                  <span className="font-medium text-ink">{host.directory ? l(getTown(host.town).name) : fmtAED(host.priceAED)}</span>
                 </p>
               </>
             )}
