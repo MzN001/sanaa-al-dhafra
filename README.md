@@ -123,7 +123,7 @@ remembered on the device.
   &nbsp;
   <img src="docs/phone-type.jpg" alt="Phone: type a listing in Arabic or English" width="31%">
   &nbsp;
-  <img src="docs/phone-market.jpg" alt="Phone: marketplace with the bottom tab bar" width="31%">
+  <img src="docs/phone-market.jpg" alt="Phone: a real business in the marketplace, with the bottom tab bar" width="31%">
 </p>
 
 <p align="center">
