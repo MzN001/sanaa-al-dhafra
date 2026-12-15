@@ -1,7 +1,7 @@
 # Sanaa Al Dhafra demo video
 
-A 2 minute 20 second, 1920x1080, 30 fps demo video built with [Remotion](https://www.remotion.dev).
-Composition id: `SanaaDemo` (4,200 frames).
+A 2 minute, 1920x1080, 30 fps demo video built with [Remotion](https://www.remotion.dev).
+Composition id: `SanaaDemo` (3,600 frames).
 
 ## Commands
 
@@ -29,10 +29,10 @@ npm run screens:phone   # re-capture the phone-size screens shown on the charact
 
 | Time | Scene | What is shown |
 | --- | --- | --- |
-| 0:00 to 0:22 | 1. Liwa Festival | Animated: the camera drops from the sky into the festival, a visitor walks up to a shop wall and scans its QR code, then the camera goes over his shoulder into the phone, which becomes the real home page |
-| 0:22 to 0:58 | 2. The site | Real screens: comfort bar, large text, sunlight contrast, Arabic, trip planner (sedan / 4x4), planned route, map of the towns, marketplace |
-| 0:58 to 1:42 | 3. The shopkeeper | Out of the marketplace on the shopkeeper's phone, over his shoulder and round to his face; he records his listing by voice; live Arabic transcription, then the listing, WhatsApp message and QR card; back over his shoulder into the phone |
-| 1:42 to 2:20 | 4. Coming back | Zoom back into the site: Pro Seller Hub, the six-town passport, the off-season return offer, closing card |
+| 0:00 to 0:21 | 1. Liwa Festival | Tilt down from the sunset sky onto the painted festival; a visitor scans a shop's QR code; the camera goes over his shoulder onto his phone, which shows the real site and then becomes it |
+| 0:21 to 0:50 | 2. The site | Real screens: comfort bar, large text, sunlight contrast, Arabic, trip planner, planned route, map of the towns, marketplace |
+| 0:50 to 1:28 | 3. The seller | Out of the marketplace on the shopkeeper's phone and round to his face; he records his listing by voice; live Arabic transcription, then the listing, WhatsApp message and QR card; back into the phone |
+| 1:28 to 2:00 | 4. Coming back | Pro Seller Hub, the six-town passport, the off-season return offer, closing card |
 
 ## How it is put together
 
@@ -50,7 +50,7 @@ Camera moves use Remotion's `interpolate()` with easing curves and `spring()` fo
 
 ## What is real and what is illustrated
 
-- The character shots are AI-generated animation (Kling 4.5 on Higgsfield, 480p) made from the two illustrated scene pictures. The clips are in `public/clips/` as MP4 and as numbered frames, which is what the video plays.
+- The character shots are AI-generated animation (Kling 4.5 on Higgsfield, 480p) made from three painted pictures in `public/scenes/` (`p-guy`, `p-shop`, `p-festival`). The clips are in `public/clips/` as MP4 and as numbered frames, which is what the video plays. An earlier 3D-style cut used the `h-*` clips; its script is kept in `src/script-v1.json`.
 - Every website screen is a screenshot of the live site at https://sanaa-al-dhafra.vercel.app.
 - In scene 3 the listing photo card is a real screenshot from the site's listing flow. The title, WhatsApp message and QR card beside it are drawn for the video to explain what the flow produces.
 - The passport stamp animation in scene 4 is drawn over the real passport page.

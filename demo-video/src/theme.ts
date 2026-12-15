@@ -21,21 +21,17 @@ export const C = {
 export const FPS = 30;
 export const W = 1920;
 export const H = 1080;
-/** 2:20. */
-export const DURATION = 140 * FPS;
+/** 2:00. */
+export const DURATION = 120 * FPS;
 export const sec = (s: number) => Math.round(s * FPS);
 
 /** Scene boundaries in frames. */
 export const T = {
   s1: 0,
-  dive1: sec(18),
-  s2: sec(22),
-  s3: sec(58),
-  rise3: sec(58),
-  shop: sec(62),
-  s4: sec(102),
-  dive4: sec(102),
-  hub: sec(106),
-  outro: sec(130),
+  s2: sec(21),
+  s3: sec(50),
+  s4: sec(88),
+  hub: sec(92),
+  outro: sec(111.5),
   end: DURATION,
 };

@@ -3,8 +3,9 @@ import { AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, spring, static
 import { Callout, ClipFrame, Ring, Shots, Subtitles, arText, glass, pingPong, prog } from "./parts";
 import { PinnedScreen, buildTrack } from "./pinned";
 import type { RawTrack } from "./pinned";
-import scanTrack from "./tracks/h-scan.json";
-import overTrack from "./tracks/h-over.json";
+import scanTrack from "./tracks/p-scan.json";
+import overTrack from "./tracks/p-over.json";
+import { OVER_FROM, SCAN_FROM } from "./tracks/ranges";
 import type { Shot } from "./parts";
 import { C, FONT, FONT_AR, H, T, W, sec } from "./theme";
 import voiceover from "./voiceover.json";
@@ -19,35 +20,65 @@ const inOut = Easing.bezier(0.65, 0, 0.35, 1);
 
 /** The animated clips are 24 fps; the video is 30 fps. */
 const CLIP_SPEED = 24 / 30;
-const WALK_END = 300; // sky-to-market walk-up (10 s)
-const SCAN_END = 600; // scan, then over the shoulder into the phone screen (10 s)
+const TILT_END = 240; // opening tilt down over the festival painting (8 s)
+const SCAN_END = TILT_END + 300; // scan, then over the shoulder into the phone (10 s)
 
-const SCAN_TRACK = buildTrack(scanTrack as RawTrack, 211);
-const OVER_TRACK = buildTrack(overTrack as RawTrack, 120);
+/** Big chapter line, lower left. Frames are absolute. */
+function Chapter({ from, to, kicker, title }: { from: number; to: number; kicker: string; title: string }) {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (frame < from || frame > to) return null;
+  const a = spring({ frame: frame - from, fps, config: { damping: 200 } });
+  const b = spring({ frame: frame - from - 8, fps, config: { damping: 200 } });
+  const out = interpolate(frame, [to - 14, to], [1, 0], clamp);
+  return (
+    <AbsoluteFill style={{ opacity: out }}>
+      <AbsoluteFill style={{ background: "linear-gradient(0deg, rgba(8,18,13,0.72) 0%, rgba(8,18,13,0) 46%)" }} />
+      <div style={{ position: "absolute", left: 90, bottom: 190, color: "#fff", fontFamily: FONT }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 28, fontWeight: 700, letterSpacing: 6, textTransform: "uppercase", color: C.gold, opacity: a }}>
+          <span style={{ width: 70 * a, height: 4, background: C.gold, borderRadius: 4 }} />
+          {kicker}
+        </div>
+        <div style={{ marginTop: 12, fontSize: 92, fontWeight: 700, letterSpacing: -2.2, lineHeight: 1.02, opacity: b, transform: `translateY(${(1 - b) * 36}px)`, textShadow: "0 6px 30px rgba(0,0,0,0.45)" }}>{title}</div>
+      </div>
+    </AbsoluteFill>
+  );
+}
+
+const SCAN_TRACK = buildTrack(scanTrack as RawTrack, SCAN_FROM);
+const OVER_TRACK = buildTrack(overTrack as RawTrack, OVER_FROM);
+/** Clip frame from which the full site starts taking over the picture. */
+const SCAN_SITE_FROM = SCAN_TRACK.last + 10;
+const OVER_SITE_FROM = OVER_TRACK.last + 10;
+const FEST_H = 2561;
 
 function Scene1() {
   const frame = useCurrentFrame();
-  const scanAt = (frame - WALK_END) * CLIP_SPEED;
-  // The real site is on his phone as the camera comes over his shoulder, then it takes over the frame.
-  const site = interpolate(scanAt, [229, 241], [0, 1], clamp);
-  const settle = prog(frame, SCAN_END - 20, T.s2 - 12, inOut);
+  const scanAt = (frame - TILT_END) * CLIP_SPEED;
+  const site = interpolate(scanAt, [SCAN_SITE_FROM, 241], [0, 1], clamp);
+  const settle = prog(frame, SCAN_END - 20, T.s2 - 10, inOut);
+  // Opening: tilt down from the sunset sky onto the festival.
+  const tilt = prog(frame, 0, TILT_END, Easing.bezier(0.45, 0, 0.25, 1));
   return (
     <AbsoluteFill style={{ backgroundColor: "#fff" }}>
-      {frame < WALK_END ? (
-        <ClipFrame name="h-walk" count={241} at={frame * CLIP_SPEED} />
-      ) : (
-        <>
-          <ClipFrame name="h-scan" count={241} at={scanAt} />
-          <PinnedScreen track={SCAN_TRACK} at={Math.min(scanAt, 240)} src="screens/phone-home.png" opacity={interpolate(scanAt, [210, 215], [0, 1], clamp)} />
-        </>
+      {frame < TILT_END + 16 && (
+        <AbsoluteFill style={{ overflow: "hidden" }}>
+          <Img src={staticFile("scenes/p-festival-full.jpg")} style={{ position: "absolute", left: 0, top: 0, width: W, height: FEST_H, transformOrigin: "50% 70%", transform: `translateY(${-(FEST_H - H) * tilt}px) scale(${1.04 + 0.1 * tilt})` }} />
+        </AbsoluteFill>
+      )}
+      {frame >= TILT_END && (
+        <AbsoluteFill style={{ opacity: interpolate(frame, [TILT_END, TILT_END + 16], [0, 1], clamp) }}>
+          <ClipFrame name="p-scan" count={241} at={scanAt} />
+          <PinnedScreen track={SCAN_TRACK} at={Math.min(scanAt, 240)} src="screens/phone-home.png" opacity={interpolate(scanAt, [SCAN_TRACK.first - 1, SCAN_TRACK.first + 4], [0, 1], clamp)} />
+        </AbsoluteFill>
       )}
       {site > 0 && (
         <AbsoluteFill style={{ opacity: site, transform: `scale(${1.22 - 0.22 * settle})` }}>
           <Img src={staticFile("screens/home-welcome.png")} style={{ width: W, height: H }} />
         </AbsoluteFill>
       )}
-      <Callout from={20} to={WALK_END - 20} title="Liwa Festival, Al Dhafra" sub="Every December, the desert fills with visitors" />
-      <Callout from={WALK_END + 10} to={SCAN_END - 90} title="One scan. No app to download." sub="A QR code on a shop wall opens the site in the phone's browser" />
+      <Chapter from={24} to={TILT_END - 6} kicker="December · Al Dhafra" title="Liwa Festival" />
+      <Chapter from={TILT_END + 30} to={TILT_END + 190} kicker="The idea" title="One scan on a shop wall." />
     </AbsoluteFill>
   );
 }
@@ -58,15 +89,15 @@ function Scene1() {
 
 const full = { s: 1, x: 0.5, y: 0.5 };
 const S2: Shot[] = [
-  { src: "screens/home.png", from: T.s2, to: T.s2 + 120, a: full, b: { s: 1.45, x: 0.55, y: 0.1 } },
-  { src: "screens/home-large-text.png", from: T.s2 + 120, to: T.s2 + 195, a: { s: 1.45, x: 0.55, y: 0.1 }, b: { s: 1.15, x: 0.45, y: 0.35 } },
-  { src: "screens/home-contrast.png", from: T.s2 + 195, to: T.s2 + 260, a: { s: 1.15, x: 0.45, y: 0.35 }, b: { s: 1.15, x: 0.5, y: 0.35 } },
-  { src: "screens/home-arabic.png", from: T.s2 + 260, to: T.s2 + 330, a: { s: 1.15, x: 0.5, y: 0.35 }, b: { s: 1.3, x: 0.55, y: 0.3 } },
-  { src: "screens/plan.png", from: T.s2 + 330, to: T.s2 + 410, a: full, b: { s: 1.55, x: 0.33, y: 0.42 } },
-  { src: "screens/plan-4x4.png", from: T.s2 + 410, to: T.s2 + 480, a: { s: 1.55, x: 0.33, y: 0.42 } },
-  { src: "screens/plan-result.png", from: T.s2 + 480, to: T.s2 + 630, a: { s: 1.3, x: 0.38, y: 0.6 }, b: { s: 1.3, x: 0.38, y: 0.8 } },
-  { src: "screens/explore.png", from: T.s2 + 630, to: T.s2 + 780, a: full, b: { s: 1.2, x: 0.42, y: 0.5 } },
-  { src: "screens/market.png", from: T.s2 + 780, to: T.s3, a: full, b: { s: 1.22, x: 0.5, y: 0.66 } },
+  { src: "screens/home.png", from: T.s2, to: T.s2 + 97, a: full, b: { s: 1.45, x: 0.55, y: 0.1 } },
+  { src: "screens/home-large-text.png", from: T.s2 + 97, to: T.s2 + 157, a: { s: 1.45, x: 0.55, y: 0.1 }, b: { s: 1.15, x: 0.45, y: 0.35 } },
+  { src: "screens/home-contrast.png", from: T.s2 + 157, to: T.s2 + 209, a: { s: 1.15, x: 0.45, y: 0.35 }, b: { s: 1.15, x: 0.5, y: 0.35 } },
+  { src: "screens/home-arabic.png", from: T.s2 + 209, to: T.s2 + 266, a: { s: 1.15, x: 0.5, y: 0.35 }, b: { s: 1.3, x: 0.55, y: 0.3 } },
+  { src: "screens/plan.png", from: T.s2 + 266, to: T.s2 + 330, a: full, b: { s: 1.55, x: 0.33, y: 0.42 } },
+  { src: "screens/plan-4x4.png", from: T.s2 + 330, to: T.s2 + 387, a: { s: 1.55, x: 0.33, y: 0.42 } },
+  { src: "screens/plan-result.png", from: T.s2 + 387, to: T.s2 + 508, a: { s: 1.3, x: 0.38, y: 0.6 }, b: { s: 1.3, x: 0.38, y: 0.8 } },
+  { src: "screens/explore.png", from: T.s2 + 508, to: T.s2 + 628, a: full, b: { s: 1.2, x: 0.42, y: 0.5 } },
+  { src: "screens/market.png", from: T.s2 + 628, to: T.s3, a: full, b: { s: 1.22, x: 0.5, y: 0.66 } },
 ];
 const TOWNS = ["Liwa", "Mezairaa", "Madinat Zayed", "Al Marfa", "Ghayathi", "Al Sila'", "Delma Island"];
 
@@ -77,18 +108,18 @@ function Scene2() {
   return (
     <AbsoluteFill>
       <Shots shots={S2} />
-      <Callout from={b + 20} to={b + 320} y={770} title="Comfort bar on every page" sub="Large text · Sunlight contrast · Read aloud · Easy access & family · Arabic / English" />
-      <Callout from={b + 340} to={b + 470} y={64} x={1080} title="AI road-trip planner" sub="Normal sedan or 4x4, and the time you have" />
-      <Callout from={b + 490} to={b + 620} y={64} x={1080} title="A safe route between real local places" sub="Each stop has its own contact details" />
-      <Callout from={b + 640} to={b + 770} title="Across all of Al Dhafra" />
-      <Callout from={b + 800} to={T.s3 - 8} title="Marketplace" sub="Products: Request delivery / pickup   ·   Experiences: Register / book spot" />
+      <Callout from={b + 16} to={b + 258} y={770} title="Comfort bar on every page" sub="Large text · Sunlight contrast · Read aloud · Easy access & family · Arabic / English" />
+      <Callout from={b + 274} to={b + 379} y={64} x={1080} title="AI road-trip planner" sub="Normal sedan or 4x4, and the time you have" />
+      <Callout from={b + 395} to={b + 499} y={64} x={1080} title="A safe route between real local places" sub="Each stop has its own contact details" />
+      <Callout from={b + 516} to={b + 620} title="Across all of Al Dhafra" />
+      <Callout from={b + 644} to={T.s3 - 8} title="Marketplace" sub="Products: Request delivery / pickup   ·   Experiences: Register / book spot" />
       {/* towns */}
       <div style={{ position: "absolute", left: 64, right: 64, bottom: 150, display: "flex", flexWrap: "wrap", gap: 16, justifyContent: "center" }}>
         {TOWNS.map((town, i) => {
-          const at = b + 650 + i * 12;
+          const at = b + 524 + i * 12;
           const s = spring({ frame: frame - at, fps, config: { damping: 14 } });
-          const out = interpolate(frame, [b + 760, b + 775], [1, 0], clamp);
-          if (frame < at || frame > b + 775) return null;
+          const out = interpolate(frame, [b + 612, b + 624], [1, 0], clamp);
+          if (frame < at || frame > b + 624) return null;
           return (
             <div
               key={town}
@@ -119,13 +150,13 @@ function Scene3() {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const speak0 = CALM0 + 20;
-  const panel0 = CALM0 + 250;
+  const panel0 = CALM0 + 200;
   const ui = interpolate(frame, [IN0 - 34, IN0 - 12], [1, 0], clamp);
   const panelIn = spring({ frame: frame - panel0, fps, config: { damping: 20, stiffness: 90 } }) * ui;
   const speaking = interpolate(frame, [speak0, speak0 + 20, panel0 + 60, panel0 + 110], [0, 1, 1, 0.25], clamp);
   const shown = Math.floor(interpolate(frame, [speak0 + 10, speak0 + 190], [0, AR_WORDS.length], clamp));
   const cardIn = spring({ frame: frame - speak0, fps, config: { damping: 18 } }) * ui;
-  const step = (n: number) => spring({ frame: frame - (panel0 + 40 + n * 110), fps, config: { damping: 16 } });
+  const step = (n: number) => spring({ frame: frame - (panel0 + 40 + n * 100), fps, config: { damping: 16 } });
 
   let picture;
   if (frame < CALM0) {
@@ -133,9 +164,9 @@ function Scene3() {
     const at = Math.max(0, 240 - (frame - T.s3) * OVER_SPEED);
     picture = (
       <>
-        <ClipFrame name="h-over" count={241} at={at} />
-        <PinnedScreen track={OVER_TRACK} at={at} src="screens/phone-market.png" opacity={interpolate(at, [119, 126], [0, 1], clamp)} />
-        <AbsoluteFill style={{ opacity: interpolate(at, [206, 236], [0, 1], clamp), transform: `scale(${1 + 0.2 * interpolate(at, [206, 240], [1, 0], clamp)})` }}>
+        <ClipFrame name="p-over" count={241} at={at} />
+        <PinnedScreen track={OVER_TRACK} at={at} src="screens/phone-market.png" opacity={interpolate(at, [OVER_TRACK.first - 1, OVER_TRACK.first + 5], [0, 1], clamp)} />
+        <AbsoluteFill style={{ opacity: interpolate(at, [OVER_SITE_FROM, 238], [0, 1], clamp), transform: `scale(${1 + 0.2 * interpolate(at, [OVER_SITE_FROM, 240], [1, 0], clamp)})` }}>
           <Img src={staticFile("screens/market.png")} style={{ width: W, height: H }} />
         </AbsoluteFill>
       </>
@@ -146,7 +177,7 @@ function Scene3() {
     const at = played <= 240 ? played : 240 - pingPong((played - 240) * 0.4, 50);
     picture = (
       <AbsoluteFill style={{ transform: `translateX(${-150 * panelIn}px) scale(${1 + 0.16 * panelIn})` }}>
-        <ClipFrame name="h-calm" count={241} at={at} />
+        <ClipFrame name="p-talk" count={241} at={at} />
       </AbsoluteFill>
     );
   } else {
@@ -154,14 +185,14 @@ function Scene3() {
     const at = Math.min(240, (frame - IN0) * OVER_SPEED);
     picture = (
       <>
-        <ClipFrame name="h-over" count={241} at={at} />
-        <PinnedScreen track={OVER_TRACK} at={at} src="screens/phone-market.png" opacity={interpolate(at, [119, 126], [0, 1], clamp)} />
-        <AbsoluteFill style={{ opacity: interpolate(at, [206, 236], [0, 1], clamp), transform: `scale(${1 + 0.2 * interpolate(at, [206, 240], [1, 0], clamp)})` }}>
+        <ClipFrame name="p-over" count={241} at={at} />
+        <PinnedScreen track={OVER_TRACK} at={at} src="screens/phone-market.png" opacity={interpolate(at, [OVER_TRACK.first - 1, OVER_TRACK.first + 5], [0, 1], clamp)} />
+        <AbsoluteFill style={{ opacity: interpolate(at, [OVER_SITE_FROM, 238], [0, 1], clamp), transform: `scale(${1 + 0.2 * interpolate(at, [OVER_SITE_FROM, 240], [1, 0], clamp)})` }}>
           <Img src={staticFile("screens/hub.png")} style={{ width: W, height: H }} />
         </AbsoluteFill>
         {/* soften the cut from the talking shot */}
         <AbsoluteFill style={{ opacity: interpolate(frame, [IN0, IN0 + 10], [1, 0], clamp) }}>
-          <ClipFrame name="h-calm" count={241} at={240 - pingPong(((IN0 - CALM0) * CLIP_SPEED - 240) * 0.4, 50)} />
+          <ClipFrame name="p-talk" count={241} at={240 - pingPong(((IN0 - CALM0) * CLIP_SPEED - 240) * 0.4, 50)} />
         </AbsoluteFill>
       </>
     );
@@ -246,11 +277,11 @@ function Scene3() {
 /* ------------------------------------------------------------------ */
 
 const S4: Shot[] = [
-  { src: "screens/hub.png", from: T.hub, to: T.hub + 200, a: full, b: { s: 1.2, x: 0.38, y: 0.62 } },
-  { src: "screens/hub-2.png", from: T.hub + 200, to: T.hub + 330, a: { s: 1.2, x: 0.38, y: 0.4 }, b: { s: 1.1, x: 0.42, y: 0.5 } },
-  { src: "screens/passport.png", from: T.hub + 330, to: T.hub + 480, a: full, b: { s: 1.18, x: 0.5, y: 0.6 } },
-  { src: "screens/passport-2.png", from: T.hub + 480, to: T.hub + 560, a: { s: 1.1, x: 0.5, y: 0.5 } },
-  { src: "screens/passport-offseason.png", from: T.hub + 560, to: T.outro, a: full },
+  { src: "screens/hub.png", from: T.hub, to: T.hub + 163, a: full, b: { s: 1.2, x: 0.38, y: 0.62 } },
+  { src: "screens/hub-2.png", from: T.hub + 163, to: T.hub + 268, a: { s: 1.2, x: 0.38, y: 0.4 }, b: { s: 1.1, x: 0.42, y: 0.5 } },
+  { src: "screens/passport.png", from: T.hub + 268, to: T.hub + 390, a: full, b: { s: 1.18, x: 0.5, y: 0.6 } },
+  { src: "screens/passport-2.png", from: T.hub + 390, to: T.hub + 455, a: { s: 1.1, x: 0.5, y: 0.5 } },
+  { src: "screens/passport-offseason.png", from: T.hub + 455, to: T.outro, a: full },
 ];
 
 function Scene4() {
@@ -264,17 +295,17 @@ function Scene4() {
       </AbsoluteFill>
     );
   }
-  const stampAt = T.hub + 360;
+  const stampAt = T.hub + 293;
   const stamp = spring({ frame: frame - stampAt, fps, config: { damping: 11, stiffness: 170 } });
-  const stampOut = interpolate(frame, [T.hub + 465, T.hub + 480], [1, 0], clamp);
+  const stampOut = interpolate(frame, [T.hub + 378, T.hub + 390], [1, 0], clamp);
   return (
     <AbsoluteFill>
       <Shots shots={S4} />
-      <Callout from={T.hub + 10} to={T.hub + 320} y={770} title="Pro Seller Hub" sub="Listings, orders, bookings and QR cards in one place" />
-      <Callout from={T.hub + 340} to={T.hub + 550} y={770} title="Six-town Explorer Passport" sub="A stamp for each town of Al Dhafra visited" />
-      <Callout from={T.hub + 575} to={T.outro - 8} y={770} title="Off-season return offer" sub="A reason to come back when the festival is over" />
-      <Ring from={T.hub + 585} to={T.outro - 8} rect={{ x: 176, y: 132, w: 1568, h: 632 }} />
-      {frame >= stampAt && frame < T.hub + 480 && (
+      <Callout from={T.hub + 8} to={T.hub + 260} y={770} title="Pro Seller Hub" sub="Listings, orders, bookings and QR cards in one place" />
+      <Callout from={T.hub + 276} to={T.hub + 447} y={770} title="Six-town Explorer Passport" sub="A stamp for each town of Al Dhafra visited" />
+      <Callout from={T.hub + 467} to={T.outro - 8} y={770} title="Off-season return offer" sub="A reason to come back when the festival is over" />
+      <Ring from={T.hub + 475} to={T.outro - 8} rect={{ x: 176, y: 132, w: 1568, h: 632 }} />
+      {frame >= stampAt && frame < T.hub + 390 && (
         <div
           style={{
             position: "absolute",
@@ -353,7 +384,7 @@ const VOICE_WINDOWS = voiceover.scenes.map((s) => [s.startSec * 30, (s.startSec 
 function musicVolume(f: number) {
   let duck = 0;
   for (const [a, b] of VOICE_WINDOWS) duck = Math.max(duck, interpolate(f, [a - 18, a, b, b + 24], [0, 1, 1, 0], clamp));
-  return 0.5 - 0.3 * duck;
+  return (0.5 - 0.3 * duck) * interpolate(f, [T.end - 90, T.end - 6], [1, 0], clamp);
 }
 
 /** Scenes are written against absolute frame numbers (theme.ts), so they are simply shown in their window. */
