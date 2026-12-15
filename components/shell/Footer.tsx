@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SaduBand } from "@/components/brand/SaduBand";
 import { SanaaLogo } from "@/components/SanaaLogo";
 import { NAV_CTA, navTarget } from "@/components/shell/nav";
+import { SiteQr } from "@/components/shell/SiteQr";
 import type { TKey } from "@/lib/i18n";
 import { useT } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
@@ -68,6 +69,7 @@ export function Footer() {
             >
               <span lang={locale === "ar" ? "en" : "ar"}>{t("common.otherLanguage")}</span>
             </button>
+            <SiteQr />
             <span className="inline-flex items-center gap-2 px-2 text-[0.8125rem] text-ink-muted" aria-live="polite">
               <span aria-hidden className={syncState === "live" ? "size-2 rounded-full bg-accent" : "size-2 rounded-full border border-ink-subtle"} />
               {sync}
