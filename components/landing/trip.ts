@@ -181,7 +181,7 @@ const isTest = (l: Listing) => /^\s*test\b/i.test(l.title.en);
 /** Live listings a plan may use: reachable by this vehicle, POD-compatible, no 4x4 garages (support, not a stop). */
 export function candidateListings(listings: Listing[], req: TripRequest): Listing[] {
   return listings.filter((l) => {
-    if (l.status !== "live" || isTest(l)) return false;
+    if (l.status !== "live" || isTest(l) || l.directory) return false;
     if (l.category === "garages-4x4") return false;
     if (req.vehicle === "sedan" && !l.sedanOk) return false;
     if (req.pod && (Object.keys(req.pod) as Array<keyof Pod>).some((k) => req.pod![k] && !l.pod[k])) return false;

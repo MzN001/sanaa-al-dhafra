@@ -11,6 +11,7 @@
  *    the UI never opens a real chat for `sample` listings (lib/links DEMO_CONTACTS).
  */
 
+import { directoryListings } from "@/lib/store/directory-data";
 import { hosts, offSeasonAlert, project, towns, unproject } from "@/data/aldhafra";
 import type { Host, TownId } from "@/data/aldhafra";
 import type {
@@ -565,7 +566,8 @@ export function buildSeedState(): StoreState {
     };
   });
 
-  return { version: 1, updatedAt: SEED_EPOCH, listings, sellers, orders, bookings };
+  // Real businesses from public sources go first (see lib/store/directory-data.ts).
+  return { version: 1, updatedAt: SEED_EPOCH, listings: [...directoryListings(), ...listings], sellers, orders, bookings };
 }
 
 /** Map x/y for a point in a town (with a small deterministic offset so pins don't stack). */

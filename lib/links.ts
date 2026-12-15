@@ -50,6 +50,8 @@ export function directionsUrl(geo: Geo): string {
 export function formatPhone(phone: string): string {
   const d = normalizePhone(phone);
   if (d.startsWith("971") && d.length === 12) return `+971 ${d.slice(3, 5)} ${d.slice(5, 8)} ${d.slice(8)}`;
+  // UAE landline, e.g. 97128862088 → +971 2 886 2088
+  if (d.startsWith("971") && d.length === 11) return `+971 ${d.slice(3, 4)} ${d.slice(4, 7)} ${d.slice(7)}`;
   return `+${d}`;
 }
 

@@ -1,17 +1,19 @@
 "use client";
 
-import { CalendarCheck, MapPin, PackageCheck, Star } from "lucide-react";
+import { CalendarCheck, MapPin, MessageCircle, PackageCheck, Phone, Star } from "lucide-react";
 import type { MouseEvent, ReactNode, Ref } from "react";
 import { getStop, getTown } from "@/data/aldhafra";
 import { PodBadges } from "@/components/hosts/PodBadges";
 import { CategoryArt } from "@/components/market/CategoryArt";
-import { KindTag, SampleTag, VehicleBadge } from "@/components/market/Tags";
+import { KindTag, PublicTag, SampleTag, VehicleBadge } from "@/components/market/Tags";
 import { Button } from "@/components/ui/Button";
 import { SpeakButton } from "@/components/ui/SpeakButton";
 import { cn } from "@/lib/cn";
 import { useT } from "@/lib/i18n";
 import { getListingCategory } from "@/lib/store/categories";
 import { resolvePhotoUrl } from "@/lib/store/client";
+import { directoryContact } from "@/lib/store/directory";
+import { formatPhone } from "@/lib/links";
 import type { Listing } from "@/lib/store/types";
 
 export type ListingCardProps = {
@@ -57,17 +59,21 @@ export function ListingCard({
   className,
   ref,
 }: ListingCardProps) {
-  const { t, l: pick, fmtAED } = useT();
+  const { t, l: pick, fmtAED, locale } = useT();
+  const dir = l.directory;
+  const contact = directoryContact(l, locale);
   const H = headingLevel;
   const cat = getListingCategory(l.category);
   const town = getTown(l.town);
   const stop = l.stop ? getStop(l.stop) : undefined;
-  const place = stop ? `${pick(stop.name)}, ${pick(town.name)}` : pick(town.name);
+  const place = l.directory?.place ? pick(l.directory.place) : stop ? `${pick(stop.name)}, ${pick(town.name)}` : pick(town.name);
   const unit = t(`common.per.${l.priceUnit}`);
   const label = actionLabel ?? (l.kind === "product" ? t("market.requestDelivery") : t("market.bookSpot"));
   const ActionIcon = l.kind === "product" ? PackageCheck : CalendarCheck;
   const soldOut = l.kind === "product" && l.stockQty === 0;
-  const speech = `${pick(l.title)}. ${l.kind === "product" ? t("market.product") : t("market.experience")}, ${pick(cat.name)}, ${place}. ${pick(l.description)} ${fmtAED(l.priceAED)} ${unit}.`;
+  const speech = dir
+    ? `${pick(l.title)}. ${pick(cat.name)}, ${place}. ${pick(l.description)}`
+    : `${pick(l.title)}. ${l.kind === "product" ? t("market.product") : t("market.experience")}, ${pick(cat.name)}, ${place}. ${pick(l.description)} ${fmtAED(l.priceAED)} ${unit}.`;
   const cover = l.photos[0];
 
   const onCardClick = (e: MouseEvent<HTMLElement>) => {
@@ -98,16 +104,23 @@ export function ListingCard({
       ) : (
         <CategoryArt category={l.category} seed={l.id} />
       )}
+      {dir && cover && variant === "default" && (
+        <span className="absolute end-2 bottom-2 rounded-full bg-card/85 px-2 py-0.5 text-[0.625rem] text-ink-muted">{locale === "ar" ? "صورة توضيحية" : "Illustrative photo"}</span>
+      )}
       {variant !== "slim" && (
         <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
-          <KindTag kind={l.kind} tone="solid" />
+          {dir ? <PublicTag className="border-transparent bg-card" /> : <KindTag kind={l.kind} tone="solid" />}
           {l.sample && <SampleTag className="border-cream/70 bg-cream/90 text-ink" />}
         </div>
       )}
     </div>
   );
 
-  const price = (
+  const price = dir ? (
+    <a href={`tel:+${dir.phone}`} className="link tabular relative z-10 text-[0.9375rem] font-medium" dir="ltr">
+      {formatPhone(dir.phone)}
+    </a>
+  ) : (
     <p className="text-[0.875rem] text-ink-muted">
       <span className="tabular font-display text-lg font-medium text-ink">{fmtAED(l.priceAED)}</span> {unit}
     </p>
@@ -122,7 +135,13 @@ export function ListingCard({
       </span>
     ) : null;
 
-  const action = onAction ? (
+  const action = dir ? (
+    contact && (
+      <Button variant="primary" icon={contact.kind === "whatsapp" ? MessageCircle : Phone} href={contact.href} external={contact.kind === "whatsapp"} className={variant === "default" ? "flex-1 sm:flex-none" : undefined}>
+        {contact.kind === "whatsapp" ? "WhatsApp" : locale === "ar" ? "اتصال" : "Call"}
+      </Button>
+    )
+  ) : onAction ? (
     <Button variant="primary" icon={ActionIcon} onClick={() => onAction(l)} disabled={soldOut} className={variant === "default" ? "flex-1 sm:flex-none" : undefined}>
       {soldOut ? t("market.soldOut") : label}
     </Button>
@@ -147,7 +166,7 @@ export function ListingCard({
       <div className={cn("flex min-w-0 flex-1 flex-col", variant === "slim" ? "gap-1.5" : variant === "compact" ? "gap-2 p-4" : "gap-3 p-5")}>
         {variant === "slim" && (
           <div className="flex items-center gap-2">
-            <KindTag kind={l.kind} />
+            {dir ? <PublicTag /> : <KindTag kind={l.kind} />}
             {l.sample && <SampleTag />}
           </div>
         )}
@@ -161,7 +180,7 @@ export function ListingCard({
         <p className="flex min-w-0 items-center gap-1.5 text-[0.8125rem] text-ink-muted">
           <MapPin aria-hidden className="size-3.5 shrink-0" />
           <span className="truncate">
-            {t("market.by", { name: pick(l.sellerName) })} · {place}
+            {dir ? place : <>{t("market.by", { name: pick(l.sellerName) })} · {place}</>}
           </span>
         </p>
         {variant === "default" && <p className="line-clamp-2 text-[0.9375rem] text-ink-muted [overflow-wrap:anywhere]">{pick(l.description)}</p>}
@@ -169,7 +188,7 @@ export function ListingCard({
           {price}
           {rating}
         </div>
-        {variant !== "compact" && (
+        {variant !== "compact" && !dir && (
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.8125rem]">
             <VehicleBadge sedanOk={l.sedanOk} />
             <PodBadges pod={l.pod} tone="quiet" />

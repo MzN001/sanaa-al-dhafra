@@ -138,7 +138,7 @@ let listingsCache: { version: number; text: string } | null = null;
 export async function listingsSystemPrompt(): Promise<string> {
   const s = await readState();
   if (listingsCache?.version === s.version) return listingsCache.text;
-  const live = s.listings.filter((l) => l.status === "live").slice(0, 160);
+  const live = s.listings.filter((l) => l.status === "live" && !l.directory).slice(0, 160);
   const text = [
     `## Marketplace listings (${live.length}) — the ONLY products and experiences you may recommend`,
     "Format: English title / Arabic title | PRODUCT or EXPERIENCE (SAMPLE = demo record) | category | town (stop) | seller | price | delivery or group size | access | sedan | description",

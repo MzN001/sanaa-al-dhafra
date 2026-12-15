@@ -32,3 +32,11 @@ luqaimat.jpg | "File:Loukoumades.jpg" | Flickr.com user "avlxyz" | CC BY-SA 2.0 
 bakhoor.jpg | "File:Bukhoor mstika for sale in Souq Waqif.jpg" | Alex Sergeev (www.asergeev.com) | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Bukhoor_mstika_for_sale_in_Souq_Waqif.jpg
 oud.jpg | "Old little bottle with nards perfume" | jafsegal (Thanks for the 4,5 million views) | BY 2.0 | https://www.flickr.com/photos/67525885@N00/5438342819
 spice.jpg | "Spice Market (Mısır Çarşısı) Istanbul" | exfordy | BY 2.0 | https://www.flickr.com/photos/32659528@N00/376948846
+tow.jpg | "Tow truck on St Mark's" | Salim Virji | BY-SA 2.0 | https://www.flickr.com/photos/44124427152@N01/5161539897
+cafe.jpg | "Decor - Old Town Kopitiam" | avlxyz | BY-SA 2.0 | https://www.flickr.com/photos/10559879@N00/3117329961
+thali.jpg | "Butter Chicken, Beef Vindaloo Lunch Thali - Spice Kitchen AUD9.90" | avlxyz | BY-SA 2.0 | https://www.flickr.com/photos/10559879@N00/3694113488
+camp.jpg | "Al Maha Desert Resort" | Y.Fujii | BY-ND 2.0 | https://www.flickr.com/photos/45922323@N08/6191891661
+desert-camp.jpg | "Al Maha Desert Resort" | Y.Fujii | BY-ND 2.0 | https://www.flickr.com/photos/45922323@N08/6192487692
+tents.jpg | "All I Need" | Zach Dischner | BY 2.0 | https://www.flickr.com/photos/35557234@N07/13498790545
+burger.jpg | "Burger" | mdid | BY 2.0 | https://www.flickr.com/photos/58246614@N00/5615767469
+perfume.jpg | "Cocktail Bar perfume box detail 01 - Jean Patou Louis Süe Brosse Glassworks" | Tim Evanson | BY-SA 2.0 | https://www.flickr.com/photos/23165290@N00/25844072068

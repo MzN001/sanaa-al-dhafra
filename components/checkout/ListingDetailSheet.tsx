@@ -6,7 +6,8 @@ import { useEffect, useState } from "react";
 import { getStop, getTown } from "@/data/aldhafra";
 import { PodBadges } from "@/components/hosts/PodBadges";
 import { CategoryArt } from "@/components/market/CategoryArt";
-import { KindTag, SampleTag, VehicleBadge } from "@/components/market/Tags";
+import { KindTag, PublicTag, SampleTag, VehicleBadge } from "@/components/market/Tags";
+import { formatPhone } from "@/lib/links";
 import { listingUrl, whatsappShareMessage } from "@/components/market/whatsapp";
 import { copyText } from "@/components/passport/ReturnAlertList";
 import { Fact } from "@/components/checkout/fields";
@@ -37,7 +38,7 @@ export function ListingDetailSheet({ listing, open, onClose, onAction }: { listi
   const cat = getListingCategory(listing.category);
   const town = getTown(listing.town);
   const stop = listing.stop ? getStop(listing.stop) : undefined;
-  const place = stop ? `${l(stop.name)}, ${l(town.name)}` : l(town.name);
+  const place = listing.directory?.place ? l(listing.directory.place) : stop ? `${l(stop.name)}, ${l(town.name)}` : l(town.name);
   const other = locale === "ar" ? "en" : "ar";
   const isProduct = listing.kind === "product";
   const soldOut = isProduct && listing.stockQty === 0;
@@ -66,7 +67,7 @@ export function ListingDetailSheet({ listing, open, onClose, onAction }: { listi
             {t("common.close")}
           </Button>
           <Button variant="primary" size="lg" icon={isProduct ? PackageCheck : CalendarCheck} disabled={soldOut} onClick={() => onAction(listing)}>
-            {soldOut ? s.soldOut : isProduct ? t("market.requestDelivery") : t("market.bookSpot")}
+            {listing.directory ? (listing.directory.whatsapp ? "WhatsApp" : other === "en" ? "اتصال" : "Call") : soldOut ? s.soldOut : isProduct ? t("market.requestDelivery") : t("market.bookSpot")}
           </Button>
         </>
       }
@@ -74,7 +75,7 @@ export function ListingDetailSheet({ listing, open, onClose, onAction }: { listi
       <Gallery key={listing.id} listing={listing} />
 
       <div className="mt-5 flex flex-wrap items-center gap-2">
-        <KindTag kind={listing.kind} />
+        {listing.directory ? <PublicTag /> : <KindTag kind={listing.kind} />}
         {listing.sample && <SampleTag />}
         <span className="eyebrow ms-1 text-ink-muted">{l(cat.name)}</span>
         <span className="ms-auto">
@@ -83,9 +84,15 @@ export function ListingDetailSheet({ listing, open, onClose, onAction }: { listi
       </div>
 
       <div className="mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-        <p className="text-ink-muted">
-          <span className="tabular font-display text-[1.75rem] font-medium text-ink">{fmtAED(listing.priceAED)}</span> {t(`common.per.${listing.priceUnit}`)}
-        </p>
+        {listing.directory ? (
+          <p className="tabular font-display text-[1.5rem] font-medium text-ink" dir="ltr">
+            {formatPhone(listing.directory.phone)}
+          </p>
+        ) : (
+          <p className="text-ink-muted">
+            <span className="tabular font-display text-[1.75rem] font-medium text-ink">{fmtAED(listing.priceAED)}</span> {t(`common.per.${listing.priceUnit}`)}
+          </p>
+        )}
         {typeof listing.rating === "number" && (
           <span className="inline-flex items-center gap-1 text-sm font-medium">
             <Star aria-hidden className="size-4 fill-accent text-accent" />
@@ -178,6 +185,24 @@ export function ListingDetailSheet({ listing, open, onClose, onAction }: { listi
       </div>
 
       {listing.sample && <p className="mt-5 text-[0.8125rem] text-ink-subtle">{s.sampleNote}</p>}
+      {listing.directory && (
+        <p className="mt-5 text-[0.8125rem] text-ink-subtle">
+          {other === "en"
+            ? "منشأة حقيقية أُدرجت من مصادر عامة ولم تسجّل بعد في المنصة. تواصل معها مباشرة للتأكد من التفاصيل. الصورة توضيحية."
+            : "A real business listed from public sources; it has not registered on this platform yet. Contact it directly to confirm details. The photo is illustrative."}{" "}
+          <a href={listing.directory.sourceUrl} target="_blank" rel="noopener noreferrer" className="link">
+            {other === "en" ? "المصدر" : "Source"}
+          </a>
+          {listing.directory.website && (
+            <>
+              {" · "}
+              <a href={listing.directory.website} target="_blank" rel="noopener noreferrer" className="link">
+                {other === "en" ? "الموقع الرسمي" : "Official page"}
+              </a>
+            </>
+          )}
+        </p>
+      )}
     </Sheet>
   );
 }

@@ -25,6 +25,19 @@ export function KindTag({ kind, tone = "outline", className }: { kind: ListingKi
   );
 }
 
+/** "Public listing" marker: a real business listed from public sources (not a registered seller). */
+export function PublicTag({ className }: { className?: string }) {
+  const { locale } = useT();
+  return (
+    <span
+      title={locale === "ar" ? "منشأة حقيقية من مصادر عامة — لم تسجّل بعد كبائع" : "Real business from public sources — not yet a registered seller"}
+      className={cn("eyebrow inline-flex h-6 items-center rounded-full border border-accent/50 bg-accent-soft px-2 !text-[0.625rem] text-accent-ink", className)}
+    >
+      {locale === "ar" ? "منشأة حقيقية" : "Real business"}
+    </span>
+  );
+}
+
 /** "Sample" marker for invented records (quiet, dashed). */
 export function SampleTag({ className }: { className?: string }) {
   const { t } = useT();

@@ -739,7 +739,7 @@ export function computeImpact(state: StoreState, now = new Date().toISOString())
   const byCategory = Object.fromEntries(LISTING_CATEGORIES.map((c) => [c, 0])) as Record<ListingCategory, number>;
   const activeSellerIds = new Map<string, boolean>();
   for (const l of state.listings) {
-    if (l.status !== "live") continue;
+    if (l.status !== "live" || l.directory) continue;
     add(total, 1, l.sample);
     add(byKind[l.kind], 1, l.sample);
     bySource[l.source] += 1;

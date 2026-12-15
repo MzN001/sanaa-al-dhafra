@@ -21,6 +21,8 @@ import { OrderSheet } from "@/components/checkout/OrderSheet";
 import { DemoHandoffContext } from "@/components/checkout/parts";
 import { listingToHost } from "@/lib/store/adapters";
 import { useListing } from "@/lib/store/client";
+import { openDirectoryContact } from "@/lib/store/directory";
+import { usePrefs } from "@/lib/prefs";
 import type { Listing } from "@/lib/store/types";
 
 type Ctx = {
@@ -43,6 +45,7 @@ export function ListingActionsProvider({ children, onDetailChange, onBrowse }: {
   const [activity, setActivity] = useState(false);
   const [demo, setDemo] = useState<{ listing: Listing; message: string; open: boolean } | null>(null);
   const sessionRef = useRef(0);
+  const { locale } = usePrefs();
   const cb = useRef(onDetailChange);
   cb.current = onDetailChange;
 
@@ -61,11 +64,13 @@ export function ListingActionsProvider({ children, onDetailChange, onBrowse }: {
   }, []);
 
   const act = useCallback((l: Listing) => {
+    // Real businesses from the public directory: contact them directly, no order/booking flow.
+    if (l.directory) return openDirectoryContact(l, locale);
     setDetail((d) => (d?.open ? { ...d, open: false } : d));
     cb.current?.(null);
     sessionRef.current += 1;
     setFlow({ id: l.id, open: true, session: sessionRef.current });
-  }, []);
+  }, [locale]);
 
   const openActivity = useCallback(() => {
     setFlow((f) => (f ? { ...f, open: false } : f));

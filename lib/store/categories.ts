@@ -4,7 +4,7 @@
  *   accent → burnt orange, ink → ink, muted → warm neutral.
  */
 
-import { Car, ChefHat, Coffee, Compass, Flame, Hexagon, Spool, Tractor } from "lucide-react";
+import { BedDouble, Car, ChefHat, Coffee, Compass, Flame, Hexagon, Spool, Tractor } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { CategoryId } from "@/data/aldhafra";
 import type { Bilingual } from "@/lib/i18n";
@@ -82,6 +82,15 @@ export const LISTING_CATEGORY_META: ListingCategoryMeta[] = [
     name: { en: "Guided Tours", ar: "جولات مع مرشد" },
     blurb: { en: "Locals who show you their oasis, coast or sky", ar: "أهل المكان يعرّفونك على واحتهم أو ساحلهم أو سمائهم" },
     icon: Compass,
+    primaryKind: "experience",
+    tone: "ink",
+    legacy: "guides",
+  },
+  {
+    id: "stays",
+    name: { en: "Hotels & Stays", ar: "فنادق وإقامات" },
+    blurb: { en: "Hotels, resorts and desert camps across the region", ar: "فنادق ومنتجعات ومخيمات صحراوية في المنطقة" },
+    icon: BedDouble,
     primaryKind: "experience",
     tone: "ink",
     legacy: "guides",

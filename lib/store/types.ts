@@ -28,6 +28,7 @@ export type ListingCategory =
   | "farm-visits"
   | "majlis-dining"
   | "guided-tours"
+  | "stays"
   | "garages-4x4";
 
 export const LISTING_CATEGORIES: readonly ListingCategory[] = [
@@ -38,6 +39,7 @@ export const LISTING_CATEGORIES: readonly ListingCategory[] = [
   "farm-visits",
   "majlis-dining",
   "guided-tours",
+  "stays",
   "garages-4x4",
 ] as const;
 
@@ -104,6 +106,12 @@ export type Listing = {
   discountCodes?: DiscountCode[];
   /** 0–5, one decimal. */
   rating?: number;
+  /**
+   * Set on PUBLIC DIRECTORY entries: a real business listed from public
+   * sources. It has not signed up, so there is no price, rating, ordering or
+   * booking — only its own published contact and a link to the source.
+   */
+  directory?: DirectoryInfo;
   source: ListingSource;
   /** TRUE for every seeded/invented record. */
   sample: boolean;
@@ -112,6 +120,20 @@ export type Listing = {
   createdAt: string;
   updatedAt: string;
   views: number;
+};
+
+/** A real business's published contact details (see Listing.directory). */
+export type DirectoryInfo = {
+  /** Digits only, incl. country code, exactly as published by the business. */
+  phone: string;
+  /** Show a WhatsApp button (the number is a mobile). Landlines get Call only. */
+  whatsapp: boolean;
+  /** Shown instead of the town name (e.g. Ruwais, outside the six towns). */
+  place?: Bilingual;
+  /** Official website or social page, if any. */
+  website?: string;
+  /** The page where the phone number was seen. */
+  sourceUrl: string;
 };
 
 /* -------------------------------------------------------------- sellers */

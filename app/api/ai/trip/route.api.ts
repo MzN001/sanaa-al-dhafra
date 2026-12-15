@@ -112,7 +112,7 @@ export async function POST(req: Request) {
   };
 
   const state = await readState();
-  const listings = state.listings.filter((l) => l.status === "live");
+  const listings = state.listings.filter((l) => l.status === "live" && !l.directory);
   const fallback = () => planFallbackTrip(listings, input);
 
   if (!isAiConfigured()) return ok(req, fallback());

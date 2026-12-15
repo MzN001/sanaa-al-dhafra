@@ -122,4 +122,5 @@ const RECIPES: Record<ListingCategory, Band[]> = {
   "majlis-dining": ["stripes", "diamonds", "accent", "diamonds", "stripes"],
   "guided-tours": ["rule", "steps", "accent", "teeth", "rule"],
   "garages-4x4": ["teeth", "stripes", "accent", "stripes", "zigzag"],
+  stays: ["rule", "diamonds", "accent", "steps", "rule"],
 };
