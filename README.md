@@ -50,6 +50,43 @@ WhatsApp. No forms, no app to download, no middleman taking a cut.
 | 👨‍👩‍👧 | **Families, elders and People of Determination** | Large text, sunlight contrast, read-aloud and an accessibility filter built in from the first screen, not bolted on. |
 | 🏛️ | **The region** | Spending that stays local and spreads across all six towns instead of pooling in one. |
 
+## Accessibility: built for elders and People of Determination
+
+Many of the people Sanaa is meant for are older sellers, people with low
+vision, people who find reading or typing hard, and families travelling with a
+wheelchair or small children. So the accessibility tools are not hidden in a
+settings page. They sit in a **Comfort bar at the very top of every screen**,
+as four large switches with an icon and a word each, and the choices are
+remembered on the device.
+
+| Switch | What it does | Who it helps |
+| --- | --- | --- |
+| **Large text** | Makes everything on the site 20% bigger, and the layout reflows so nothing is cut off. | Elders and anyone with weak eyesight. |
+| **Sunlight contrast** | Switches to a strong black-and-white look with thick outlines and no glass or shadow effects. | Low vision, and anyone reading a phone outdoors in desert sun. |
+| **Read aloud** | Adds a listen button to cards and steps, read in Arabic or English. | People who cannot read small text, or who read little. |
+| **Easy access & family** | Shows only places that fit your needs, such as wheelchair access, a paved path or child-friendly. | Wheelchair users, families with strollers, visitors with elders. |
+
+**Listing without reading or typing**
+
+- A seller can make a whole listing **by speaking**, in their own Arabic. Typing is there as an equal choice for people who cannot or prefer not to speak.
+- A **recorded Arabic voice guide** explains each step out loud. If a device cannot play it, the same instructions appear as text on screen.
+- The phone number step uses a **big on-screen number pad** instead of a small keyboard.
+- Steps are short, one question at a time, with one large main button.
+
+**Easier for hands and eyes**
+
+- Buttons and links are large: at least 44 px everywhere, and 56 px in the Comfort bar, so they are easy to hit with shaky or large fingers.
+- Meaning is never carried by colour alone. Every control has an icon and a text label, which also helps colour-blind users.
+- Light and dark themes, plus the high-contrast mode.
+- Animations switch off for people who have asked their device to reduce motion.
+
+**Keyboard and screen readers**
+
+- A "Skip to content" link, visible focus outlines, and menus and popups that can be closed with Escape.
+- Arabic and English text are each marked with their language and direction, so screen readers pronounce them correctly, and the Arabic layout is truly right-to-left.
+
+**What we have not done yet:** the site has not had a formal accessibility audit or testing with screen-reader users, so we do not claim a WCAG level. That is the next step.
+
 ## Why it stands out
 
 - **Voice first, Arabic first.** The listing flow was designed for someone who has never filled in an online form. A recorded Arabic voice guide talks them through every step.
