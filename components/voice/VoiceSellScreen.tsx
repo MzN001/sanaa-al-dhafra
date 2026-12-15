@@ -131,15 +131,25 @@ export function VoiceSellScreen() {
   /* ---- guide speech (read regardless of the Read-Aloud comfort switch) */
   const gestured = useRef(false);
   const speaking = speakingId === GUIDE_ID;
+  /** Guide text shown on screen when the device cannot speak this language. */
+  const [caption, setCaption] = useState<string | null>(null);
+  const sayGuide = useCallback(
+    (text: string) => {
+      const ok = speak(text, locale, GUIDE_ID);
+      setCaption(ok ? null : text);
+      return ok;
+    },
+    [locale],
+  );
   const guide = useMemo<Guide>(
     () => ({
       on: guideOn,
       speaking,
-      say: (text) => speak(text, locale, GUIDE_ID),
-      toggle: (text) => (speaking ? cancelSpeech() : speak(text, locale, GUIDE_ID)),
+      say: (text) => sayGuide(text),
+      toggle: (text) => (speaking ? cancelSpeech() : sayGuide(text)),
       stop: () => cancelSpeech(),
     }),
-    [guideOn, speaking, locale],
+    [guideOn, speaking, sayGuide],
   );
 
   const promptFor = useCallback(
@@ -159,7 +169,8 @@ export function VoiceSellScreen() {
     const h = document.querySelector<HTMLElement>("[data-voice-flow] [data-step-heading]");
     h?.focus({ preventScroll: true });
     const p = promptFor(step, s);
-    if (p && gestured.current && guideOn) speak(p, locale, GUIDE_ID);
+    setCaption(null);
+    if (p && gestured.current && guideOn) sayGuide(p);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only on step changes
   }, [step]);
 
@@ -363,6 +374,16 @@ export function VoiceSellScreen() {
         onPointerDownCapture={() => (gestured.current = true)}
         onKeyDownCapture={() => (gestured.current = true)}
       >
+        {caption && (
+          <div role="status" className="mb-5 rounded-card border-[1.5px] border-accent/45 bg-card p-4 shadow-card">
+            <p className="text-[1.0625rem] leading-relaxed font-medium text-ink">{caption}</p>
+            <p className="mt-2 text-[0.8125rem] text-ink-subtle">
+              {locale === "ar"
+                ? "هذا الجهاز لا يحتوي على صوت عربي، لذلك نعرض التعليمات مكتوبة."
+                : "This device has no voice for this language, so the instructions are shown as text."}
+            </p>
+          </div>
+        )}
         {/* Progress: icon + word, never colour alone */}
         <nav aria-label={interpolate(s.stepOf, { n: stepIdx + 1 })} className="mb-6 sm:mb-8">
           <ol className="grid grid-cols-4 gap-2">

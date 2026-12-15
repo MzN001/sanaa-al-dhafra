@@ -56,6 +56,9 @@ let counter = 0;
 export function speak(text: string, locale: Locale, id?: string): boolean {
   if (!isSpeechSupported() || !text.trim()) return false;
   const synth = window.speechSynthesis;
+  // The device's voice list is loaded and has no voice for this language (common for
+  // Arabic on Windows desktops): speaking would be silent, so report failure instead.
+  if (voices().length > 0 && !pickVoice(locale)) return false;
   synth.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = LANG[locale];
