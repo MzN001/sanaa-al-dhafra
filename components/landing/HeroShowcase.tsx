@@ -64,7 +64,7 @@ export function HeroShowcase() {
     reduced ? {} : { initial: { opacity: 0, y: 10 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.5, delay, ease: EASE_OUT } };
 
   return (
-    <div className="relative pt-12 sm:pe-[22%] sm:pt-12 sm:pb-28">
+    <div className="relative pt-12 sm:pe-[26%] sm:pt-24 sm:pb-52">
       {/* Scene */}
       <div className="relative aspect-[5/4] overflow-hidden rounded-panel border border-line bg-cream-deep shadow-float sm:aspect-square">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -110,7 +110,7 @@ export function HeroShowcase() {
         <motion.div
           {...enter(0.25)}
           className={cn(
-            "absolute end-3 top-0 z-10 w-40 overflow-hidden rounded-2xl border border-line bg-card shadow-float sm:-end-2 sm:w-40",
+            "absolute end-3 top-0 z-10 w-40 overflow-hidden rounded-2xl border border-line bg-card shadow-float sm:-end-4 sm:w-40",
           )}
         >
           <div className="relative aspect-[2/1] bg-cream-deep">
