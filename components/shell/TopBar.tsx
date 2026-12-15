@@ -65,7 +65,7 @@ export function TopBar() {
     >
       <div className="mx-auto flex h-full w-full max-w-[1440px] items-center gap-3 px-3 sm:px-6 min-[1100px]:gap-5 lg:px-8">
         {/* Brand */}
-        <Link href="/" aria-label={t("common.appName")} className="group/brand flex min-h-11 shrink-0 items-center gap-2.5 rounded-lg pe-1 text-ink">
+        <Link href="/" onClick={() => window.dispatchEvent(new Event("sanaa:welcome"))} aria-label={t("common.appName")} className="group/brand flex min-h-11 shrink-0 items-center gap-2.5 rounded-lg pe-1 text-ink">
           <SanaaMark size={34} className="transition-transform duration-300 group-hover/brand:scale-[1.04]" />
           <span aria-hidden className="hide-when-large-sm flex flex-col leading-none whitespace-nowrap">
             <span lang="en" dir="ltr" className="font-display text-[0.8125rem] font-medium tracking-[0.14em] uppercase sm:text-[0.875rem]">

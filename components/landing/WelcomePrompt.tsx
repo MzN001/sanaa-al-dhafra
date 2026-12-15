@@ -12,13 +12,11 @@ import { useT } from "@/lib/i18n";
 import { useIntroPhase } from "@/lib/intro";
 import { EASE_OUT } from "@/lib/motion";
 
-/** Once per browser session: set as soon as the card has been shown. */
-const SESSION_KEY = "sanaa.welcomePrompt";
+/** Fired by the header logo: show the welcome again, right now. */
+export const WELCOME_EVENT = "sanaa:welcome";
 /** Wait after the intro has finished (or after mount when no intro plays). */
-const AFTER_INTRO_MS = 3000;
-const AFTER_MOUNT_MIN_MS = 4000;
-/** Below this width the card is a full-width bar at the bottom. */
-const NARROW_PX = 640;
+const AFTER_INTRO_MS = 1200;
+const AFTER_MOUNT_MIN_MS = 1800;
 
 /** Always shown in both languages, whatever the current locale. */
 const TEXT = {
@@ -35,35 +33,13 @@ const TEXT = {
 type Pair = { en: string; ar: string };
 
 /**
- * Elements marked `data-welcome-avoid` (hero headline, hero buttons) must
- * never sit under the card. The card's footprint is estimated (not measured)
- * so showing/hiding it cannot feed back into the check.
- */
-function heroIsClear(): boolean {
-  const vw = window.innerWidth;
-  const vh = window.innerHeight;
-  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-  const narrow = vw < NARROW_PX;
-  const zone = narrow
-    ? { top: vh - 22 * rem, bottom: vh, left: 0, right: vw }
-    : { top: vh - (vw < 1024 ? 16 : 10) * rem, bottom: vh, left: 0, right: vw };
-  for (const el of Array.from(document.querySelectorAll<HTMLElement>("[data-welcome-avoid]"))) {
-    const r = el.getBoundingClientRect();
-    if (r.width === 0 && r.height === 0) continue;
-    if (r.bottom > zone.top && r.top < zone.bottom && r.right > zone.left && r.left < zone.right) return false;
-  }
-  return true;
-}
-
-/**
  * Sanaa's welcome on "/" only: a small non-modal card that asks, in Arabic
  * and English at once, whether the visitor wants to sell/host or is visiting.
  *
  * - Appears a few seconds after the intro (or ~4s after mount when no intro).
  * - No backdrop, no scroll lock, never takes focus; Escape closes it.
- * - Stays tucked away while it would cover the hero headline or hero buttons
- *   (e.g. at the top of the page on phones) and while Ask Sanaa is open.
- * - Shown once per browser session (sessionStorage).
+ * - Hidden while Ask Sanaa is open.
+ * - Shown on every home-page load, and again when the header logo is clicked.
  */
 export function WelcomePrompt() {
   const { locale } = useT();
@@ -75,16 +51,15 @@ export function WelcomePrompt() {
   const mountedAt = useRef(0);
 
   const [status, setStatus] = useState<"waiting" | "ready" | "closed">("waiting");
-  const [clear, setClear] = useState(false);
 
-  // Already seen this session → never again.
+
+  // Shown on every visit to the home page (each load or navigation mounts this
+  // afresh), and again whenever the header logo is clicked while already here.
   useEffect(() => {
     mountedAt.current = Date.now();
-    try {
-      if (sessionStorage.getItem(SESSION_KEY)) setStatus("closed");
-    } catch {
-      /* storage blocked: still show once for this page view */
-    }
+    const reopen = () => setStatus("ready");
+    window.addEventListener(WELCOME_EVENT, reopen);
+    return () => window.removeEventListener(WELCOME_EVENT, reopen);
   }, []);
 
   // Timer: starts once the intro is done.
@@ -96,45 +71,12 @@ export function WelcomePrompt() {
     return () => window.clearTimeout(t);
   }, [status, intro]);
 
-  // Keep the hero headline and buttons uncovered.
-  useEffect(() => {
-    if (status !== "ready") return;
-    let raf = 0;
-    const check = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => setClear(heroIsClear()));
-    };
-    check();
-    window.addEventListener("scroll", check, { passive: true });
-    window.addEventListener("resize", check);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", check);
-      window.removeEventListener("resize", check);
-    };
-  }, [status]);
-
-  const visible = status === "ready" && clear && !askOpen;
-
-  // Count it as "shown" for this session the first time it appears.
-  useEffect(() => {
-    if (!visible) return;
-    try {
-      sessionStorage.setItem(SESSION_KEY, "1");
-    } catch {
-      /* ignore */
-    }
-  }, [visible]);
+  const visible = status === "ready" && !askOpen;
 
   const close = useCallback(() => {
     // If focus was inside the card, hand it back to the page instead of losing it.
     if (card.current?.contains(document.activeElement)) {
       document.getElementById("main")?.focus({ preventScroll: true });
-    }
-    try {
-      sessionStorage.setItem(SESSION_KEY, "1");
-    } catch {
-      /* ignore */
     }
     setStatus("closed");
   }, []);
