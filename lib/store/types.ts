@@ -126,8 +126,10 @@ export type Listing = {
 export type DirectoryInfo = {
   /** Digits only, incl. country code, exactly as published by the business. */
   phone: string;
-  /** Show a WhatsApp button (the number is a mobile). Landlines get Call only. */
-  whatsapp: boolean;
+  /** The business's WhatsApp number (digits), ONLY when a page of its own shows it as WhatsApp. */
+  whatsapp?: string;
+  /** Where the WhatsApp number was seen. */
+  whatsappSource?: string;
   /** Shown instead of the town name (e.g. Ruwais, outside the six towns). */
   place?: Bilingual;
   /** Official website or social page, if any. */

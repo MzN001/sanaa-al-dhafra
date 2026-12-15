@@ -12,7 +12,7 @@ import { cn } from "@/lib/cn";
 import { useT } from "@/lib/i18n";
 import { getListingCategory } from "@/lib/store/categories";
 import { resolvePhotoUrl } from "@/lib/store/client";
-import { directoryContact } from "@/lib/store/directory";
+import { directoryCallHref, directoryWhatsappHref } from "@/lib/store/directory";
 import { formatPhone } from "@/lib/links";
 import type { Listing } from "@/lib/store/types";
 
@@ -61,7 +61,8 @@ export function ListingCard({
 }: ListingCardProps) {
   const { t, l: pick, fmtAED, locale } = useT();
   const dir = l.directory;
-  const contact = directoryContact(l, locale);
+  const callHref = directoryCallHref(l);
+  const waHref = directoryWhatsappHref(l, locale);
   const H = headingLevel;
   const cat = getListingCategory(l.category);
   const town = getTown(l.town);
@@ -136,10 +137,17 @@ export function ListingCard({
     ) : null;
 
   const action = dir ? (
-    contact && (
-      <Button variant="primary" icon={contact.kind === "whatsapp" ? MessageCircle : Phone} href={contact.href} external={contact.kind === "whatsapp"} className={variant === "default" ? "flex-1 sm:flex-none" : undefined}>
-        {contact.kind === "whatsapp" ? "WhatsApp" : locale === "ar" ? "اتصال" : "Call"}
-      </Button>
+    callHref && (
+      <>
+        <Button variant="primary" icon={Phone} href={callHref} className={variant === "default" ? "flex-1 sm:flex-none" : undefined}>
+          {locale === "ar" ? "اتصال" : "Call"}
+        </Button>
+        {waHref && (
+          <Button variant="secondary" icon={MessageCircle} href={waHref} external className={variant === "default" ? "flex-1 sm:flex-none" : undefined}>
+            WhatsApp
+          </Button>
+        )}
+      </>
     )
   ) : onAction ? (
     <Button variant="primary" icon={ActionIcon} onClick={() => onAction(l)} disabled={soldOut} className={variant === "default" ? "flex-1 sm:flex-none" : undefined}>

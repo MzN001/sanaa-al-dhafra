@@ -24,6 +24,9 @@ type Row = {
   lng: number;
   what: Bilingual;
   phone: string;
+  /** WhatsApp number, only if the business's own page shows it as WhatsApp. */
+  wa?: string;
+  waSource?: string;
   website?: string;
   sourceUrl: string;
   photo: string;
@@ -46,7 +49,7 @@ const ROWS: Row[] = [
     what: { en: "Boutique desert resort in the Al Dhafra region with rooms, suites and restaurants near the dunes.", ar: "منتجع صحراوي في منطقة الظفرة يضم غرفًا وأجنحة ومطاعم قرب الكثبان." } },
   { id: "d-western-ghayathi", name: "Western Hotel Ghayathi", category: "stays", town: "ghayathi", lat: 23.835, lng: 52.805, phone: "97128093000", website: "https://thewesternhotels.com/", sourceUrl: `${VAD}/plan-your-trip/where-to-stay/western-hotel-ghayathi`, photo: "/photos/oasis.jpg",
     what: { en: "Hotel in Ghayathi offering rooms, dining, leisure facilities and access to desert excursions.", ar: "فندق في غياثي يقدّم غرفًا ومطاعم ومرافق ترفيهية ورحلات صحراوية." } },
-  { id: "d-mirfa-hotel", name: "Mirfa Hotel", nameAr: "فندق المرفأ", category: "stays", town: "al-marfa", lat: 24.098, lng: 53.49, phone: "97128953009", website: "https://almarfapearlhotels.com/mirfa/", sourceUrl: `${VAD}/plan-your-trip/where-to-stay/mirfa-hotel`, photo: "/photos/coast.jpg",
+  { id: "d-mirfa-hotel", name: "Mirfa Hotel", nameAr: "فندق المرفأ", category: "stays", town: "al-marfa", lat: 24.098, lng: 53.49, phone: "97128953009", sourceUrl: `${VAD}/plan-your-trip/where-to-stay/mirfa-hotel`, photo: "/photos/coast.jpg",
     what: { en: "Resort in the fishing town of Mirfa on the Arabian Gulf, offering dining, entertainment and watersports.", ar: "منتجع في بلدة المرفأ الساحلية على الخليج العربي، يقدّم المطاعم والترفيه والرياضات المائية." } },
   { id: "d-beach-bay-mirfa", name: "Beach Bay Hotel Mirfa (Edge by Rotana)", category: "stays", town: "al-marfa", lat: 24.105, lng: 53.47, phone: "97125059700", website: "https://www.rotana.com/edge/unitedarabemirates/mirfa/beachbayhotel", sourceUrl: "https://www.rotana.com/edge/unitedarabemirates/mirfa/beachbayhotel", photo: "/photos/nets.jpg",
     what: { en: "Hotel apartments on the Al Mirfa coast with studios and sea-view apartments, a private beach, pool and gym.", ar: "شقق فندقية على ساحل المرفأ تضم استوديوهات وشققًا مطلة على البحر وشاطئًا خاصًا ومسبحًا وناديًا رياضيًا." } },
@@ -58,7 +61,7 @@ const ROWS: Row[] = [
   { id: "d-bada-zayed-recovery", name: "Bada Zayed Recovery Service", category: "garages-4x4", town: "madinat-zayed", place: BADA, lat: 23.69, lng: 53.72, phone: "971509970057", website: "https://carrecoverybadazayed.odoo.com", sourceUrl: "https://carrecoverybadazayed.odoo.com/contactus", photo: "/photos/tow.jpg",
     what: { en: "24/7 vehicle recovery, towing and roadside assistance based in Bada Zayed, including desert and off-road recovery in areas such as Liwa.", ar: "خدمة سحب وإنقاذ مركبات ومساعدة على الطريق على مدار الساعة من بدع زايد، تشمل الإنقاذ في الصحراء والطرق الوعرة مثل ليوا." } },
   // ---- food
-  { id: "d-green-liwa-oasis", name: "Green Liwa Oasis Restaurant", category: "majlis-dining", town: "liwa", lat: 23.133, lng: 53.795, phone: "97128822000", website: "https://almarfapearlhotels.com/liwa/", sourceUrl: `${VAD}/where-to-go/dining-and-restaurants/green-liwa-oasis-restaurant`, photo: "/photos/machboos.jpg",
+  { id: "d-green-liwa-oasis", name: "Green Liwa Oasis Restaurant", category: "majlis-dining", town: "liwa", lat: 23.133, lng: 53.795, phone: "97128822000", sourceUrl: `${VAD}/where-to-go/dining-and-restaurants/green-liwa-oasis-restaurant`, photo: "/photos/machboos.jpg",
     what: { en: "Restaurant at Liwa Hotel serving Arabic dishes made with local ingredients such as dates, camel meat and Mirfa Sea fish, alongside international cuisine.", ar: "مطعم في فندق ليوا يقدّم أطباقًا عربية من مكونات محلية مثل التمور ولحم الجمال وأسماك المرفأ، إضافة إلى المطبخ العالمي." } },
   { id: "d-manarah-al-marfa", name: "Manarah Al Marfa (Mirfa Hotel)", category: "majlis-dining", town: "al-marfa", lat: 24.097, lng: 53.492, phone: "97128833030", sourceUrl: `${VAD}/where-to-go/dining-and-restaurants/manarah-al-marfa`, photo: "/photos/fish.jpg",
     what: { en: "Seafood-focused restaurant at Mirfa Hotel that also serves appetizers, sandwiches and burgers, overlooking the Arabian Gulf.", ar: "مطعم في فندق المرفأ يركّز على المأكولات البحرية ويقدّم أيضًا المقبلات والسندويشات والبرغر، مطلّ على الخليج العربي." } },
@@ -74,7 +77,7 @@ const ROWS: Row[] = [
     what: { en: "Restaurant serving Arabic dishes in the Al Dhannah Traditional Souq.", ar: "مطعم يقدّم الأطباق العربية في سوق الظنة التراثي." } },
   { id: "d-baska-sweets", name: "Baska Wheat For Sweets", category: "home-food", town: "ghayathi", place: RUWAIS, lat: 24.112, lng: 52.727, phone: "97128766066", sourceUrl: SOUQ, photo: "/photos/luqaimat.jpg",
     what: { en: "Sweets shop and cafe in the Al Dhannah Traditional Souq.", ar: "محل حلويات ومقهى في سوق الظنة التراثي." } },
-  { id: "d-bake-al-arab-dhannah", name: "Bake Al Arab (Al Dhannah)", category: "home-food", town: "ghayathi", place: RUWAIS, lat: 24.108, lng: 52.733, phone: "971544483812", sourceUrl: SOUQ, photo: "/photos/cafe.jpg",
+  { id: "d-bake-al-arab-dhannah", name: "Bake Al Arab (Al Dhannah)", category: "home-food", town: "ghayathi", place: RUWAIS, lat: 24.108, lng: 52.733, phone: "971544483812", wa: "971508001105", waSource: "https://bakealarab.com/en/branches", sourceUrl: SOUQ, photo: "/photos/cafe.jpg",
     what: { en: "Bakery and cafe in the Al Dhannah Traditional Souq offering cakes and Arabic sweets, with delivery.", ar: "مخبز ومقهى في سوق الظنة التراثي يقدّم الكيك والحلويات العربية مع خدمة التوصيل." } },
   { id: "d-jaban-w-easal", name: "Jaban W Easal Pastry", category: "home-food", town: "ghayathi", place: RUWAIS, lat: 24.114, lng: 52.735, phone: "97128766077", sourceUrl: SOUQ, photo: "/photos/breakfast.jpg",
     what: { en: "Pastry shop offering cakes and drinks in Al Dhannah.", ar: "محل معجنات يقدّم الكيك والمشروبات في الظنة." } },
@@ -120,8 +123,8 @@ export function directoryListings(): Listing[] {
       whatsapp: r.phone,
       directory: {
         phone: r.phone,
-        // UAE mobile numbers (9715…) get a WhatsApp button; landlines get Call.
-        whatsapp: /^9715\d{8}$/.test(r.phone),
+        whatsapp: r.wa,
+        whatsappSource: r.waSource,
         website: r.website,
         sourceUrl: r.sourceUrl,
         place: r.place,

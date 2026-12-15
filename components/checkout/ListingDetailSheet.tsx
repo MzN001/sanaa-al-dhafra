@@ -1,7 +1,8 @@
 "use client";
 
+import { directoryWhatsappHref } from "@/lib/store/directory";
 import { AnimatePresence, motion } from "motion/react";
-import { CalendarCheck, CalendarDays, Check, ChevronLeft, ChevronRight, Link2, MapPin, Package, PackageCheck, Share2, Star, Store, Truck, Users } from "lucide-react";
+import { CalendarCheck, CalendarDays, Check, ChevronLeft, ChevronRight, Link2, MapPin, MessageCircle, Package, PackageCheck, Phone, Share2, Star, Store, Truck, Users } from "lucide-react";
 import { useEffect, useState } from "react";
 import { getStop, getTown } from "@/data/aldhafra";
 import { PodBadges } from "@/components/hosts/PodBadges";
@@ -38,6 +39,7 @@ export function ListingDetailSheet({ listing, open, onClose, onAction }: { listi
   const cat = getListingCategory(listing.category);
   const town = getTown(listing.town);
   const stop = listing.stop ? getStop(listing.stop) : undefined;
+  const waHref = directoryWhatsappHref(listing, locale);
   const place = listing.directory?.place ? l(listing.directory.place) : stop ? `${l(stop.name)}, ${l(town.name)}` : l(town.name);
   const other = locale === "ar" ? "en" : "ar";
   const isProduct = listing.kind === "product";
@@ -66,8 +68,13 @@ export function ListingDetailSheet({ listing, open, onClose, onAction }: { listi
           <Button variant="secondary" onClick={onClose}>
             {t("common.close")}
           </Button>
-          <Button variant="primary" size="lg" icon={isProduct ? PackageCheck : CalendarCheck} disabled={soldOut} onClick={() => onAction(listing)}>
-            {listing.directory ? (listing.directory.whatsapp ? "WhatsApp" : other === "en" ? "اتصال" : "Call") : soldOut ? s.soldOut : isProduct ? t("market.requestDelivery") : t("market.bookSpot")}
+          {waHref && (
+            <Button variant="secondary" size="lg" icon={MessageCircle} href={waHref} external>
+              WhatsApp
+            </Button>
+          )}
+          <Button variant="primary" size="lg" icon={listing.directory ? Phone : isProduct ? PackageCheck : CalendarCheck} disabled={soldOut} onClick={() => onAction(listing)}>
+            {listing.directory ? (other === "en" ? "اتصال" : "Call") : soldOut ? s.soldOut : isProduct ? t("market.requestDelivery") : t("market.bookSpot")}
           </Button>
         </>
       }

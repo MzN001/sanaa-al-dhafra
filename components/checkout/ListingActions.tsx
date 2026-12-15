@@ -65,7 +65,7 @@ export function ListingActionsProvider({ children, onDetailChange, onBrowse }: {
 
   const act = useCallback((l: Listing) => {
     // Real businesses from the public directory: contact them directly, no order/booking flow.
-    if (l.directory) return openDirectoryContact(l, locale);
+    if (l.directory) return openDirectoryContact(l);
     setDetail((d) => (d?.open ? { ...d, open: false } : d));
     cb.current?.(null);
     sessionRef.current += 1;
