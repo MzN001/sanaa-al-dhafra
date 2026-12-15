@@ -45,8 +45,8 @@ function heroIsClear(): boolean {
   const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
   const narrow = vw < NARROW_PX;
   const zone = narrow
-    ? { top: vh - 16 * rem, bottom: vh, left: 0, right: vw }
-    : { top: vh - 9 * rem, bottom: vh, left: 0, right: vw };
+    ? { top: vh - 22 * rem, bottom: vh, left: 0, right: vw }
+    : { top: vh - (vw < 1024 ? 16 : 10) * rem, bottom: vh, left: 0, right: vw };
   for (const el of Array.from(document.querySelectorAll<HTMLElement>("[data-welcome-avoid]"))) {
     const r = el.getBoundingClientRect();
     if (r.width === 0 && r.height === 0) continue;
