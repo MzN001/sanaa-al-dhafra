@@ -23,9 +23,10 @@ export const DEMOS: Demo[] = [
   {
     id: "ar",
     lang: "ar-AE",
-    // Emirati Arabic: a woman in Liwa (Mezairaa) selling Sidr honey jars. PRODUCT.
+    // Emirati Arabic: a man in Liwa (Mezairaa) selling Sidr honey jars. PRODUCT.
+    // The recorded clip (public/audio/demo/ar.mp3) is an Emirati man's voice, so the speaker is Salem.
     transcript:
-      "السلام عليكم، أنا أم سالم المنصوري من ليوا، بيتنا صوب المزيرعة. عندنا عسل سدر من نحلنا في المزرعة، الغرشة نص كيلو بمية وخمسين درهم. عندي تقريباً عشرين غرشة هالموسم، وأقدر أسلمها في المهرجان أو أوصلها داخل الظفرة.",
+      "السلام عليكم، أنا سالم المنصوري من ليوا، بيتنا صوب المزيرعة. عندنا عسل سدر من نحلنا في المزرعة، الغرشة نص كيلو بمية وخمسين درهم. عندي تقريباً عشرين غرشة هالموسم، وأقدر أسلمها في المهرجان أو أوصلها داخل الظفرة.",
   },
   {
     id: "en",

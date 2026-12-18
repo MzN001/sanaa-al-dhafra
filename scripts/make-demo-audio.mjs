@@ -23,7 +23,9 @@ const PACE = { ar: "-14%" };
  * (e.g. ELEVEN=en or ELEVEN=ar,en,ur). The key is read from the environment only; load .env in the
  * command, never print it:   set -a; . ./.env; set +a; ELEVEN=en ONLY=en node scripts/make-demo-audio.mjs
  *   en  Chris (built-in voice, works on the free plan)
- *   ar  Khalifa Emirati, ur  Farooq Naeem (Voice Library voices: these need a paid ElevenLabs plan)
+ *   ar  Khalifa Emirati, ur  Farooq Naeem (Voice Library voices: through the key these need a paid
+ *       ElevenLabs plan. On the free plan they were generated on elevenlabs.io's Text to Speech page
+ *       with the same sentences, then fetched with GET /v1/history/<id>/audio.)
  */
 const ELEVEN_VOICES = { en: "iP95p4xoKVk53GoZ742B", ar: "pu898dCezKb5nwKM5RJV", ur: "EOVWRw7W6a4APRVJCVFC" };
 const ELEVEN_LANG = { en: "en", ar: "ar", ur: "ur" };

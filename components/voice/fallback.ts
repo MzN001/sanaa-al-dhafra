@@ -29,7 +29,7 @@ const DEMO_HONEY = {
     en: "Sidr honey from our own bees on the family farm near Mezairaa in Liwa. Each jar holds half a kilo, and about twenty jars are ready this season. Pick up at the festival or get delivery within Al Dhafra.",
     ar: "عسل سدر من نحلنا في مزرعة العائلة قرب المزيرعة في ليوا. كل غرشة نصف كيلو، وعندنا قرابة عشرين غرشة هذا الموسم. استلمها في المهرجان أو نوصلها لك داخل الظفرة.",
   },
-  sellerName: { en: "Umm Salem Al Mansouri", ar: "أم سالم المنصوري" },
+  sellerName: { en: "Salem Al Mansouri", ar: "سالم المنصوري" },
   town: "liwa",
   stop: "mezairaa",
   priceAED: 150,
