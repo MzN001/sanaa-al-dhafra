@@ -26,6 +26,16 @@ const en = {
   exampleTitleAr: "عسل سدر من مزرعة في ليوا",
   exampleTitleEn: "Sidr honey from a Liwa farm",
   exampleWhatsApp: "Buyers message you on WhatsApp",
+  /** The hero card cycles through these, one every 5 seconds. Each is a labelled example of a real feature. */
+  showcaseLabel: "What you can do on Sanaa Al Dhafra",
+  showcaseGoTo: "Show feature",
+  showcase: [
+    { id: "voice", top: "You say", input: "«عندنا عسل سدر من مزرعتنا في ليوا، جديد هالموسم»", inputRtl: true, mid: "Sanaa writes", outA: "عسل سدر من مزرعة في ليوا", outARtl: true, outB: "Sidr honey from a Liwa farm", foot: "Buyers message you on WhatsApp" },
+    { id: "plan", top: "You choose", input: "Sedan · 1 day · Desert heritage", inputRtl: false, mid: "Sanaa plans your trip", outA: "Liwa round trip", outARtl: false, outB: "Stops at real local places, with their contacts", foot: "Sedan or 4x4, your time, your interests" },
+    { id: "market", top: "You browse", input: "Honey, dates, crafts, stays and tours", inputRtl: false, mid: "You order or book", outA: "Request delivery or pickup", outARtl: false, outB: "Register or book a spot", foot: "Made, grown and hosted in Al Dhafra" },
+    { id: "comfort", top: "You switch on", input: "Large text · Sunlight contrast · Read aloud", inputRtl: false, mid: "Every page adapts", outA: "العربية / English", outARtl: false, outB: "Easy access and family filter", foot: "Built for elders and People of Determination" },
+    { id: "passport", top: "You visit", input: "Liwa · Madinat Zayed · Al Marfa", inputRtl: false, mid: "You collect", outA: "A stamp in each of six towns", outARtl: false, outB: "Off-season return offers", foot: "A reason to come back after the festival" },
+  ],
 
   planTitle: "Plan your Al Dhafra trip",
   planSubtitle: "Tell us your vehicle, how much time you have and what you enjoy. Sanaa suggests a route between local places, and you contact them directly.",
@@ -145,6 +155,15 @@ const ar: LandingStrings = {
   exampleTitleAr: "عسل سدر من مزرعة في ليوا",
   exampleTitleEn: "Sidr honey from a Liwa farm",
   exampleWhatsApp: "يراسلك المشترون عبر واتساب",
+  showcaseLabel: "ما الذي يمكنك فعله في صناعة الظفرة",
+  showcaseGoTo: "اعرض الميزة",
+  showcase: [
+    { id: "voice", top: "تقول", input: "«عندنا عسل سدر من مزرعتنا في ليوا، جديد هالموسم»", inputRtl: true, mid: "صناعة تكتب", outA: "عسل سدر من مزرعة في ليوا", outARtl: true, outB: "Sidr honey from a Liwa farm", foot: "يراسلك المشترون عبر واتساب" },
+    { id: "plan", top: "تختار", input: "سيارة عادية · يوم واحد · تراث الصحراء", inputRtl: true, mid: "صناعة تخطّط رحلتك", outA: "جولة في ليوا", outARtl: true, outB: "محطات عند أماكن محلية حقيقية مع أرقام التواصل", foot: "سيارة عادية أو دفع رباعي، حسب وقتك واهتماماتك" },
+    { id: "market", top: "تتصفّح", input: "عسل وتمور وحِرف وإقامة وجولات", inputRtl: true, mid: "تطلب أو تحجز", outA: "اطلب التوصيل أو الاستلام", outARtl: true, outB: "سجّل أو احجز مكانك", foot: "صُنع وزُرع واستُضيف في الظفرة" },
+    { id: "comfort", top: "تفعّل", input: "خط كبير · تباين لضوء الشمس · القراءة بصوت", inputRtl: true, mid: "كل صفحة تتكيّف", outA: "العربية / English", outARtl: true, outB: "فلتر سهولة الوصول والعائلة", foot: "مصمَّم لكبار السن وأصحاب الهمم" },
+    { id: "passport", top: "تزور", input: "ليوا · مدينة زايد · المرفأ", inputRtl: true, mid: "تجمع", outA: "ختمًا في كل مدينة من المدن الست", outARtl: true, outB: "عروض العودة خارج الموسم", foot: "سبب للعودة بعد المهرجان" },
+  ],
 
   planTitle: "خطّط لرحلتك في الظفرة",
   planSubtitle: "أخبرنا بنوع مركبتك والوقت المتاح لديك وما تحبّه، وتقترح عليك صناعة مسارًا بين أماكن محلية، ثم تتواصل معها مباشرة.",

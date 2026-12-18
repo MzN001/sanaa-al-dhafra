@@ -1,10 +1,11 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
-import { ArrowDown, Languages, MessageCircle, Mic, Star } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { Accessibility, ArrowDown, CalendarCheck, Car, Languages, MapPin, MessageCircle, Mic, Route, Search, ShoppingBag, Stamp, Star, SunMedium, Ticket } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { EASE_OUT } from "@/lib/motion";
 import Link from "next/link";
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { getTown } from "@/data/aldhafra";
 import { SampleTag } from "@/components/market/Tags";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -16,10 +17,21 @@ import { LANDING } from "./strings";
 
 const HOST_PREF = "marfa-mangrove-kayak";
 
+/** How long each feature stays on the hero card. */
+const SHOWCASE_MS = 5000;
+/** Icons for each showcase slide: who acts, what happens, what you get. */
+const SHOWCASE_ICONS: Record<string, { top: LucideIcon; mid: LucideIcon; foot: LucideIcon }> = {
+  voice: { top: Mic, mid: Languages, foot: MessageCircle },
+  plan: { top: Car, mid: Route, foot: MapPin },
+  market: { top: Search, mid: ShoppingBag, foot: CalendarCheck },
+  comfort: { top: SunMedium, mid: Languages, foot: Accessibility },
+  passport: { top: MapPin, mid: Stamp, foot: Ticket },
+};
+
 /**
  * Hero visual: the photo with two green-outlined cards.
- *   bottom-end — "Example" listing preview: a spoken sentence becomes a
- *                bilingual listing (a mock, clearly labelled; not a real seller)
+ *   bottom-end — feature showcase: labelled examples of what the site does,
+ *                cycling every 5 seconds (mocks, clearly labelled; not real sellers)
  *   top-end    — a real local host from the store
  * The offsets (pe-[26%], pt-24, pb-52) keep most of the photo uncovered.
  */
@@ -28,6 +40,19 @@ export function HeroShowcase() {
   const { l, fmtAED } = useT();
   const { listings, ready } = useStore();
   const reduced = useReducedMotion();
+
+  const slides = s.showcase;
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const slide = slides[index % slides.length];
+  const Icons = SHOWCASE_ICONS[slide.id] ?? SHOWCASE_ICONS.voice;
+  // Moves on every 5 seconds. Stops while the pointer or keyboard focus is on the card,
+  // and for visitors who asked for reduced motion (the dots still work).
+  useEffect(() => {
+    if (paused || reduced) return;
+    const t = window.setTimeout(() => setIndex((i) => (i + 1) % slides.length), SHOWCASE_MS);
+    return () => window.clearTimeout(t);
+  }, [index, paused, reduced, slides.length]);
 
   const host = useMemo(
     () =>
@@ -48,42 +73,73 @@ export function HeroShowcase() {
         <img src="/photos/hero-drive.webp" alt={s.sceneLabel} width={1600} height={1600} fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover object-[30%_60%]" />
       </div>
 
-      {/* Example listing preview (mock) */}
+      {/* Feature showcase: labelled examples of what the site does, one every 5 seconds */}
       <motion.figure
         {...enter(0.15)}
-        aria-label={s.exampleLabel}
+        role="group"
+        aria-roledescription="carousel"
+        aria-label={s.showcaseLabel}
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        onFocus={() => setPaused(true)}
+        onBlur={() => setPaused(false)}
         className="relative z-10 mx-3 -mt-14 rounded-2xl border-[1.5px] border-accent/45 bg-card p-3.5 shadow-float sm:absolute sm:end-0 sm:bottom-0 sm:mx-0 sm:mt-0 sm:w-[min(62%,16.5rem)]"
       >
-        <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 text-[0.75rem] font-medium text-ink-muted">
-            <Mic aria-hidden className="size-3.5 text-accent" />
-            {s.exampleYouSay}
-          </span>
-          <span className="inline-flex h-5 items-center rounded-full border border-line-strong px-2 text-[0.625rem] font-semibold tracking-wide text-ink-muted uppercase">
-            {s.exampleTag}
-          </span>
-        </div>
-        <blockquote lang="ar" dir="rtl" className="mt-1.5 rounded-xl bg-cream-deep px-3 py-2 text-[0.875rem] leading-snug text-ink">
-          {s.exampleSpoken}
-        </blockquote>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={slide.id}
+            initial={reduced ? false : { opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
+            transition={{ duration: reduced ? 0 : 0.28, ease: EASE_OUT }}
+            className="flex min-h-[12.25rem] flex-col"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-[0.75rem] font-medium text-ink-muted">
+                <Icons.top aria-hidden className="size-3.5 text-accent" />
+                {slide.top}
+              </span>
+              <span className="inline-flex h-5 items-center rounded-full border border-line-strong px-2 text-[0.625rem] font-semibold tracking-wide text-ink-muted uppercase">
+                {s.exampleTag}
+              </span>
+            </div>
+            <blockquote dir={slide.inputRtl ? "rtl" : "ltr"} lang={slide.inputRtl ? "ar" : "en"} className="mt-1.5 rounded-xl bg-cream-deep px-3 py-2 text-[0.875rem] leading-snug text-ink">
+              {slide.input}
+            </blockquote>
 
-        <p className="mt-2 flex items-center gap-1.5 text-[0.75rem] font-medium text-ink-muted">
-          <ArrowDown aria-hidden className="size-3.5 text-accent" />
-          {s.exampleWrites}
-          <Languages aria-hidden className="ms-auto size-3.5 text-ink-subtle" />
-        </p>
-        <div className="mt-1.5 flex flex-col gap-1 rounded-xl border border-line px-3 py-2">
-          <p lang="ar" dir="rtl" className="text-[0.875rem] leading-snug font-medium text-ink">
-            {s.exampleTitleAr}
-          </p>
-          <p lang="en" dir="ltr" className="text-[0.8125rem] leading-snug text-ink-muted">
-            {s.exampleTitleEn}
-          </p>
+            <p className="mt-2 flex items-center gap-1.5 text-[0.75rem] font-medium text-ink-muted">
+              <ArrowDown aria-hidden className="size-3.5 text-accent" />
+              {slide.mid}
+              <Icons.mid aria-hidden className="ms-auto size-3.5 text-ink-subtle" />
+            </p>
+            <div className="mt-1.5 flex flex-col gap-1 rounded-xl border border-line px-3 py-2">
+              <p dir={slide.outARtl ? "rtl" : "ltr"} className="text-[0.875rem] leading-snug font-medium text-ink">
+                {slide.outA}
+              </p>
+              <p className="text-[0.8125rem] leading-snug text-ink-muted">{slide.outB}</p>
+            </div>
+            <figcaption className="mt-auto flex items-center gap-1.5 pt-2 text-[0.75rem] font-medium text-accent-ink">
+              <Icons.foot aria-hidden className="size-3.5 shrink-0" />
+              {slide.foot}
+            </figcaption>
+          </motion.div>
+        </AnimatePresence>
+
+        {/* Dots: which feature is showing; tap to jump */}
+        <div className="mt-2.5 flex items-center justify-center gap-1">
+          {slides.map((x, i) => (
+            <button
+              key={x.id}
+              type="button"
+              onClick={() => setIndex(i)}
+              aria-label={`${s.showcaseGoTo} ${i + 1}: ${x.mid}`}
+              aria-current={i === index ? "true" : undefined}
+              className="grid size-6 place-items-center rounded-full"
+            >
+              <span className={cn("block h-1.5 rounded-full transition-all duration-300", i === index ? "w-5 bg-accent" : "w-1.5 bg-line-strong")} />
+            </button>
+          ))}
         </div>
-        <figcaption className="mt-2 flex items-center gap-1.5 text-[0.75rem] font-medium text-accent-ink">
-          <MessageCircle aria-hidden className="size-3.5" />
-          {s.exampleWhatsApp}
-        </figcaption>
       </motion.figure>
 
       {/* Host card */}
