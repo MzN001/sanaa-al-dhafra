@@ -3,7 +3,8 @@
  * The inline boot script runs in <head> before paint: it applies stored
  * prefs to <html> (lang, dir, data-text, data-contrast, data-read-aloud,
  * data-theme, data-rail), updates <meta name="theme-color"> and decides
- * whether the intro plays (data-intro="play").
+ * whether the intro plays (data-intro="play"). A page opened from another
+ * page of this site (for example Orders in a new tab) skips the intro.
  */
 
 export const PREFS_STORAGE_KEY = "murshid:prefs:v1";
@@ -25,4 +26,4 @@ export const PREFS_BOOT_SCRIPT = `(function(){try{var h=document.documentElement
   PREFS_STORAGE_KEY,
 )})||"{}");var ar=p.locale==="ar";h.lang=ar?"ar-AE":"en";h.dir=ar?"rtl":"ltr";h.dataset.text=p.largeText?"large":"normal";h.dataset.contrast=p.highContrast?"high":"normal";h.dataset.readAloud=p.readAloud?"on":"off";var dk=p.theme==="dark",C=${C};if(dk)h.setAttribute("data-theme","dark");else h.removeAttribute("data-theme");var tc=dk?(p.highContrast?C.darkHigh:C.dark):(p.highContrast?C.lightHigh:C.light);var sm=function(){var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",tc);};sm();document.addEventListener("DOMContentLoaded",sm);try{if(localStorage.getItem(${JSON.stringify(
   RAIL_PIN_KEY,
-)})==="1")h.dataset.rail="pinned";}catch(e){}var rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;if(!rm&&!sessionStorage.getItem(${JSON.stringify(INTRO_SESSION_KEY)})){h.dataset.intro="play";}}catch(e){}})();`;
+)})==="1")h.dataset.rail="pinned";}catch(e){}var rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;var ik=${JSON.stringify(INTRO_SESSION_KEY)};var own=false;try{own=!!document.referrer&&new URL(document.referrer).origin===location.origin;}catch(e){}if(own){sessionStorage.setItem(ik,"1");}else if(!rm&&!sessionStorage.getItem(ik)){h.dataset.intro="play";}}catch(e){}})();`;
