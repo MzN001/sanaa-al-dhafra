@@ -106,6 +106,12 @@ remembered on the device.
 
 **What we have not done yet:** the site has not had a formal accessibility audit or testing with screen-reader users, so we do not claim a WCAG level. That is the next step.
 
+<p align="center">
+  <img src="docs/access-filter.jpg" alt="Easy access filter switched on with Wheelchair chosen: links to the places and the map, and the five matching places" width="100%">
+</p>
+
+The "Easy access & family" switch narrows the marketplace and the map to places whose own page, or Abu Dhabi's official tourism listing, states the feature. Each of those listings links to where it is stated.
+
 ## Why it stands out
 
 - **Voice first, Arabic first.** The listing flow was designed for someone who has never filled in an online form. A recorded Arabic voice guide talks them through every step.
@@ -134,7 +140,7 @@ remembered on the device.
 ## Screenshots
 
 <p align="center">
-  <img src="docs/home.jpg" alt="Home page: seller-first hero with Sanaa's welcome bar" width="100%">
+  <img src="docs/home.jpg" alt="Home page: seller-first hero, the rotating feature card and the QR button in the header" width="100%">
 </p>
 
 <p align="center">
@@ -142,7 +148,7 @@ remembered on the device.
   &nbsp;
   <img src="docs/phone-type.jpg" alt="Phone: type a listing in Arabic or English" width="31%">
   &nbsp;
-  <img src="docs/phone-market.jpg" alt="Phone: a real business in the marketplace, with the bottom tab bar" width="31%">
+  <img src="docs/phone-market.jpg" alt="Phone: a tester's listing in the marketplace, with the Real user badge and the bottom tab bar" width="31%">
 </p>
 
 <p align="center">
