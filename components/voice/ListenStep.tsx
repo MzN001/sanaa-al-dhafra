@@ -217,7 +217,8 @@ export function ListenStep({
     if (!guide.on) return typeOut();
 
     // A recorded clip, so every language sounds the same on every phone. The words follow the clip.
-    const audio = new Audio(`/audio/demo/${d.id}.mp3`);
+    // Bump ?v= whenever a clip is re-recorded, so browsers do not keep playing their saved copy.
+    const audio = new Audio(`/audio/demo/${d.id}.mp3?v=2`);
     demoAudio.current = audio;
     const fallBack = () => {
       if (demoAudio.current !== audio) return; // already skipped or replaced

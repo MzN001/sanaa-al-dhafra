@@ -1,7 +1,7 @@
 // Records the three "Try a demo recording" clips on /voice-sell as real audio files,
 // so they sound the same on every phone (most devices have no Urdu voice, and the
 // built-in English voice is robotic).
-//   public/audio/demo/ar.mp3   Emirati Arabic, woman   (ar-AE-FatimaNeural)
+//   public/audio/demo/ar.mp3   Emirati Arabic, woman   (ar-AE-FatimaNeural, slowed a little)
 //   public/audio/demo/en.mp3   English, man            (en-US-BrianMultilingualNeural)
 //   public/audio/demo/ur.mp3   Urdu, man               (ur-PK-AsadNeural)
 // The words come straight from components/voice/demos.ts, so text and sound always match.
@@ -16,11 +16,15 @@ const req = (() => { for (const base of [root, path.join(root, "demo-video")]) {
 const { MsEdgeTTS, OUTPUT_FORMAT } = req("msedge-tts");
 const src = fs.readFileSync(path.join(root, "components/voice/demos.ts"), "utf8");
 const VOICES = { ar: "ar-AE-FatimaNeural", en: "en-US-BrianMultilingualNeural", ur: "ur-PK-AsadNeural" };
+/** Speaking pace per clip. Arabic is slowed a little so each word is easy to make out. */
+const PACE = { ar: "-14%" };
+/** Record only one clip: ONLY=ar node scripts/make-demo-audio.mjs */
+const ONLY = process.env.ONLY;
 const out = path.join(root, "public/audio/demo");
 fs.mkdirSync(out, { recursive: true });
 process.on("uncaughtException", (e) => console.warn("  (ignored socket error:", e?.message ?? e, ")"));
 const durations = {};
-for (const id of Object.keys(VOICES)) {
+for (const id of Object.keys(VOICES).filter((k) => !ONLY || k === ONLY)) {
   const m = src.match(new RegExp(`id: "${id}",[\\s\\S]*?transcript:\\s*\\n?\\s*"((?:[^"\\\\]|\\\\.)*)"`));
   if (!m) throw new Error("transcript not found: " + id);
   const text = JSON.parse(`"${m[1]}"`);
@@ -28,9 +32,9 @@ for (const id of Object.keys(VOICES)) {
   for (let a = 1; a <= 4 && !ok; a++) {
     try {
       const tts = new MsEdgeTTS();
-      await tts.setMetadata(VOICES[id], OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);
+      await tts.setMetadata(VOICES[id], OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3);
       const dir = fs.mkdtempSync(path.join(out, "t-"));
-      const r = await Promise.race([tts.toFile(dir, text), new Promise((_, no) => setTimeout(() => no(new Error("timeout")), 40000))]);
+      const r = await Promise.race([tts.toFile(dir, text, PACE[id] ? { rate: PACE[id] } : undefined), new Promise((_, no) => setTimeout(() => no(new Error("timeout")), 40000))]);
       fs.copyFileSync(r.audioFilePath, path.join(out, id + ".mp3")); fs.rmSync(dir, { recursive: true, force: true }); ok = true;
     } catch (e) { console.warn(id, "retry", a, String(e.message).slice(0, 50)); await new Promise((r) => setTimeout(r, 1500 * a)); }
   }
