@@ -63,7 +63,7 @@ Arabic and one in English, and their listings are live in the marketplace
 today: honey and dates from Madinat Zayed, and tourism services in Liwa.
 
 <p align="center">
-  <img src="docs/tester-listings.jpg" alt="Marketplace showing the listings made by the two testers" width="100%">
+  <img src="docs/tester-listings-dec18.jpg" alt="Marketplace showing the listings made by the two testers" width="100%">
 </p>
 
 What we learned from them, and what we are changing because of it, is written
@@ -107,7 +107,7 @@ remembered on the device.
 **What we have not done yet:** the site has not had a formal accessibility audit or testing with screen-reader users, so we do not claim a WCAG level. That is the next step.
 
 <p align="center">
-  <img src="docs/access-filter.jpg" alt="Easy access filter switched on with Wheelchair chosen: links to the places and the map, and the five matching places" width="100%">
+  <img src="docs/access-filter-dec18.jpg" alt="Easy access filter switched on with Wheelchair chosen: links to the places and the map, and the five matching places" width="100%">
 </p>
 
 The "Easy access & family" switch narrows the marketplace and the map to places whose own page, or Abu Dhabi's official tourism listing, states the feature. Each of those listings links to where it is stated.
@@ -140,19 +140,19 @@ The "Easy access & family" switch narrows the marketplace and the map to places 
 ## Screenshots
 
 <p align="center">
-  <img src="docs/home.jpg" alt="Home page: seller-first hero, the rotating feature card and the QR button in the header" width="100%">
+  <img src="docs/home-dec18.jpg" alt="Home page: seller-first hero, the rotating feature card and the QR button in the header" width="100%">
 </p>
 
 <p align="center">
-  <img src="docs/phone-welcome.jpg" alt="Phone: Sanaa welcome popup, sell or host, or visiting" width="31%">
+  <img src="docs/phone-welcome-dec18.jpg" alt="Phone: Sanaa welcome popup, sell or host, or visiting" width="31%">
   &nbsp;
-  <img src="docs/phone-type.jpg" alt="Phone: type a listing in Arabic or English" width="31%">
+  <img src="docs/phone-type-dec18.jpg" alt="Phone: type a listing in Arabic or English" width="31%">
   &nbsp;
-  <img src="docs/phone-market.jpg" alt="Phone: a tester's listing in the marketplace, with the Real user badge and the bottom tab bar" width="31%">
+  <img src="docs/phone-market-dec18.jpg" alt="Phone: a tester's listing in the marketplace, with the Real user badge and the bottom tab bar" width="31%">
 </p>
 
 <p align="center">
-  <img src="docs/plan.jpg" alt="Plan Your Trip page" width="100%">
+  <img src="docs/plan-dec18.jpg" alt="Plan Your Trip page" width="100%">
 </p>
 
 ## Good to know
