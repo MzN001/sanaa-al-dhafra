@@ -18,6 +18,25 @@ const src = fs.readFileSync(path.join(root, "components/voice/demos.ts"), "utf8"
 const VOICES = { ar: "ar-AE-FatimaNeural", en: "en-US-BrianMultilingualNeural", ur: "ur-PK-AsadNeural" };
 /** Speaking pace per clip. Arabic is slowed a little so each word is easy to make out. */
 const PACE = { ar: "-14%" };
+/**
+ * ElevenLabs voices, used for a clip when ELEVENLABS_API_KEY is set and the clip is named in ELEVEN
+ * (e.g. ELEVEN=en or ELEVEN=ar,en,ur). The key is read from the environment only; load .env in the
+ * command, never print it:   set -a; . ./.env; set +a; ELEVEN=en ONLY=en node scripts/make-demo-audio.mjs
+ *   en  Will (built-in voice, works on the free plan)
+ *   ar  Khalifa Emirati, ur  Hassan (Voice Library voices: these need a paid ElevenLabs plan)
+ */
+const ELEVEN_VOICES = { en: "bIHbv24MWmeRgasZH58o", ar: "pu898dCezKb5nwKM5RJV", ur: "2pg8v7TIQjDTP7apefCe" };
+const ELEVEN_LANG = { en: "en", ar: "ar", ur: "ur" };
+const ELEVEN = new Set((process.env.ELEVEN || "").split(",").map((x) => x.trim()).filter(Boolean));
+async function eleven(id, text, file) {
+  const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${ELEVEN_VOICES[id]}?output_format=mp3_44100_128`, {
+    method: "POST",
+    headers: { "xi-api-key": process.env.ELEVENLABS_API_KEY, "content-type": "application/json" },
+    body: JSON.stringify({ text, model_id: "eleven_v4", language_code: ELEVEN_LANG[id], voice_settings: { stability: 0.5, similarity_boost: 0.75 } }),
+  });
+  if (!r.ok) throw new Error(`ElevenLabs ${r.status}: ${(await r.text()).slice(0, 220)}`);
+  fs.writeFileSync(file, Buffer.from(await r.arrayBuffer()));
+}
 /** Record only one clip: ONLY=ar node scripts/make-demo-audio.mjs */
 const ONLY = process.env.ONLY;
 const out = path.join(root, "public/audio/demo");
@@ -29,6 +48,11 @@ for (const id of Object.keys(VOICES).filter((k) => !ONLY || k === ONLY)) {
   if (!m) throw new Error("transcript not found: " + id);
   const text = JSON.parse(`"${m[1]}"`);
   let ok = false;
+  if (ELEVEN.has(id)) {
+    if (!process.env.ELEVENLABS_API_KEY) throw new Error("ELEVENLABS_API_KEY is not set");
+    await eleven(id, text, path.join(out, id + ".mp3"));
+    ok = true;
+  }
   for (let a = 1; a <= 4 && !ok; a++) {
     try {
       const tts = new MsEdgeTTS();
@@ -40,6 +64,6 @@ for (const id of Object.keys(VOICES).filter((k) => !ONLY || k === ONLY)) {
   }
   if (!ok) throw new Error("could not record " + id);
   try { const mm = await import(req.resolve("music-metadata")); durations[id] = +(await mm.parseFile(path.join(out, id + ".mp3"))).format.duration.toFixed(1); } catch { durations[id] = null; }
-  console.log(id, VOICES[id], fs.statSync(path.join(out, id + ".mp3")).size, "bytes", durations[id], "s", "| words:", text.split(" ").length);
+  console.log(id, ELEVEN.has(id) ? "elevenlabs:" + ELEVEN_VOICES[id] : VOICES[id], fs.statSync(path.join(out, id + ".mp3")).size, "bytes", durations[id], "s", "| words:", text.split(" ").length);
 }
 process.exit(0);

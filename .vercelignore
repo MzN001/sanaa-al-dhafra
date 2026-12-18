@@ -1,3 +1,6 @@
 
 demo-video
 brag-output
+.env
+.env.*
+!.env.example
