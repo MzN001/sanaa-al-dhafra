@@ -22,10 +22,10 @@ const PACE = { ar: "-14%" };
  * ElevenLabs voices, used for a clip when ELEVENLABS_API_KEY is set and the clip is named in ELEVEN
  * (e.g. ELEVEN=en or ELEVEN=ar,en,ur). The key is read from the environment only; load .env in the
  * command, never print it:   set -a; . ./.env; set +a; ELEVEN=en ONLY=en node scripts/make-demo-audio.mjs
- *   en  Will (built-in voice, works on the free plan)
- *   ar  Khalifa Emirati, ur  Hassan (Voice Library voices: these need a paid ElevenLabs plan)
+ *   en  Chris (built-in voice, works on the free plan)
+ *   ar  Khalifa Emirati, ur  Farooq Naeem (Voice Library voices: these need a paid ElevenLabs plan)
  */
-const ELEVEN_VOICES = { en: "bIHbv24MWmeRgasZH58o", ar: "pu898dCezKb5nwKM5RJV", ur: "2pg8v7TIQjDTP7apefCe" };
+const ELEVEN_VOICES = { en: "iP95p4xoKVk53GoZ742B", ar: "pu898dCezKb5nwKM5RJV", ur: "EOVWRw7W6a4APRVJCVFC" };
 const ELEVEN_LANG = { en: "en", ar: "ar", ur: "ur" };
 const ELEVEN = new Set((process.env.ELEVEN || "").split(",").map((x) => x.trim()).filter(Boolean));
 async function eleven(id, text, file) {

@@ -4,3 +4,4 @@ brag-output
 .env
 .env.*
 !.env.example
+voice-options
