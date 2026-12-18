@@ -1,0 +1,41 @@
+// Records the three "Try a demo recording" clips on /voice-sell as real audio files,
+// so they sound the same on every phone (most devices have no Urdu voice, and the
+// built-in English voice is robotic).
+//   public/audio/demo/ar.mp3   Emirati Arabic, woman   (ar-AE-FatimaNeural)
+//   public/audio/demo/en.mp3   English, man            (en-US-BrianMultilingualNeural)
+//   public/audio/demo/ur.mp3   Urdu, man               (ur-PK-AsadNeural)
+// The words come straight from components/voice/demos.ts, so text and sound always match.
+// Uses Microsoft Edge's free online voices through the `msedge-tts` package:
+//   npm i --no-save msedge-tts music-metadata && node scripts/make-demo-audio.mjs
+import fs from "node:fs";
+import path from "node:path";
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const req = (() => { for (const base of [root, path.join(root, "demo-video")]) { try { const r = createRequire(path.join(base, "package.json")); r.resolve("msedge-tts"); return r; } catch {} } throw new Error("msedge-tts is not installed (see the header of this file)"); })();
+const { MsEdgeTTS, OUTPUT_FORMAT } = req("msedge-tts");
+const src = fs.readFileSync(path.join(root, "components/voice/demos.ts"), "utf8");
+const VOICES = { ar: "ar-AE-FatimaNeural", en: "en-US-BrianMultilingualNeural", ur: "ur-PK-AsadNeural" };
+const out = path.join(root, "public/audio/demo");
+fs.mkdirSync(out, { recursive: true });
+process.on("uncaughtException", (e) => console.warn("  (ignored socket error:", e?.message ?? e, ")"));
+const durations = {};
+for (const id of Object.keys(VOICES)) {
+  const m = src.match(new RegExp(`id: "${id}",[\\s\\S]*?transcript:\\s*\\n?\\s*"((?:[^"\\\\]|\\\\.)*)"`));
+  if (!m) throw new Error("transcript not found: " + id);
+  const text = JSON.parse(`"${m[1]}"`);
+  let ok = false;
+  for (let a = 1; a <= 4 && !ok; a++) {
+    try {
+      const tts = new MsEdgeTTS();
+      await tts.setMetadata(VOICES[id], OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);
+      const dir = fs.mkdtempSync(path.join(out, "t-"));
+      const r = await Promise.race([tts.toFile(dir, text), new Promise((_, no) => setTimeout(() => no(new Error("timeout")), 40000))]);
+      fs.copyFileSync(r.audioFilePath, path.join(out, id + ".mp3")); fs.rmSync(dir, { recursive: true, force: true }); ok = true;
+    } catch (e) { console.warn(id, "retry", a, String(e.message).slice(0, 50)); await new Promise((r) => setTimeout(r, 1500 * a)); }
+  }
+  if (!ok) throw new Error("could not record " + id);
+  try { const mm = await import(req.resolve("music-metadata")); durations[id] = +(await mm.parseFile(path.join(out, id + ".mp3"))).format.duration.toFixed(1); } catch { durations[id] = null; }
+  console.log(id, VOICES[id], fs.statSync(path.join(out, id + ".mp3")).size, "bytes", durations[id], "s", "| words:", text.split(" ").length);
+}
+process.exit(0);

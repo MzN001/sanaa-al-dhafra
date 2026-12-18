@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { interpolate } from "@/lib/i18n";
 import { DURATION, EASE_OUT } from "@/lib/motion";
 import { getRecognitionCtor, speakIn, useRecognitionSupport } from "./browser";
+import { cancelSpeech } from "@/lib/speech";
 import type { Recognition } from "./browser";
 import { detectTypedLang, htmlLang, isRtlLang, TRANSCRIPT_MAX, TYPED_MIN } from "./contract";
 import type { SpokenLang } from "./contract";
@@ -68,6 +69,8 @@ export function ListenStep({
   const timerRef = useRef<number | null>(null);
   const demoTimer = useRef<number | null>(null);
   const demoWords = useRef<string[]>([]);
+  /** The recorded clip of the demo that is playing (public/audio/demo/<id>.mp3). */
+  const demoAudio = useRef<HTMLAudioElement | null>(null);
   const micRef = useRef<HTMLDivElement>(null);
   const focusMic = () => window.setTimeout(() => micRef.current?.scrollIntoView({ behavior: "instant", block: "start" }), 30);
 
@@ -149,18 +152,41 @@ export function ListenStep({
       recRef.current?.abort();
       if (timerRef.current) window.clearTimeout(timerRef.current);
       if (demoTimer.current) window.clearInterval(demoTimer.current);
+      const a = demoAudio.current;
+      demoAudio.current = null;
+      if (a) {
+        a.onended = null;
+        a.onerror = null;
+        a.pause();
+      }
+      cancelSpeech();
     },
     [],
   );
 
   /* ---------------------------------------------------------------- demo */
 
+  /** Silences the demo at once: the recorded clip and any spoken fallback. */
+  const stopDemoSound = useCallback(() => {
+    const a = demoAudio.current;
+    demoAudio.current = null;
+    if (a) {
+      a.onended = null;
+      a.onerror = null;
+      a.pause();
+      a.removeAttribute("src");
+      a.load();
+    }
+    cancelSpeech();
+  }, []);
+
   const endDemo = useCallback((full: string) => {
+    stopDemoSound();
     if (demoTimer.current) window.clearInterval(demoTimer.current);
     demoTimer.current = null;
     setFinalText(full);
     setMode("heard");
-  }, []);
+  }, [stopDemoSound]);
 
   const playDemo = (id: DemoId) => {
     const d = DEMOS.find((x) => x.id === id)!;
@@ -172,19 +198,47 @@ export function ListenStep({
     setInterim("");
     setMode("demo");
     focusMic();
-    if (guide.on) speakIn(d.transcript, d.lang, 1.05);
+    stopDemoSound();
     const words = d.transcript.split(" ");
     demoWords.current = words;
-    let i = 0;
     if (demoTimer.current) window.clearInterval(demoTimer.current);
+
+    /** Words appear at a steady pace (no sound, or the device voice as a fallback). */
+    const typeOut = () => {
+      let i = 0;
+      if (demoTimer.current) window.clearInterval(demoTimer.current);
+      demoTimer.current = window.setInterval(() => {
+        i++;
+        if (i >= words.length) return endDemo(d.transcript);
+        setFinalText(words.slice(0, i).join(" "));
+      }, 210);
+    };
+
+    if (!guide.on) return typeOut();
+
+    // A recorded clip, so every language sounds the same on every phone. The words follow the clip.
+    const audio = new Audio(`/audio/demo/${d.id}.mp3`);
+    demoAudio.current = audio;
+    const fallBack = () => {
+      if (demoAudio.current !== audio) return; // already skipped or replaced
+      demoAudio.current = null;
+      speakIn(d.transcript, d.lang, 1.05);
+      typeOut();
+    };
+    audio.onended = () => {
+      if (demoAudio.current === audio) endDemo(d.transcript);
+    };
+    audio.onerror = fallBack;
     demoTimer.current = window.setInterval(() => {
-      i++;
-      if (i >= words.length) return endDemo(d.transcript);
-      setFinalText(words.slice(0, i).join(" "));
-    }, 210);
+      if (demoAudio.current !== audio || !audio.duration || !Number.isFinite(audio.duration)) return;
+      const shown = Math.min(words.length - 1, Math.floor((audio.currentTime / audio.duration) * words.length));
+      setFinalText(words.slice(0, shown).join(" "));
+    }, 120);
+    audio.play().catch(fallBack);
   };
 
   const again = () => {
+    stopDemoSound();
     guide.stop();
     setFinalText("");
     setInterim("");
