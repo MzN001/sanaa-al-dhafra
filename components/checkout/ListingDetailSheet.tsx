@@ -212,6 +212,15 @@ export function ListingDetailSheet({ listing, open, onClose, onAction }: { listi
           )}
         </p>
       )}
+      {listing.directory?.accessSource && (
+        <p className="mt-3 text-[0.8125rem] text-ink-subtle">
+          {other === "en" ? "سهولة الوصول: " : "Accessibility: "}
+          {listing.directory.accessNote ? l(listing.directory.accessNote) + " " : ""}
+          <a href={listing.directory.accessSource} target="_blank" rel="noopener noreferrer" className="link">
+            {other === "en" ? "مصدر المعلومة" : "Where this is stated"}
+          </a>
+        </p>
+      )}
     </Sheet>
   );
 }

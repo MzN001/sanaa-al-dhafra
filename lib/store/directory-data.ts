@@ -7,6 +7,10 @@
  * factual one-liner from the source. Photos are illustrative free-licence
  * images, not photos of the business (see /photos/CREDITS.txt).
  * To remove a business, delete its row.
+ *
+ * Accessibility (`access`) is set only where a page states it, and was re-checked by fetching
+ * each page on 18 December 2026. "Experience Abu Dhabi lists" means the feature is in that
+ * listing's facilities data on visitabudhabi.ae.
  */
 import { project } from "@/data/aldhafra";
 import type { TownId } from "@/data/aldhafra";
@@ -30,6 +34,11 @@ type Row = {
   website?: string;
   sourceUrl: string;
   photo: string;
+  /**
+   * Accessibility, ONLY as stated on `source` (opened and read, December 2026).
+   * A flag is true only when that page says so in words; everything else stays false.
+   */
+  access?: { wheelchair?: boolean; pavedPath?: boolean; kidFriendly?: boolean; source: string; note: Bilingual };
 };
 
 const RUWAIS: Bilingual = { en: "Al Dhannah (Ruwais)", ar: "الظنة (الرويس)" };
@@ -44,18 +53,25 @@ const ROWS: Row[] = [
   { id: "d-liwa-nights", name: "Liwa Nights Bedouin Glamping Retreat", category: "stays", town: "liwa", lat: 22.9977, lng: 53.7505, phone: "971506607227", sourceUrl: "https://hotels.cloudbeds.com/reservation/VnFapR", photo: "/photos/camp.jpg",
     what: { en: "Adults-only glamping retreat on the edge of the Empty Quarter in Liwa, with desert activities such as camel rides, dune hiking and stargazing.", ar: "مخيم فاخر للبالغين على أطراف الربع الخالي في ليوا، مع أنشطة صحراوية مثل ركوب الجمال والمشي على الكثبان ومراقبة النجوم." } },
   { id: "d-qasr-al-sarab", name: "Qasr Al Sarab Desert Resort by Anantara", nameAr: "منتجع قصر السراب الصحراوي بإدارة أنانتارا", category: "stays", town: "liwa", lat: 22.9, lng: 54.34, phone: "97128862088", website: "https://www.anantara.com/en/qasr-al-sarab-abu-dhabi", sourceUrl: "https://visitabudhabi.ae/plan-your-trip/where-to-stay/qasr-al-sarab-desert-resort-by-anantara", photo: "/photos/dunes.jpg",
+    access: { wheelchair: true, kidFriendly: true, source: `${VAD}/plan-your-trip/where-to-stay/qasr-al-sarab-desert-resort-by-anantara`, note: { en: "Experience Abu Dhabi lists this resort with wheelchair access, disabled parking and a kids' club.", ar: "تُدرج «تجربة أبوظبي» هذا المنتجع ضمن المنشآت المهيأة للكراسي المتحركة مع مواقف لأصحاب الهمم ونادٍ للأطفال." } },
     what: { en: "Luxury desert resort in the Liwa Desert, about 90 minutes from Abu Dhabi, with desert-view rooms, suites and villas.", ar: "منتجع صحراوي فاخر في صحراء ليوا على بعد نحو 90 دقيقة من أبوظبي، بغرف وأجنحة وفلل مطلة على الصحراء." } },
   { id: "d-western-mz", name: "Western Hotel Madinat Zayed", category: "stays", town: "madinat-zayed", lat: 23.655, lng: 53.705, phone: "97128017777", website: "https://thewesternhotels.com/", sourceUrl: `${VAD}/plan-your-trip/where-to-stay/western-hotel-madinat-zayed`, photo: "/photos/road.jpg",
+    access: { wheelchair: true, kidFriendly: true, source: `${VAD}/plan-your-trip/where-to-stay/western-hotel-madinat-zayed`, note: { en: "Experience Abu Dhabi lists this hotel with wheelchair access, disabled parking and a kids' club.", ar: "تُدرج «تجربة أبوظبي» هذا الفندق ضمن المنشآت المهيأة للكراسي المتحركة مع مواقف لأصحاب الهمم ونادٍ للأطفال." } },
     what: { en: "Boutique desert resort in the Al Dhafra region with rooms, suites and restaurants near the dunes.", ar: "منتجع صحراوي في منطقة الظفرة يضم غرفًا وأجنحة ومطاعم قرب الكثبان." } },
   { id: "d-western-ghayathi", name: "Western Hotel Ghayathi", category: "stays", town: "ghayathi", lat: 23.835, lng: 52.805, phone: "97128093000", website: "https://thewesternhotels.com/", sourceUrl: `${VAD}/plan-your-trip/where-to-stay/western-hotel-ghayathi`, photo: "/photos/oasis.jpg",
+    access: { wheelchair: true, kidFriendly: true, source: `${VAD}/plan-your-trip/where-to-stay/western-hotel-ghayathi`, note: { en: "Experience Abu Dhabi lists this hotel with wheelchair access, disabled parking and a kids' club.", ar: "تُدرج «تجربة أبوظبي» هذا الفندق ضمن المنشآت المهيأة للكراسي المتحركة مع مواقف لأصحاب الهمم ونادٍ للأطفال." } },
     what: { en: "Hotel in Ghayathi offering rooms, dining, leisure facilities and access to desert excursions.", ar: "فندق في غياثي يقدّم غرفًا ومطاعم ومرافق ترفيهية ورحلات صحراوية." } },
   { id: "d-mirfa-hotel", name: "Mirfa Hotel", nameAr: "فندق المرفأ", category: "stays", town: "al-marfa", lat: 24.098, lng: 53.49, phone: "97128953009", sourceUrl: `${VAD}/plan-your-trip/where-to-stay/mirfa-hotel`, photo: "/photos/coast.jpg",
+    access: { kidFriendly: true, source: `${VAD}/plan-your-trip/where-to-stay/mirfa-hotel`, note: { en: "Experience Abu Dhabi lists this hotel with a children's pool, disabled access and disabled parking. Wheelchair access is not listed, so ask the hotel.", ar: "تُدرج «تجربة أبوظبي» هذا الفندق مع مسبح للأطفال ومدخل ومواقف لأصحاب الهمم. لم يُذكر تجهيزه للكراسي المتحركة، فاسأل الفندق." } },
     what: { en: "Resort in the fishing town of Mirfa on the Arabian Gulf, offering dining, entertainment and watersports.", ar: "منتجع في بلدة المرفأ الساحلية على الخليج العربي، يقدّم المطاعم والترفيه والرياضات المائية." } },
   { id: "d-beach-bay-mirfa", name: "Beach Bay Hotel Mirfa (Edge by Rotana)", category: "stays", town: "al-marfa", lat: 24.105, lng: 53.47, phone: "97125059700", website: "https://www.rotana.com/edge/unitedarabemirates/mirfa/beachbayhotel", sourceUrl: "https://www.rotana.com/edge/unitedarabemirates/mirfa/beachbayhotel", photo: "/photos/nets.jpg",
+    access: { wheelchair: true, pavedPath: true, kidFriendly: true, source: "https://www.rotana.com/edge/unitedarabemirates/mirfa/beachbayhotel", note: { en: "The hotel's own page lists step-free entrances, wheelchair-accessible doors, roll-in showers, accessible parking and a kids' play area.", ar: "تذكر صفحة الفندق مداخل بلا درجات وأبوابًا مناسبة للكراسي المتحركة وحمّامات بدُش أرضي ومواقف مهيأة ومنطقة لعب للأطفال." } },
     what: { en: "Hotel apartments on the Al Mirfa coast with studios and sea-view apartments, a private beach, pool and gym.", ar: "شقق فندقية على ساحل المرفأ تضم استوديوهات وشققًا مطلة على البحر وشاطئًا خاصًا ومسبحًا وناديًا رياضيًا." } },
   { id: "d-dhafra-beach", name: "Al Dhafra Beach Hotel", nameAr: "فندق شاطئ الظفرة", category: "stays", town: "ghayathi", place: JEBEL, lat: 24.17, lng: 52.62, phone: "97128012000", website: "https://www.danathotels.com/ruwais/dhafrabeachhotel", sourceUrl: `${VAD}/plan-your-trip/where-to-stay/al-dhafra-beach-hotel`, photo: "/photos/nets-2.jpg",
+    access: { kidFriendly: true, source: `${VAD}/plan-your-trip/where-to-stay/al-dhafra-beach-hotel`, note: { en: "Experience Abu Dhabi lists this hotel with a kids' club, disabled access and disabled parking. Wheelchair access is not listed, so ask the hotel.", ar: "تُدرج «تجربة أبوظبي» هذا الفندق مع نادٍ للأطفال ومدخل ومواقف لأصحاب الهمم. لم يُذكر تجهيزه للكراسي المتحركة، فاسأل الفندق." } },
     what: { en: "Gulf-front hotel at Jebel Dhanna, about 220 km from Abu Dhabi city and a short drive from Ruwais.", ar: "فندق على الخليج في جبل الظنة، على بعد نحو 220 كم من مدينة أبوظبي وقريب من الرويس." } },
   { id: "d-danat-jebel-dhanna", name: "Danat Jebel Dhanna Resort", nameAr: "منتجع دانات جبل الظنة", category: "stays", town: "ghayathi", place: JEBEL, lat: 24.185, lng: 52.6, phone: "97128012222", website: "https://www.danathotels.com/ruwais/danatjebeldhannaresort", sourceUrl: `${VAD}/plan-your-trip/where-to-stay/danat-jebel-dhanna-resort`, photo: "/photos/coast.jpg",
+    access: { wheelchair: true, kidFriendly: true, source: `${VAD}/plan-your-trip/where-to-stay/danat-jebel-dhanna-resort`, note: { en: "Experience Abu Dhabi lists this resort with wheelchair access, disabled parking and a kids' club. The resort's own site describes an accessible route from the entrance to accessible guest rooms.", ar: "تُدرج «تجربة أبوظبي» هذا المنتجع ضمن المنشآت المهيأة للكراسي المتحركة مع مواقف لأصحاب الهمم ونادٍ للأطفال. ويذكر موقع المنتجع مسارًا مهيأً من المدخل إلى الغرف المهيأة." } },
     what: { en: "Beachfront resort at Jebel Dhanna on Abu Dhabi's western coast, overlooking 800 m of private beach.", ar: "منتجع شاطئي في جبل الظنة على الساحل الغربي لأبوظبي يطل على شاطئ خاص بطول 800 متر." } },
   // ---- recovery
   { id: "d-bada-zayed-recovery", name: "Bada Zayed Recovery Service", category: "garages-4x4", town: "madinat-zayed", place: BADA, lat: 23.69, lng: 53.72, phone: "971509970057", website: "https://carrecoverybadazayed.odoo.com", sourceUrl: "https://carrecoverybadazayed.odoo.com/contactus", photo: "/photos/tow.jpg",
@@ -64,6 +80,7 @@ const ROWS: Row[] = [
   { id: "d-green-liwa-oasis", name: "Green Liwa Oasis Restaurant", category: "majlis-dining", town: "liwa", lat: 23.133, lng: 53.795, phone: "97128822000", sourceUrl: `${VAD}/where-to-go/dining-and-restaurants/green-liwa-oasis-restaurant`, photo: "/photos/machboos.jpg",
     what: { en: "Restaurant at Liwa Hotel serving Arabic dishes made with local ingredients such as dates, camel meat and Mirfa Sea fish, alongside international cuisine.", ar: "مطعم في فندق ليوا يقدّم أطباقًا عربية من مكونات محلية مثل التمور ولحم الجمال وأسماك المرفأ، إضافة إلى المطبخ العالمي." } },
   { id: "d-manarah-al-marfa", name: "Manarah Al Marfa (Mirfa Hotel)", category: "majlis-dining", town: "al-marfa", lat: 24.097, lng: 53.492, phone: "97128833030", sourceUrl: `${VAD}/where-to-go/dining-and-restaurants/manarah-al-marfa`, photo: "/photos/fish.jpg",
+    access: { kidFriendly: true, source: `${VAD}/where-to-go/dining-and-restaurants/manarah-al-marfa`, note: { en: "Experience Abu Dhabi tags this restaurant as suitable for families.", ar: "تصنّف «تجربة أبوظبي» هذا المطعم مناسبًا للعائلات." } },
     what: { en: "Seafood-focused restaurant at Mirfa Hotel that also serves appetizers, sandwiches and burgers, overlooking the Arabian Gulf.", ar: "مطعم في فندق المرفأ يركّز على المأكولات البحرية ويقدّم أيضًا المقبلات والسندويشات والبرغر، مطلّ على الخليج العربي." } },
   { id: "d-maskoop", name: "Maskoop Restaurant", category: "majlis-dining", town: "madinat-zayed", lat: 23.672, lng: 53.69, phone: "971505635575", sourceUrl: WALK, photo: "/photos/stew.jpg",
     what: { en: "Middle Eastern restaurant at Al Dhafra Walk, Madinat Zayed.", ar: "مطعم شرق أوسطي في الظفرة ووك، مدينة زايد." } },
@@ -118,7 +135,7 @@ export function directoryListings(): Listing[] {
       priceAED: 0,
       priceUnit: "person",
       photos: [r.photo],
-      pod: { wheelchair: false, pavedPath: false, kidFriendly: false },
+      pod: { wheelchair: r.access?.wheelchair === true, pavedPath: r.access?.pavedPath === true, kidFriendly: r.access?.kidFriendly === true },
       sedanOk: true,
       whatsapp: r.phone,
       directory: {
@@ -127,6 +144,8 @@ export function directoryListings(): Listing[] {
         whatsappSource: r.waSource,
         website: r.website,
         sourceUrl: r.sourceUrl,
+        accessSource: r.access?.source,
+        accessNote: r.access?.note,
         place: r.place,
       },
       source: "seed",

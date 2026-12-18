@@ -147,6 +147,10 @@ export type DirectoryInfo = {
   website?: string;
   /** The page where the phone number was seen. */
   sourceUrl: string;
+  /** The page that states the accessibility facts in Listing.pod. Set only when pod has a true flag. */
+  accessSource?: string;
+  /** What that page says, in short (shown beside the accessibility badges). */
+  accessNote?: Bilingual;
 };
 
 /* -------------------------------------------------------------- sellers */
