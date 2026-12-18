@@ -13,7 +13,7 @@ import { cn } from "@/lib/cn";
 import { interpolate, useStrings, useT } from "@/lib/i18n";
 import type { Bilingual } from "@/lib/i18n";
 import { DURATION, EASE_OUT } from "@/lib/motion";
-import { cancelSpeech, playClip, speak, useSpeech } from "@/lib/speech";
+import { cancelSpeech, speak, useSpeech } from "@/lib/speech";
 import { createListing, forgetSeller, StoreError, useStore } from "@/lib/store/client";
 import type { Listing, ListingInput, PhotoKind } from "@/lib/store/types";
 import { useRecognitionSupport } from "./browser";
@@ -120,9 +120,6 @@ const readTypeQuery = () => {
   }
 };
 
-/** Guide prompts that have a recorded Arabic clip in public/audio/guide-ar/<key>.wav. */
-const GUIDE_CLIPS = ["intro", "heardPrompt", "photoPrompt", "thinkingPrompt", "townPrompt", "pricePrompt", "phonePrompt", "reviewPrompt", "livePrompt"] as const;
-
 /* ============================================================ screen */
 
 export function VoiceSellScreen() {
@@ -164,20 +161,12 @@ export function VoiceSellScreen() {
   const [caption, setCaption] = useState<string | null>(null);
   const sayGuide = useCallback(
     (text: string) => {
-      const viaVoice = () => {
-        const ok = speak(text, locale, GUIDE_ID);
-        setCaption(ok ? null : text);
-        return ok;
-      };
-      // Arabic guide prompts have recorded clips, so they play on every device.
-      const key = locale === "ar" ? GUIDE_CLIPS.find((k) => s[k] === text) : undefined;
-      if (key) {
-        setCaption(null);
-        return playClip(`/audio/guide-ar/${key}.wav`, GUIDE_ID, viaVoice) || viaVoice();
-      }
-      return viaVoice();
+      // speak() uses the site's own voice: recorded Emirati clips in Arabic, the site's English voice otherwise.
+      const ok = speak(text, locale, GUIDE_ID, () => setCaption(text));
+      setCaption(ok ? null : text);
+      return ok;
     },
-    [locale, s],
+    [locale],
   );
   const guide = useMemo<Guide>(
     () => ({
