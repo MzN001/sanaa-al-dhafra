@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { Camera, CircleCheck, ClipboardCheck, Keyboard, Mic } from "lucide-react";
+import { Camera, CircleCheck, ClipboardCheck, Keyboard, Mic, RotateCcw } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
@@ -331,6 +331,27 @@ export function VoiceSellScreen() {
     setListenKey((k) => k + 1);
     setStep("listen");
   };
+  /** Back to the very first step with nothing kept: words, photo, answers, draft. */
+  const startOver = () => {
+    abortRef.current?.abort();
+    cancelSpeech();
+    setTranscript("");
+    setDraft(null);
+    setPhoto(null);
+    setPhotoKind("own");
+    setPhotoAsked(false);
+    setPhoneSkipped(false);
+    setFixing(false);
+    setUseNewSeller(false);
+    setInputChoice(null);
+    setEntryVia("voice");
+    setError(null);
+    setPublished(null);
+    setPublishing(false);
+    setListenKey((k) => k + 1);
+    setStep("listen");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
   const listAnother = () => {
     sayAgain();
     setPhoto(null);
@@ -489,6 +510,19 @@ export function VoiceSellScreen() {
             })}
           </ol>
         </nav>
+        {step !== "listen" && step !== "done" && (
+          <div className="-mt-3 mb-5 flex justify-center sm:-mt-4">
+            <button
+              type="button"
+              onClick={startOver}
+              disabled={publishing}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong px-4 text-[0.9375rem] font-medium text-ink-muted transition-colors hover:border-accent hover:text-accent-ink disabled:opacity-45"
+            >
+              <RotateCcw aria-hidden className="size-4 rtl:-scale-x-100" />
+              {locale === "ar" ? "ابدأ من جديد" : "Start over"}
+            </button>
+          </div>
+        )}
 
         {!ready ? (
           <div aria-busy="true" aria-label={s.loading} className="flex flex-col items-center gap-6 rounded-card border border-line bg-card p-8">

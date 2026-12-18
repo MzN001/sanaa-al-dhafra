@@ -10,7 +10,7 @@
  */
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Accessibility, History, RotateCcw, SearchX, Store, X } from "lucide-react";
+import { Accessibility, ArrowUpRight, ClipboardList, History, RotateCcw, SearchX, Store, X } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { towns } from "@/data/aldhafra";
@@ -74,7 +74,7 @@ function Marketplace() {
   const prefs = usePrefs();
   const params = useSearchParams();
   const { ready, syncState, listings: all } = useStore();
-  const { openDetail, act, openActivity } = useListingActions();
+  const { openDetail, act } = useListingActions();
   const mine = useMyActivity();
   const reduced = useReducedMotion();
 
@@ -165,7 +165,7 @@ function Marketplace() {
         title={s.title}
         subtitle={s.subtitle}
         actions={
-          <Button variant="secondary" icon={History} onClick={openActivity}>
+          <Button variant="secondary" icon={History} href="/orders/" target="_blank" rel="noopener">
             {s.myActivity}
             {activityCount > 0 && <span className="tabular ms-0.5 grid min-w-6 place-items-center rounded-full bg-accent px-1.5 text-[0.75rem] text-on-accent">{fmtNumber(activityCount)}</span>}
           </Button>
@@ -176,7 +176,21 @@ function Marketplace() {
       <div className="flex flex-col gap-3" role="search">
         <div className="flex flex-col gap-3 md:flex-row md:items-center">
           <SearchBox value={q} onChange={setQ} />
-          <KindSwitch value={kind} onChange={setKind} className="w-full md:w-auto" />
+          <div className="flex items-center gap-2">
+            <KindSwitch value={kind} onChange={setKind} className="min-w-0 flex-1 md:w-auto md:flex-none" />
+            {/* Orders live on their own page: opens in a new tab */}
+            <a
+              href="/orders/"
+              target="_blank"
+              rel="noopener"
+              className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-line-strong bg-card px-4 text-[0.9375rem] font-medium text-ink transition-colors hover:border-accent hover:text-accent-ink"
+            >
+              <ClipboardList aria-hidden className="size-4" />
+              {s.ordersTab}
+              {activityCount > 0 && <span className="tabular grid min-w-5 place-items-center rounded-full bg-accent px-1.5 text-[0.6875rem] text-on-accent">{fmtNumber(activityCount)}</span>}
+              <ArrowUpRight aria-hidden className="size-3.5 text-ink-subtle rtl:-scale-x-100" />
+            </a>
+          </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <TownSelect value={town} onChange={setTown} />

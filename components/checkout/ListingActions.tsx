@@ -16,7 +16,6 @@ import type { ReactNode } from "react";
 import { DemoContactSheet } from "@/components/hosts/DemoContactSheet";
 import { BookingSheet } from "@/components/checkout/BookingSheet";
 import { ListingDetailSheet } from "@/components/checkout/ListingDetailSheet";
-import { MyActivitySheet } from "@/components/checkout/MyActivity";
 import { OrderSheet } from "@/components/checkout/OrderSheet";
 import { DemoHandoffContext } from "@/components/checkout/parts";
 import { listingToHost } from "@/lib/store/adapters";
@@ -39,10 +38,9 @@ export function useListingActions(): Ctx {
   return c;
 }
 
-export function ListingActionsProvider({ children, onDetailChange, onBrowse }: { children: ReactNode; onDetailChange?: (id: string | null) => void; onBrowse?: () => void }) {
+export function ListingActionsProvider({ children, onDetailChange }: { children: ReactNode; onDetailChange?: (id: string | null) => void; /** No longer used: orders open on their own page. */ onBrowse?: () => void }) {
   const [detail, setDetail] = useState<{ id: string; open: boolean } | null>(null);
   const [flow, setFlow] = useState<{ id: string; open: boolean; session: number } | null>(null);
-  const [activity, setActivity] = useState(false);
   const [demo, setDemo] = useState<{ listing: Listing; message: string; open: boolean } | null>(null);
   const sessionRef = useRef(0);
   const { locale } = usePrefs();
@@ -72,9 +70,9 @@ export function ListingActionsProvider({ children, onDetailChange, onBrowse }: {
     setFlow({ id: l.id, open: true, session: sessionRef.current });
   }, [locale]);
 
+  /** My orders & passes is its own page (/orders/), opened in a new tab so the visitor keeps their place here. */
   const openActivity = useCallback(() => {
-    setFlow((f) => (f ? { ...f, open: false } : f));
-    setActivity(true);
+    if (!window.open("/orders/", "_blank", "noopener")) window.location.assign("/orders/");
   }, []);
 
   const showDemo = useCallback((listing: Listing, message: string) => setDemo({ listing, message, open: true }), []);
@@ -98,18 +96,6 @@ export function ListingActionsProvider({ children, onDetailChange, onBrowse }: {
           ) : (
             <BookingSheet key={flow!.session} listing={flowListing} open={flow!.open} onClose={closeFlow} />
           ))}
-        <MyActivitySheet
-          open={activity}
-          onClose={() => setActivity(false)}
-          onBrowse={
-            onBrowse
-              ? () => {
-                  setActivity(false);
-                  onBrowse();
-                }
-              : undefined
-          }
-        />
         {demo && (
           <DemoContactSheet
             host={{ ...listingToHost(demo.listing), name: demo.listing.sellerName }}
