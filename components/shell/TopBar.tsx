@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { Menu, Sparkles } from "lucide-react";
+import { SiteQr } from "@/components/shell/SiteQr";
 import { useEffect, useRef, useState } from "react";
 import { BRAND, SanaaMark } from "@/components/SanaaLogo";
 import { usePassport } from "@/components/passport/usePassport";
@@ -144,6 +145,10 @@ export function TopBar() {
             <Button href={NAV_CTA.becomeSeller.href} variant="secondary" className="!min-h-11 !px-4 !text-[0.875rem] whitespace-nowrap">
               {t(NAV_CTA.becomeSeller.label)}
             </Button>
+          </span>
+          {/* Header QR: from 480px up. Narrow phones have no room; they get it in the menu. */}
+          <span className="hidden min-[480px]:inline-flex">
+            <SiteQr variant="icon" />
           </span>
           <IconButton label={t("nav.ask")} tooltip={t("nav.ask")} onClick={() => openAsk()} aria-expanded={askOpen} active={askOpen}>
             <AnimatedIcon icon={Sparkles} effect="twinkle" aria-hidden className="size-5 text-accent-ink" strokeWidth={1.8} />

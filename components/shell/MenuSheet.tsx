@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Languages, X } from "lucide-react";
+import { SiteQr } from "@/components/shell/SiteQr";
 import { usePrefs } from "@/lib/prefs";
 import { useEffect, useId, useRef, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
@@ -151,6 +152,9 @@ export function MenuSheet({ open, onClose, readyStamps }: { open: boolean; onClo
                 <span>{t("common.switchLanguage")}:</span>
                 <span lang={locale === "ar" ? "en" : "ar"}>{t("common.otherLanguage")}</span>
               </button>
+              <div className="mt-3">
+                <SiteQr />
+              </div>
               <div className="mt-6 flex flex-col gap-3">
                 <Button href={NAV_CTA.becomeSeller.href} onClick={onClose} variant="primary" size="lg" fullWidth>
                   {t(NAV_CTA.becomeSeller.label)}

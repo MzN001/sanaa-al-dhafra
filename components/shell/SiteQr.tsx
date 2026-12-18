@@ -12,10 +12,10 @@ const QR_SRC = "/qr-sanaa.png";
 const noop = () => () => {};
 
 /**
- * Footer button + popup showing the site's QR code, so someone can hold up a
+ * Button + popup (an icon in the header) showing the site's QR code, so someone can hold up a
  * phone and let another person scan it. Escape or a tap outside closes it.
  */
-export function SiteQr() {
+export function SiteQr({ variant = "button" }: { variant?: "button" | "icon" }) {
   const { locale } = useT();
   const ar = locale === "ar";
   const [open, setOpen] = useState(false);
@@ -48,10 +48,16 @@ export function SiteQr() {
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
-        className="inline-flex min-h-11 items-center gap-2 rounded-full border border-ink/75 px-4 text-[0.875rem] font-medium transition-colors hover:border-accent hover:text-accent-ink"
+        aria-label={variant === "icon" ? (ar ? "رمز QR للموقع" : "Site QR code") : undefined}
+        title={variant === "icon" ? (ar ? "رمز QR للموقع" : "Site QR code") : undefined}
+        className={
+          variant === "icon"
+            ? "inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-line-strong text-ink transition-colors hover:border-accent hover:text-accent-ink"
+            : "inline-flex min-h-11 items-center gap-2 rounded-full border border-ink/75 px-4 text-[0.875rem] font-medium transition-colors hover:border-accent hover:text-accent-ink"
+        }
       >
-        <QrCode aria-hidden className="size-[1.125rem]" strokeWidth={1.9} />
-        {ar ? "رمز QR للموقع" : "Site QR code"}
+        <QrCode aria-hidden className={variant === "icon" ? "size-[1.375rem]" : "size-[1.125rem]"} strokeWidth={1.9} />
+        {variant === "icon" ? null : ar ? "رمز QR للموقع" : "Site QR code"}
       </button>
       {mounted &&
         createPortal(

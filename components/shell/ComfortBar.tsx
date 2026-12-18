@@ -1,7 +1,8 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { Accessibility, ALargeSmall, SunMedium, Volume2 } from "lucide-react";
+import { Accessibility, ALargeSmall, ArrowRight, Map as MapIcon, SunMedium, Volume2 } from "lucide-react";
+import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import { POD_ICONS, POD_KEYS } from "@/components/hosts/PodBadges";
 import { Chip } from "@/components/ui/Chip";
@@ -30,7 +31,7 @@ import { useListings } from "@/lib/store/client";
  */
 export function ComfortBar() {
   const p = usePrefs();
-  const { t, tn } = useT();
+  const { t, tn, locale } = useT();
   const matches = useListings({ pod: p.podNeeds }).length;
 
   const items: Array<{ key: string; icon: LucideIcon; label: string; short: string; checked: boolean; onChange: (v: boolean) => void }> = [
@@ -83,6 +84,17 @@ export function ComfortBar() {
                     {t(`pod.${k}`)}
                   </Chip>
                 ))}
+              </div>
+              {/* Where the filter applies: the same choice narrows the marketplace and the map */}
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                <Link href="/marketplace/" className="link inline-flex min-h-11 items-center gap-1.5 text-sm font-medium">
+                  {locale === "ar" ? "اعرض هذه الأماكن" : "See these places"}
+                  <ArrowRight aria-hidden className="size-4 rtl:-scale-x-100" />
+                </Link>
+                <Link href="/explore/" className="link inline-flex min-h-11 items-center gap-1.5 text-sm font-medium">
+                  <MapIcon aria-hidden className="size-4" />
+                  {locale === "ar" ? "على الخريطة" : "On the map"}
+                </Link>
               </div>
               <p aria-live="polite" className="ms-auto inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink">
                 <span aria-hidden className="size-2 rounded-full bg-accent" />
