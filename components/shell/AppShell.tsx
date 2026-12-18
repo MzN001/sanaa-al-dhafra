@@ -34,6 +34,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
       <ShellProvider>
+        {/* Decorative drifting pattern behind every page (styles: .lattice in globals.css) */}
+        <div aria-hidden className="lattice" />
         <a
           href="#main"
           className="fixed start-3 top-3 z-[80] -translate-y-24 rounded-full bg-ink px-5 py-3 font-medium text-cream transition-transform focus-visible:translate-y-0"

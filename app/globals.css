@@ -895,3 +895,48 @@ html[data-contrast="high"] body::before, html[data-contrast="high"] body::after 
    on <body> alone is handed to the viewport, and phones then lay the page out
    wider than the screen (fixed bars drift off the edge); clip on <html> too. */
 html { overflow-x: clip; }
+
+/* ---- Lattice: a faint geometric pattern that drifts slowly behind every page ----
+   One fixed layer moved with a transform only (no repaint, no JavaScript): it travels
+   exactly one tile and repeats, so the loop has no seam. Strongest on the side away
+   from the text and faded out towards it. Phones get a lighter, narrower band.
+   Off in Sunlight contrast; still (not moving) for reduced motion. */
+.lattice {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; contain: strict;
+  -webkit-mask-image: linear-gradient(to left, #000 0%, rgb(0 0 0 / 0.85) 28%, transparent 62%);
+  mask-image: linear-gradient(to left, #000 0%, rgb(0 0 0 / 0.85) 28%, transparent 62%);
+}
+[dir="rtl"] .lattice {
+  -webkit-mask-image: linear-gradient(to right, #000 0%, rgb(0 0 0 / 0.85) 28%, transparent 62%);
+  mask-image: linear-gradient(to right, #000 0%, rgb(0 0 0 / 0.85) 28%, transparent 62%);
+}
+.lattice::before {
+  content: ""; position: absolute; inset: -160px;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27160%27%20height%3D%27160%27%20viewBox%3D%270%200%20120%20120%27%20fill%3D%27none%27%20stroke%3D%27%231E3F32%27%20stroke-width%3D%271%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M60%2018%20102%2060%2060%20102%2018%2060Z%27%2F%3E%3Cpath%20d%3D%27M30%2030H90V90H30Z%27%2F%3E%3Cpath%20d%3D%27M60%200V18M60%20102V120M0%2060H18M102%2060H120%27%2F%3E%3Cpath%20d%3D%27M0%2030%2030%200M90%200%20120%2030M120%2090%2090%20120M30%20120%200%2090%27%2F%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2760%27%20r%3D%279%27%2F%3E%3C%2Fsvg%3E");
+  background-size: 160px 160px;
+  opacity: 0.13;
+  will-change: transform;
+  animation: lattice-drift 48s linear infinite;
+}
+html[data-theme="dark"] .lattice::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27160%27%20height%3D%27160%27%20viewBox%3D%270%200%20120%20120%27%20fill%3D%27none%27%20stroke%3D%27%23A8E0C2%27%20stroke-width%3D%271%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M60%2018%20102%2060%2060%20102%2018%2060Z%27%2F%3E%3Cpath%20d%3D%27M30%2030H90V90H30Z%27%2F%3E%3Cpath%20d%3D%27M60%200V18M60%20102V120M0%2060H18M102%2060H120%27%2F%3E%3Cpath%20d%3D%27M0%2030%2030%200M90%200%20120%2030M120%2090%2090%20120M30%20120%200%2090%27%2F%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2760%27%20r%3D%279%27%2F%3E%3C%2Fsvg%3E"); opacity: 0.1; }
+html[data-contrast="high"] .lattice { display: none; }
+@keyframes lattice-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-160px, 160px, 0); }
+}
+@media (max-width: 767.98px) {
+  .lattice {
+    -webkit-mask-image: linear-gradient(to left, rgb(0 0 0 / 0.9) 0%, transparent 52%);
+    mask-image: linear-gradient(to left, rgb(0 0 0 / 0.9) 0%, transparent 52%);
+  }
+  [dir="rtl"] .lattice {
+    -webkit-mask-image: linear-gradient(to right, rgb(0 0 0 / 0.9) 0%, transparent 52%);
+    mask-image: linear-gradient(to right, rgb(0 0 0 / 0.9) 0%, transparent 52%);
+  }
+  .lattice::before { inset: -112px; background-size: 112px 112px; opacity: 0.09; animation-name: lattice-drift-sm; animation-duration: 40s; }
+  @keyframes lattice-drift-sm {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-112px, 112px, 0); }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .lattice::before { animation: none; } }
