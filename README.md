@@ -61,16 +61,35 @@ WhatsApp. No forms, no app to download, no middleman taking a cut.
 
 ## Tested by real people
 
-Two real people outside the team used the listing flow themselves, one in
-Arabic and one in English, and their listings are live in the marketplace
-today: honey and dates from Madinat Zayed, and tourism services in Liwa.
+Two real people outside the team, Abdullah and Abdul Rehman, tested the site
+themselves, in two rounds.
+
+**Round 1: making a listing.** Abdullah listed honey and dates from Madinat
+Zayed in Arabic. Abdul Rehman listed tourism services in Liwa in English.
+Their listings are live in the marketplace today.
 
 <p align="center">
   <img src="docs/tester-listings-dec19.jpg" alt="Marketplace showing the listings made by the two testers" width="100%">
 </p>
 
-What we learned from them, and what we changed because of it, is written up in
-[TESTING.md](TESTING.md).
+**Round 2: planning a trip.** Each planned a route on the site and sent it to
+himself on WhatsApp. Both plans arrived with a named route, the distance, the
+driving time and a link to every stop.
+
+<p align="center">
+  <img src="docs/tester-trip-abdullah.png" alt="Abdullah's planned trip as it arrived in WhatsApp" width="48%">
+  &nbsp;
+  <img src="docs/tester-trip-abdul-rehman.jpg" alt="Abdul Rehman's planned trip as it arrived in WhatsApp" width="40%">
+</p>
+
+**What we learned and changed:**
+
+- A "starting from" price did not fit one fixed figure, so listings now show a price range.
+- Their listings vanished from the demo, so the site now stores listings in a database.
+- A seller's own listing showed up as a stop in both planned trips, which is the two sides of the site working together as intended.
+- A listing typed as a full sentence appears under that whole sentence in a shared trip. Not fixed yet.
+
+The full record is in [TESTING.md](TESTING.md).
 
 ## Accessibility: built for elders and People of Determination
 
