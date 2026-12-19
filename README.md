@@ -289,6 +289,31 @@ instead". It opens the chat with the Sanaa bot.
 
 > **Who can use it today:** we are a student team on a limited budget, so the bot runs on Meta's free test number. That number only works with a small set of selected phone numbers, which for now are the team's own. A message from any other number gets no reply. Everything else about the bot is real: it publishes real listings to the live site.
 
+### What the chat looks like
+
+<p align="center">
+  <img src="docs/whatsapp-bot-welcome.jpg" alt="WhatsApp chat with the Sanaa bot: a welcome in Arabic and English with two buttons, العربية and English, and the seller tapping English" width="45%">
+  &nbsp;
+  <img src="docs/whatsapp-bot-steps.jpg" alt="WhatsApp chat: step 1 of 8 asks whether to list a product or a service with two buttons; the seller taps A product, and step 2 asks what they sell" width="45%">
+</p>
+
+Anyone can use the bot, but it was designed first for **elders and People of
+Determination**: the sellers least likely to fill in a form on a website.
+
+- **Just tap.** Every question comes with buttons. The seller taps an answer
+  instead of typing it; typing is only needed for "Other" or optional extra
+  details.
+- **Nothing new to learn.** It is a normal WhatsApp chat, the app they already
+  use every day. No website, no account, no password, no app to install.
+- **One question at a time.** Each message asks one thing and says where they
+  are ("Step 2 of 8"), so nobody gets lost.
+- **Their own language.** The first message is in Arabic and English, and they
+  choose which one the chat continues in.
+- **Easy to undo.** Typing **menu** starts again at any point, and the seller
+  sees a preview before anything is published.
+- **Their phone's settings still apply.** Large text and the screen reader set
+  up on the phone work in this chat as in any other WhatsApp chat.
+
 The chat is in Arabic or English and takes eight short steps, almost all of
 them taps rather than typing:
 
