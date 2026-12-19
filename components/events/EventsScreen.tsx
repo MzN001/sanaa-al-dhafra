@@ -9,7 +9,7 @@ import { SpeakButton } from "@/components/ui/SpeakButton";
 import { cn } from "@/lib/cn";
 import { useStrings, useT } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
-import { EVENT_KINDS, EVENTS, EVENTS_CHECKED_ON } from "@/data/events";
+import { EVENT_KINDS, EVENTS, EVENTS_CHECKED_ON, EVENT_PHOTOS } from "@/data/events";
 import type { EventKind, RegionEvent } from "@/data/events";
 
 const STR = {
@@ -216,12 +216,22 @@ export function EventsScreen() {
 function EventCard({ e, phase, s }: { e: RegionEvent; phase: Phase; s: S }) {
   const { l, locale, fmtDate } = useT();
   const kind = EVENT_KINDS.find((k) => k.id === e.kind)!;
+  const photo = EVENT_PHOTOS[e.id];
   const other = locale === "ar" ? e.name.en : e.name.ar;
   const day = (d: string) => fmtDate(`${d}T12:00:00Z`, { day: "numeric", month: "short", year: "numeric" });
   const speech = `${l(e.name)}. ${l(e.about)} ${s.when}: ${l(e.season)}. ${s.where}: ${l(e.place)}.`;
 
   return (
-    <article className="flex h-full flex-col rounded-card border border-line bg-card p-5 shadow-card sm:p-6">
+    <article className="flex h-full flex-col overflow-hidden rounded-card border border-line bg-card p-5 shadow-card sm:p-6">
+      {photo && (
+        <figure className="relative -mx-5 -mt-5 mb-5 h-44 bg-cream-deep sm:-mx-6 sm:-mt-6 sm:h-52">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`/photos/events/${e.id}.jpg`} alt={l(e.name)} width={1200} height={600} loading="lazy" decoding="async" className="size-full object-cover" />
+          <figcaption className="absolute end-2 bottom-2 rounded-full bg-card/90 px-2.5 py-1 text-[0.6875rem] font-medium text-ink">
+            {locale === "ar" ? "الصورة" : "Photo"}: {l(photo.credit)}
+          </figcaption>
+        </figure>
+      )}
       <div className="flex flex-wrap items-center gap-2">
         <span className="inline-flex h-7 items-center rounded-full border border-line-strong px-2.5 text-[0.75rem] font-semibold tracking-[0.06em] text-ink uppercase">{l(kind.label)}</span>
         {phase && (

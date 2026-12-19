@@ -41,3 +41,8 @@ tents.jpg | "All I Need" | Zach Dischner | BY 2.0 | https://www.flickr.com/photo
 burger.jpg | "Burger" | mdid | BY 2.0 | https://www.flickr.com/photos/58246614@N00/5615767469
 perfume.jpg | "Cocktail Bar perfume box detail 01 - Jean Patou Louis Süe Brosse Glassworks" | Tim Evanson | BY-SA 2.0 | https://www.flickr.com/photos/23165290@N00/25844072068
 hero-drive.webp — hero photo supplied by the site owner (upscaled from their original).
+
+events/*.jpg — photos of each event taken from its own official announcement, used on /events with a credit on each card:
+  liwa-international-festival.jpg: Liwa International Festival, https://liwainternationalfestival.ae/en
+  all others: Abu Dhabi Media Office press releases (the page linked on each event card), https://www.mediaoffice.abudhabi
+  The site owner states they have the right to use these photos. They are not free-licence images.

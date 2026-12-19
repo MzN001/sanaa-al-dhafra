@@ -65,6 +65,26 @@ export type RegionEvent = {
   source: { url: string; name: string };
 };
 
+/**
+ * A photo for each event, taken from the event's own official announcement
+ * (the page in `link`/`source`) and credited to it on the card. Files are in
+ * public/photos/events/<id>.jpg (1200×600). An event with no entry here shows
+ * no photo: Lammat Ramadan has none because its only source is a news article.
+ */
+export const EVENT_PHOTOS: Record<string, { credit: Bilingual }> = {
+  "liwa-international-festival": { credit: { en: "Liwa International Festival", ar: "مهرجان ليوا الدولي" } },
+  "al-dhafra-festival": { credit: { en: "Abu Dhabi Media Office", ar: "مكتب أبوظبي الإعلامي" } },
+  "al-sila-marine-festival": { credit: { en: "Abu Dhabi Media Office", ar: "مكتب أبوظبي الإعلامي" } },
+  "motn-al-dhafra": { credit: { en: "Abu Dhabi Media Office", ar: "مكتب أبوظبي الإعلامي" } },
+  "dalma-historic-race": { credit: { en: "Abu Dhabi Media Office", ar: "مكتب أبوظبي الإعلامي" } },
+  "al-dhafra-dates-festival": { credit: { en: "Abu Dhabi Media Office", ar: "مكتب أبوظبي الإعلامي" } },
+  "liwa-dates-festival": { credit: { en: "Abu Dhabi Media Office", ar: "مكتب أبوظبي الإعلامي" } },
+  "al-dhafra-book-festival": { credit: { en: "Abu Dhabi Media Office", ar: "مكتب أبوظبي الإعلامي" } },
+  "al-dhafra-kingfish": { credit: { en: "Abu Dhabi Media Office", ar: "مكتب أبوظبي الإعلامي" } },
+  "al-yasat-festival": { credit: { en: "Abu Dhabi Media Office", ar: "مكتب أبوظبي الإعلامي" } },
+  "al-dhafra-maritime-festival": { credit: { en: "Abu Dhabi Media Office", ar: "مكتب أبوظبي الإعلامي" } },
+};
+
 /** The day the entries below were last checked against their sources. */
 export const EVENTS_CHECKED_ON = "2026-12-19";
 
