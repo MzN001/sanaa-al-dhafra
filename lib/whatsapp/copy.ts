@@ -308,9 +308,30 @@ export const GENERAL: Record<Lang, { tapOption: string; cancelled: string; textO
   },
 };
 
+/* ------------------------------------------------------------- delete */
+
+export const DELETE: Record<Lang, { ask: string; yes: string; keep: string; done: (n: number) => string; kept: string }> = {
+  ar: {
+    ask: "*حذف بياناتك من صناعة الظفرة* 🗑️\nسيتم حذف كل إعلاناتك وصورك المنشورة من هذا الرقم. لا يمكن التراجع عن ذلك.\n\nهل أنت متأكد؟",
+    yes: "🗑️ نعم، احذف",
+    keep: "↩️ لا، أبقِها",
+    done: (n) => `✅ تم الحذف. ${n === 0 ? "لم تكن لديك إعلانات منشورة." : n === 1 ? "حُذف إعلان واحد مع صوره." : `حُذفت ${n} إعلانات مع صورها.`}\n_اكتب «القائمة» متى شئت لعرض شيء جديد._`,
+    kept: "👍 لم يُحذف شيء. إعلاناتك كما هي.",
+  },
+  en: {
+    ask: "*Delete your data from Sanaa* 🗑️\nThis removes every listing and photo you published from this number. It can't be undone.\n\nAre you sure?",
+    yes: "🗑️ Yes, delete",
+    keep: "↩️ No, keep them",
+    done: (n) => `✅ Deleted. ${n === 0 ? "You had no published listings." : n === 1 ? "1 listing and its photos were removed." : `${n} listings and their photos were removed.`}\n_Type "menu" anytime to list something new._`,
+    kept: "👍 Nothing was deleted. Your listings are unchanged.",
+  },
+};
+
 /** Typed words that restart or cancel, in either language. */
 export const MENU_WORDS = ["menu", "start", "restart", "القائمة", "قائمة", "ابدأ", "ابدا", "البداية"];
 export const CANCEL_WORDS = ["cancel", "stop", "إلغاء", "الغاء", "توقف"];
+/** Typed words that start "delete my data" (they get a confirm button first). */
+export const DELETE_WORDS = ["delete", "delete my data", "delete my listings", "حذف", "احذف", "احذف بياناتي", "احذف إعلاناتي", "احذف اعلاناتي"];
 
 /** Title + description used when the seller doesn't write extra info. */
 export function defaultTitle(category: Pair, town: Pair, kind: ListingKind): Pair {

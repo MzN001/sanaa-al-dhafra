@@ -35,6 +35,7 @@ const COLS: Col[] = [
     links: [
       { href: "/#how", label: "nav.howItWorks" },
       { href: navTarget("/impact"), label: "nav.impact" },
+      { href: "/privacy/", label: "footer.privacy" },
     ],
   },
 ];

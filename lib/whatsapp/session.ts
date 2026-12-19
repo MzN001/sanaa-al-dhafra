@@ -25,6 +25,7 @@ export type Step =
   | "extra"
   | "photo"
   | "preview"
+  | "deleteConfirm"
   | "done";
 
 export type Session = {
