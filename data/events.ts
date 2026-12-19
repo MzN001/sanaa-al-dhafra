@@ -39,6 +39,12 @@ export type RegionEvent = {
    * paved paths for any of these events, so those stay unset.
    */
   access?: { wheelchair?: boolean; pavedPath?: boolean; kidFriendly?: boolean; note: Bilingual };
+  /**
+   * What sources do say that matters to wheelchair users, when the event itself
+   * is not stated to be accessible (ground surface, free entry, nearby municipal
+   * facilities). Shown under "Wheelchair access"; it does not set access.wheelchair.
+   */
+  wheelchairNote?: { text: Bilingual; source: { url: string; name: string } };
   /** Usual time of year. */
   season: Bilingual;
   /** An edition with exact dates stated by a source (YYYY-MM-DD). */
@@ -65,6 +71,7 @@ export const EVENTS_CHECKED_ON = "2026-12-19";
 export const EVENTS: RegionEvent[] = [
   {
     id: "liwa-international-festival",
+    wheelchairNote: { text: { en: "Not stated by the organisers. A news guide says visitors may spend much of their time walking on sandy, uneven ground. People of Determination enter Liwa Village free.", ar: "غير مذكور من المنظمين. يذكر دليل إخباري أن الزوار قد يمشون كثيرًا على أرض رملية غير مستوية. دخول أصحاب الهمم إلى قرية ليوا مجاني." }, source: { url: "https://thenationalnews.com/lifestyle/things-to-do/2026/12/14/liwa-festival-2027-ultimate-guide-to-tickets-things-to-do-and-how-to-get-there", name: "The National, 14 Dec 2026" } },
     access: { kidFriendly: true, note: { en: "The festival describes its programme as family-friendly, and Liwa Walk has a children's playground.", ar: "يصف المهرجان برنامجه بأنه مناسب للعائلات، وفي ممشى ليوا ملعب للأطفال." } },
     map: "Tal Moreeb, Liwa, Abu Dhabi",
     kind: "family",
@@ -122,6 +129,7 @@ export const EVENTS: RegionEvent[] = [
   },
   {
     id: "motn-al-dhafra",
+    wheelchairNote: { text: { en: "Not stated for this event. The municipality says a path for People of Determination was built on Al Mirfa city beach to reach the shore (2023); we could not confirm it is at this site.", ar: "غير مذكور لهذه الفعالية. تذكر البلدية أنه أُنشئ ممر لأصحاب الهمم على شاطئ مدينة المرفأ للوصول إلى الشاطئ (2023)؛ ولم نتمكن من تأكيد أنه في هذا الموقع." }, source: { url: "https://www.mediaoffice.abudhabi/ar/community/al-dhafra-region-municipality-empowering-people-of-determination-and-enhancing-social-integration/", name: "Abu Dhabi Media Office" } },
     access: { kidFriendly: true, note: { en: "Billed as family entertainment, with rides.", ar: "يُقدَّم كترفيه عائلي ويضم ألعابًا." } },
     map: "Al Mugheirah Bay, Al Mirfa, Abu Dhabi",
     kind: "family",
@@ -242,6 +250,7 @@ export const EVENTS: RegionEvent[] = [
   },
   {
     id: "al-dhafra-maritime-festival",
+    wheelchairNote: { text: { en: "Not stated for this event. The municipality says a path for People of Determination was built on Al Mirfa city beach to reach the shore (2023); we could not confirm it is at this site.", ar: "غير مذكور لهذه الفعالية. تذكر البلدية أنه أُنشئ ممر لأصحاب الهمم على شاطئ مدينة المرفأ للوصول إلى الشاطئ (2023)؛ ولم نتمكن من تأكيد أنه في هذا الموقع." }, source: { url: "https://www.mediaoffice.abudhabi/ar/community/al-dhafra-region-municipality-empowering-people-of-determination-and-enhancing-social-integration/", name: "Abu Dhabi Media Office" } },
     access: { kidFriendly: true, note: { en: "Has a Children's Village.", ar: "يضم قرية للأطفال." } },
     map: "Al Mugheirah Beach, Al Mirfa, Abu Dhabi",
     kind: "marine",

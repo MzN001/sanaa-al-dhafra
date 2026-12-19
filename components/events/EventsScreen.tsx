@@ -44,8 +44,11 @@ const STR = {
     accessOn: "Access filter on",
     accessOff: "Turn off",
     kid: "Kid-friendly",
+    wheelchair: "Wheelchair access",
+    wheelchairYes: "Stated as accessible",
+    wheelchairUnknown: "Not stated by the organisers. Ask them before you go.",
     accessEmptyTitle: "No event matches these access needs",
-    accessEmptyBody: "No organiser page says its event is wheelchair accessible or has paved paths, so we do not mark any. Kid-friendly events are marked where the organisers say so. Try the Kid-friendly filter on its own, or turn the filter off to see every event.",
+    accessEmptyBody: "We looked for it: no organiser page says its event is wheelchair accessible or has paved paths, so we do not mark any. Kid-friendly events are marked where the organisers say so. Try the Kid-friendly filter on its own, or turn the filter off to see every event.",
     onlyKid: "Show kid-friendly events",
     showAll: "Show all events",
     count1: "1 event",
@@ -82,6 +85,9 @@ const STR = {
     accessOn: "تصفية الوصول مفعّلة",
     accessOff: "أوقفها",
     kid: "مناسب للأطفال",
+    wheelchair: "الوصول بالكرسي المتحرك",
+    wheelchairYes: "مذكور أنه مهيأ",
+    wheelchairUnknown: "غير مذكور من المنظمين. اسألهم قبل الذهاب.",
     accessEmptyTitle: "لا توجد فعالية تطابق احتياجات الوصول هذه",
     accessEmptyBody: "لا تذكر أي صفحة للمنظمين أن فعاليتها مهيأة للكراسي المتحركة أو فيها ممرات مرصوفة، لذلك لا نضع هذه العلامة على أي فعالية. نضع علامة «مناسب للأطفال» حيث يذكر المنظمون ذلك. جرّب تصفية «مناسب للأطفال» وحدها، أو أوقف التصفية لرؤية كل الفعاليات.",
     onlyKid: "اعرض الفعاليات المناسبة للأطفال",
@@ -288,6 +294,17 @@ function EventCard({ e, phase, s }: { e: RegionEvent; phase: Phase; s: S }) {
             {l(e.access.note)}
           </Fact>
         )}
+        <Fact icon={Accessibility} label={s.wheelchair}>
+          {e.access?.wheelchair ? s.wheelchairYes : e.wheelchairNote ? l(e.wheelchairNote.text) : s.wheelchairUnknown}
+          {e.wheelchairNote && (
+            <>
+              {" "}
+              <a href={e.wheelchairNote.source.url} target="_blank" rel="noopener noreferrer" className="link text-[0.8125rem] text-ink-muted">
+                {e.wheelchairNote.source.name}
+              </a>
+            </>
+          )}
+        </Fact>
       </dl>
 
       <section aria-label={s.price} className="mt-4 rounded-card border border-line bg-cream-deep/50 p-4">
