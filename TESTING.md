@@ -192,8 +192,3 @@ repository's history.
   **Changed:** on phones they now only touch its corners.
 - **Accessibility tab on a phone.** Screenshots showed the new tab covering
   card text. **Changed:** it is a slim handle on phones.
-
-### Still to record
-
-Next time, note for each tester the device, how long the listing took, where
-they hesitated, and a sentence in their own words.
