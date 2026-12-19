@@ -24,11 +24,11 @@ import { usePrefs } from "@/lib/prefs";
  * Top navbar — `sticky top-0`, height var(--bar-h) (64px phones / 72px ≥1024px),
  * directly under the (non-sticky) Comfort Bar.
  *   start — brand lockup (mark + SANAA AL DHAFRA / صناعة الظفرة) → "/"
- *   links — ≥1100px: How It Works · Explore Routes · Marketplace · Voice
+ *   links — ≥1280px: How It Works · Explore Routes · Marketplace · Events · Voice
  *           Listing · Pro Seller Hub, sliding burnt-orange underline on the active one
  *           (items marked menuOnly, e.g. /plan, appear only in the menu sheet)
- *   end   — AR/EN · Plan Your Trip → /plan/ (primary) · Become a Seller (outline, ≥1320px)
- *           · Ask Sanaa · dark mode · menu (<1100px)
+ *   end   — AR/EN · Plan Your Trip → /plan/ (primary) · Become a Seller (outline, ≥1480px)
+ *           · Ask Sanaa · dark mode · menu (<1280px)
  * Cream bar; a hairline + slight translucency appear once it is stuck.
  */
 export function TopBar() {
@@ -71,7 +71,7 @@ export function TopBar() {
         stuck ? "border-line bg-sand/92 backdrop-blur-md" : "border-transparent bg-sand",
       )}
     >
-      <div className="mx-auto flex h-full w-full max-w-[1440px] items-center gap-3 px-3 sm:px-6 min-[1100px]:gap-5 lg:px-8">
+      <div className="mx-auto flex h-full w-full max-w-[1440px] items-center gap-3 px-3 sm:px-6 min-[1280px]:gap-5 lg:px-8">
         {/* Brand */}
         <Link href="/" onClick={() => window.dispatchEvent(new Event("sanaa:welcome"))} aria-label={t("common.appName")} className="group/brand flex min-h-11 shrink-0 items-center gap-2.5 rounded-lg pe-1 text-ink">
           <SanaaMark size={34} className="transition-transform duration-300 group-hover/brand:scale-[1.04]" />
@@ -85,8 +85,8 @@ export function TopBar() {
           </span>
         </Link>
 
-        {/* Links (≥1100px) */}
-        <nav aria-label={t("nav.mainNav")} className="mx-auto hidden min-[1100px]:block">
+        {/* Links (≥1280px) */}
+        <nav aria-label={t("nav.mainNav")} className="mx-auto hidden min-[1280px]:block">
           <ul className="flex items-center">
             {NAV_ITEMS.filter((item) => !item.menuOnly).map((item) => {
               const active = isActive(pathname, item.href);
@@ -96,7 +96,7 @@ export function TopBar() {
                     href={navTarget(item.href)}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "group/nav relative inline-flex min-h-11 items-center px-2.5 text-[0.875rem] font-medium whitespace-nowrap transition-colors duration-200 xl:px-3 xl:text-[0.9375rem]",
+                      "group/nav relative inline-flex min-h-11 items-center px-2.5 text-[0.875rem] font-medium whitespace-nowrap transition-colors duration-200",
                       active ? "text-ink" : "text-ink-muted hover:text-ink",
                     )}
                   >
@@ -104,11 +104,11 @@ export function TopBar() {
                     {!active && (
                       <span
                         aria-hidden
-                        className="absolute inset-x-2.5 bottom-1.5 h-0.5 origin-[var(--o,left)] scale-x-0 bg-accent transition-transform duration-300 ease-out group-hover/nav:scale-x-100 rtl:[--o:right] xl:inset-x-3"
+                        className="absolute inset-x-2.5 bottom-1.5 h-0.5 origin-[var(--o,left)] scale-x-0 bg-accent transition-transform duration-300 ease-out group-hover/nav:scale-x-100 rtl:[--o:right]"
                       />
                     )}
                     {active && (
-                      <motion.span layoutId="navbar-active" transition={SPRING} aria-hidden className="absolute inset-x-2.5 bottom-1.5 h-0.5 bg-accent xl:inset-x-3" />
+                      <motion.span layoutId="navbar-active" transition={SPRING} aria-hidden className="absolute inset-x-2.5 bottom-1.5 h-0.5 bg-accent" />
                     )}
                   </Link>
                 </li>
@@ -118,7 +118,7 @@ export function TopBar() {
         </nav>
 
         {/* Actions */}
-        <div className="ms-auto flex items-center gap-1 min-[1100px]:ms-0">
+        <div className="ms-auto flex items-center gap-1 min-[1280px]:ms-0">
           <button
             type="button"
             onClick={toggleLocale}
@@ -136,12 +136,12 @@ export function TopBar() {
             </span>
           </button>
           {/* Wrappers carry the breakpoint: Button's own inline-flex would beat `hidden`. */}
-          <span className="hidden min-[1100px]:inline-flex">
+          <span className="hidden min-[1280px]:inline-flex">
             <Button href={NAV_CTA.planTrip.href} variant="primary" className="!min-h-11 !px-4 !text-[0.875rem] whitespace-nowrap">
               {t(NAV_CTA.planTrip.label)}
             </Button>
           </span>
-          <span className="hide-when-large hidden min-[1320px]:inline-flex">
+          <span className="hide-when-large hidden min-[1480px]:inline-flex">
             <Button href={NAV_CTA.becomeSeller.href} variant="secondary" className="!min-h-11 !px-4 !text-[0.875rem] whitespace-nowrap">
               {t(NAV_CTA.becomeSeller.label)}
             </Button>
@@ -159,7 +159,7 @@ export function TopBar() {
             onClick={() => setMenuOpen(true)}
             aria-expanded={menuOpen}
             aria-haspopup="dialog"
-            className="min-[1100px]:hidden"
+            className="min-[1280px]:hidden"
           >
             <AnimatedIcon icon={Menu} aria-hidden className="size-5" strokeWidth={1.8} />
           </IconButton>

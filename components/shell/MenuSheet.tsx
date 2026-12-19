@@ -19,7 +19,7 @@ const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1
 const noop = () => () => {};
 
 /**
- * Navigation below 1100px: a full-height panel from the inline-end edge with
+ * Navigation below 1280px: a full-height panel from the inline-end edge with
  * the five primary links as large text, Passport + Impact as smaller links,
  * and the two CTAs (Plan Your Trip / Become a Seller). Modal: focus trapped,
  * Esc / scrim closes, focus returns to the menu button, body scroll locked.
@@ -76,7 +76,7 @@ export function MenuSheet({ open, onClose, readyStamps }: { open: boolean; onClo
   return createPortal(
     <AnimatePresence>
       {open && (
-        <div className="fixed inset-0 z-[60] min-[1100px]:hidden">
+        <div className="fixed inset-0 z-[60] min-[1280px]:hidden">
           <motion.div aria-hidden className="absolute inset-0 bg-scrim" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
           <motion.div
             ref={panel}

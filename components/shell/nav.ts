@@ -1,4 +1,4 @@
-import { Compass, HeartHandshake, Map as MapIcon, Mic, Route, Stamp, Store, Workflow } from "lucide-react";
+import { CalendarDays, Compass, HeartHandshake, Map as MapIcon, Mic, Route, Stamp, Store, Workflow } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { TKey } from "@/lib/i18n";
 
@@ -10,6 +10,7 @@ import type { TKey } from "@/lib/i18n";
  *   /plan          PlanScreen (trip planner, components/landing)
  *   /explore       ExploreScreen (map + routes)
  *   /marketplace   MarketplaceScreen (components/marketplace)
+ *   /events        EventsScreen (festivals and public events, data/events.ts)
  *   /voice-sell    VoiceSellScreen (components/voice)
  *   /seller-hub    SellerHubScreen (components/seller)
  *   /passport      PassportScreen
@@ -17,22 +18,23 @@ import type { TKey } from "@/lib/i18n";
  *   /directory  →  redirect to /marketplace/
  *   /host       →  redirect to /voice-sell/
  */
-export type NavHref = "/#how" | "/plan" | "/explore" | "/marketplace" | "/voice-sell" | "/seller-hub" | "/passport" | "/impact";
+export type NavHref = "/#how" | "/plan" | "/explore" | "/marketplace" | "/events" | "/voice-sell" | "/seller-hub" | "/passport" | "/impact";
 
 export type NavItem = {
   href: NavHref;
   label: TKey;
   icon: LucideIcon;
-  /** Only in the menu sheet (<1100px); the desktop bar already shows it as a CTA button. */
+  /** Only in the menu sheet (<1280px); the desktop bar already shows it as a CTA button. */
   menuOnly?: boolean;
 };
 
-/** Primary links in the top navbar (≥1100px) and at the top of the menu sheet. */
+/** Primary links in the top navbar (≥1280px) and at the top of the menu sheet. */
 export const NAV_ITEMS: NavItem[] = [
   { href: "/#how", label: "nav.howItWorks", icon: Workflow },
   { href: "/plan", label: "nav.planTrip", icon: Compass, menuOnly: true },
   { href: "/explore", label: "nav.exploreRoutes", icon: Route },
   { href: "/marketplace", label: "nav.marketplace", icon: Store },
+  { href: "/events", label: "nav.events", icon: CalendarDays },
   { href: "/voice-sell", label: "nav.voiceListing", icon: Mic },
   { href: "/seller-hub", label: "nav.sellerHub", icon: MapIcon },
 ];

@@ -18,6 +18,7 @@ const COLS: Col[] = [
       { href: NAV_CTA.planTrip.href, label: "nav.planTrip" },
       { href: navTarget("/explore"), label: "nav.exploreRoutes" },
       { href: navTarget("/marketplace"), label: "nav.marketplace" },
+      { href: navTarget("/events"), label: "nav.events" },
       { href: navTarget("/passport"), label: "nav.passport" },
     ],
   },

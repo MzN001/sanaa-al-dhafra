@@ -1,0 +1,246 @@
+"use client";
+
+import { ArrowUpRight, Building2, CalendarDays, CalendarRange, Info, MapPin, Ticket } from "lucide-react";
+import { useMemo, useState } from "react";
+import { Segmented } from "@/components/checkout/fields";
+import { PageHeader } from "@/components/shell/PageHeader";
+import { Stagger, StaggerItem } from "@/components/shell/Stagger";
+import { SpeakButton } from "@/components/ui/SpeakButton";
+import { cn } from "@/lib/cn";
+import { useStrings, useT } from "@/lib/i18n";
+import { EVENT_KINDS, EVENTS, EVENTS_CHECKED_ON } from "@/data/events";
+import type { EventKind, RegionEvent } from "@/data/events";
+
+const STR = {
+  en: {
+    title: "Events & festivals",
+    subtitle: "Festivals and public events across Al Dhafra through the year, with the official page for each one so you can check dates and book.",
+    filterLabel: "Show",
+    all: "All",
+    when: "When",
+    where: "Where",
+    organiser: "Organised by",
+    entry: "Entry",
+    dates: "Dates",
+    onNow: "On now",
+    upcoming: "Coming up",
+    ended: "This edition has ended",
+    official: "Official page",
+    officialNew: "opens in a new tab",
+    noLink: "No official page found yet",
+    source: "Where this is stated",
+    note: "Dates change every year. Always confirm on the official page before you travel.",
+    checked: "Details last checked on {date}.",
+    empty: "No events in this group yet.",
+    count1: "1 event",
+    count: "{n} events",
+  },
+  ar: {
+    title: "الفعاليات والمهرجانات",
+    subtitle: "مهرجانات وفعاليات عامة في أنحاء الظفرة على مدار السنة، مع الصفحة الرسمية لكل فعالية للتأكد من المواعيد والحجز.",
+    filterLabel: "اعرض",
+    all: "الكل",
+    when: "متى",
+    where: "أين",
+    organiser: "الجهة المنظمة",
+    entry: "الدخول",
+    dates: "التواريخ",
+    onNow: "قائمة الآن",
+    upcoming: "قريبًا",
+    ended: "انتهت هذه الدورة",
+    official: "الصفحة الرسمية",
+    officialNew: "تفتح في تبويب جديد",
+    noLink: "لم نجد صفحة رسمية بعد",
+    source: "مصدر هذه المعلومة",
+    note: "تتغير المواعيد كل سنة. تأكد دائمًا من الصفحة الرسمية قبل السفر.",
+    checked: "آخر تحقق من التفاصيل في {date}.",
+    empty: "لا توجد فعاليات في هذه المجموعة بعد.",
+    count1: "فعالية واحدة",
+    count: "{n} فعاليات",
+  },
+};
+type S = (typeof STR)["en"];
+
+type Phase = "now" | "upcoming" | "ended" | null;
+
+/** Where today falls against an edition with confirmed dates (compared as YYYY-MM-DD). */
+function phaseOf(e: RegionEvent, today: string): Phase {
+  if (!e.edition) return null;
+  if (today < e.edition.start) return "upcoming";
+  if (today > e.edition.end) return "ended";
+  return "now";
+}
+
+const ORDER: Record<string, number> = { now: 0, upcoming: 1, none: 2, ended: 3 };
+
+/**
+ * /events — festivals and public events in Al Dhafra, each with its official
+ * page. Every fact shown comes from data/events.ts, where each entry names the
+ * page it was read on; anything a source does not state is left out.
+ */
+export function EventsScreen() {
+  const s = useStrings(STR);
+  const { l, fmtDate, fmtNumber } = useT();
+  const [kind, setKind] = useState<EventKind | "all">("all");
+  const today = useMemo(() => new Date().toISOString().slice(0, 10), []);
+
+  const kinds = EVENT_KINDS.filter((k) => EVENTS.some((e) => e.kind === k.id));
+  const shown = useMemo(
+    () =>
+      EVENTS.filter((e) => kind === "all" || e.kind === kind)
+        .map((e) => ({ e, phase: phaseOf(e, today) }))
+        // On now, then coming up (soonest first), then undated, then ended (most recent first).
+        .sort((a, b) => {
+          const byPhase = ORDER[a.phase ?? "none"] - ORDER[b.phase ?? "none"];
+          if (byPhase) return byPhase;
+          const x = a.e.edition?.start ?? "";
+          const y = b.e.edition?.start ?? "";
+          return a.phase === "ended" ? y.localeCompare(x) : x.localeCompare(y);
+        }),
+    [kind, today],
+  );
+
+  return (
+    <>
+      <PageHeader title={s.title} subtitle={s.subtitle} />
+
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Segmented<EventKind | "all">
+          value={kind}
+          onChange={setKind}
+          label={s.filterLabel}
+          layoutId="events-kind"
+          className="max-w-full overflow-x-auto"
+          options={[{ id: "all", label: s.all }, ...kinds.map((k) => ({ id: k.id, label: l(k.label) }))]}
+        />
+        <p className="tabular text-[0.875rem] text-ink-muted">{shown.length === 1 ? s.count1 : s.count.replace("{n}", fmtNumber(shown.length))}</p>
+      </div>
+
+      <p className="mt-4 flex items-start gap-2 rounded-card border border-line bg-card px-4 py-3 text-[0.9375rem] text-ink-muted">
+        <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-accent-ink" />
+        <span>
+          {s.note} {s.checked.replace("{date}", fmtDate(`${EVENTS_CHECKED_ON}T12:00:00Z`, { day: "numeric", month: "long", year: "numeric" }))}
+        </span>
+      </p>
+
+      {shown.length === 0 ? (
+        <p className="mt-6 rounded-card border border-dashed border-line-strong bg-card px-6 py-12 text-center text-ink-muted">{s.empty}</p>
+      ) : (
+        <Stagger as="ul" className="mt-6 grid gap-5 lg:grid-cols-2" stagger={0.05}>
+          {shown.map(({ e, phase }) => (
+            <StaggerItem as="li" key={e.id} className="min-w-0">
+              <EventCard e={e} phase={phase} s={s} />
+            </StaggerItem>
+          ))}
+        </Stagger>
+      )}
+    </>
+  );
+}
+
+function EventCard({ e, phase, s }: { e: RegionEvent; phase: Phase; s: S }) {
+  const { l, locale, fmtDate } = useT();
+  const kind = EVENT_KINDS.find((k) => k.id === e.kind)!;
+  const other = locale === "ar" ? e.name.en : e.name.ar;
+  const day = (d: string) => fmtDate(`${d}T12:00:00Z`, { day: "numeric", month: "short", year: "numeric" });
+  const speech = `${l(e.name)}. ${l(e.about)} ${s.when}: ${l(e.season)}. ${s.where}: ${l(e.place)}.`;
+
+  return (
+    <article className="flex h-full flex-col rounded-card border border-line bg-card p-5 shadow-card sm:p-6">
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="inline-flex h-7 items-center rounded-full border border-line-strong px-2.5 text-[0.75rem] font-semibold tracking-[0.06em] text-ink uppercase">{l(kind.label)}</span>
+        {phase && (
+          <span
+            className={cn(
+              "inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 text-[0.75rem] font-semibold tracking-[0.04em] uppercase",
+              phase === "now" ? "bg-[var(--brand)] text-[var(--on-brand)]" : phase === "upcoming" ? "bg-accent text-on-accent" : "border border-line text-ink-muted",
+            )}
+          >
+            {phase === "now" && <span aria-hidden className="size-1.5 rounded-full bg-current" />}
+            {phase === "now" ? s.onNow : phase === "upcoming" ? s.upcoming : s.ended}
+          </span>
+        )}
+        <span className="ms-auto">
+          <SpeakButton text={speech} size="icon" />
+        </span>
+      </div>
+
+      <h2 className="mt-3 font-display text-[1.375rem] leading-tight font-semibold text-ink">{l(e.name)}</h2>
+      {other && other !== l(e.name) && (
+        <p lang={locale === "ar" ? "en" : "ar"} dir={locale === "ar" ? "ltr" : "rtl"} className="mt-1 text-start text-[0.9375rem] text-ink-muted">
+          {other}
+        </p>
+      )}
+
+      <p className="mt-3 leading-relaxed text-ink">{l(e.about)}</p>
+
+      {e.highlights.length > 0 && (
+        <ul className="mt-3 flex flex-wrap gap-1.5">
+          {e.highlights.map((h) => (
+            <li key={h.en} className="rounded-full bg-cream-deep px-2.5 py-1 text-[0.8125rem] text-ink">
+              {l(h)}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <dl className="mt-4 grid gap-x-5 gap-y-3 border-t border-line pt-4 sm:grid-cols-2">
+        <Fact icon={CalendarRange} label={s.when}>
+          {l(e.season)}
+        </Fact>
+        <Fact icon={MapPin} label={s.where}>
+          {l(e.place)}
+        </Fact>
+        {e.edition && (
+          <Fact icon={CalendarDays} label={`${s.dates} · ${l(e.edition.label)}`}>
+            <span className="tabular">
+              {day(e.edition.start)} – {day(e.edition.end)}
+            </span>
+          </Fact>
+        )}
+        {e.organiser && (
+          <Fact icon={Building2} label={s.organiser}>
+            {l(e.organiser)}
+          </Fact>
+        )}
+        {e.entry && (
+          <Fact icon={Ticket} label={s.entry}>
+            {l(e.entry)}
+          </Fact>
+        )}
+      </dl>
+
+      <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-5">
+        {e.link ? (
+          <a
+            href={e.link.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--brand)] px-5 text-[0.9375rem] font-medium text-[var(--on-brand)] transition-colors hover:bg-[var(--brand-hover)]"
+          >
+            {e.link.label ? l(e.link.label) : s.official}
+            <ArrowUpRight aria-hidden className="size-4 rtl:-scale-x-100" />
+            <span className="sr-only">({s.officialNew})</span>
+          </a>
+        ) : (
+          <span className="text-[0.875rem] text-ink-subtle">{s.noLink}</span>
+        )}
+        <a href={e.source.url} target="_blank" rel="noopener noreferrer" className="link inline-flex min-h-11 items-center text-[0.8125rem] text-ink-muted">
+          {s.source}: {e.source.name}
+        </a>
+      </div>
+    </article>
+  );
+}
+
+function Fact({ icon: Icon, label, children }: { icon: typeof MapPin; label: string; children: React.ReactNode }) {
+  return (
+    <div className="flex items-start gap-2.5">
+      <Icon aria-hidden className="mt-0.5 size-4 shrink-0 text-accent-ink" />
+      <div className="min-w-0">
+        <dt className="text-[0.75rem] font-semibold tracking-[0.05em] text-ink-muted uppercase">{label}</dt>
+        <dd className="mt-0.5 text-[0.9375rem] leading-snug text-ink [overflow-wrap:anywhere]">{children}</dd>
+      </div>
+    </div>
+  );
+}
