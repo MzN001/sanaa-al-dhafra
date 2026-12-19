@@ -124,8 +124,8 @@ The "Easy access & family" switch narrows the marketplace, the map and the event
 
 ## Feasibility: could this run for real?
 
-Short answer: yes, and cheaply. It already runs on the public internet, for
-nothing, and the parts that would cost money at real scale are small and known.
+Short answer: yes. It already runs on the public internet, it is free for
+everyone who uses it, and it costs very little to keep running.
 
 ### Who runs it
 
@@ -148,28 +148,31 @@ claiming one.
 
 ### What it costs
 
-**Today: almost nothing.** Every service the live site uses is on a free plan, except the AI listing writer, which is paid per use.
+**For the people who use it: nothing.**
 
-| Part | What it is for | Cost today | At real scale |
-| --- | --- | --- | --- |
-| Hosting (Vercel) | Serves the site and its API | Free plan | The free plan is for non-commercial use, so a real launch needs the paid plan: USD 20 a month at Vercel's listed price (checked 19 December 2026) |
-| Database (Upstash Redis) | Keeps listings, photos and chat progress | Free plan | Pay for what is used once the free allowance is passed |
-| WhatsApp bot (Meta Cloud API) | The listing chat | Free test number | A real business number. Replies inside a chat that the seller started are free on Meta's platform, and this bot only ever replies |
-| Read-aloud voice (ElevenLabs) | Natural Arabic and English voice | Free plan | Optional. Without it the site reads aloud with the phone's own voice, at no cost |
-| Listing writer and Ask Sanaa (Claude) | Turns a spoken sentence into a polished bilingual listing, and answers visitors' questions | Paid per use, on the team's own key | A small charge per listing or question. If the key is missing or the model fails, the site falls back to its own built-in writer, at no cost |
+| Who | What they pay | What they need |
+| --- | --- | --- |
+| A seller listing honey, food, a craft or a tour | Nothing. No listing fee, no commission on sales, no subscription, no account to create. | A phone with a browser or WhatsApp. No app to install. |
+| A buyer | Only the seller's own price, paid to the seller directly. The site adds nothing on top and never handles the money. | A phone to call or message the seller. |
+| A visitor planning a trip | Nothing to browse the marketplace, the map and the events, or to plan a route. No sign-up. | Nothing. |
 
-Two honest notes on that table:
+Why that matters here: the sellers this is built for are small. A family farm
+selling honey at AED 20 a box cannot give up a share of each sale to a
+platform, and will not fill in a card form to try something new. So the site
+takes no cut and asks for no card. The buyer and the seller deal with each
+other on WhatsApp or by phone, the way they already do.
 
-- **The AI is the only part that costs money today.** It is switched on in the
-  live site: a spoken or typed sentence is written into a listing by the AI
-  model, and Ask Sanaa answers with it. We have not yet measured the cost per
-  listing, and the site keeps working on its built-in writer if the AI is off.
-- **Everything else needs no card on file today**, which is why a small team
-  could build and test all of it.
+The only cost to a seller is a minute of their time: one spoken sentence on the
+site, or a few taps in the WhatsApp chat.
 
-What sellers and visitors pay: **nothing.** There is no commission, no listing
-fee and no account. A buyer contacts the seller directly on WhatsApp or by
-phone, and the money goes from one to the other.
+**To keep it running: very little.** Hosting, the database, the WhatsApp bot
+and the read-aloud voice are all on free plans today. The one paid part is the
+AI model that writes listings and answers questions, charged per use on the
+team's own key; if it is off, the site's built-in writer takes over at no
+cost. A public launch would add a paid hosting plan (USD 20 a month at Vercel's
+listed price, checked 19 December 2026) and a real WhatsApp business number,
+on which replies inside a chat the seller started are free. We have not yet
+measured the AI cost per listing.
 
 ### Who benefits
 
