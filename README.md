@@ -9,8 +9,8 @@
 
 <p align="center">
   <b>The local marketplace, events guide and trip planner of Al Dhafra, Abu Dhabi.</b><br>
-  Farms, home kitchens, craft makers and hosts list what they sell by speaking or typing,<br>
-  in Arabic or English, and Sanaa writes the listing in both languages.
+  Farms, home kitchens, craft makers and hosts list what they sell by speaking, by typing<br>
+  or by chatting on WhatsApp, in Arabic or English, and the listing appears in both languages.
 </p>
 
 <p align="center">
@@ -53,7 +53,7 @@ WhatsApp. No forms, no app to download, no middleman taking a cut.
 | | Who | What they get |
 | --- | --- | --- |
 | 🍯 | **Farmers and producers** (honey, dates, camel milk) | A shop window without building a shop. Speak once, be found in two languages. |
-| 🧵 | **Home kitchens and craft makers** (sadu, talli, bakhoor, luqaimat) | A way to sell from home, including for sellers who are more comfortable speaking than typing. |
+| 🧵 | **Home kitchens and craft makers** (sadu, talli, bakhoor, luqaimat) | A way to sell from home, including for sellers who are more comfortable speaking than typing, or who would rather do it all in a WhatsApp chat. |
 | ⛺ | **Hosts** (desert camps, farm visits, majlis dining, guides) | Bookings from visitors who are already planning a route past their door. |
 | 🚙 | **Visitors and road-trippers** | Real local places instead of the same five hotels, and a route built around their car, their time and their interests. |
 | 👨‍👩‍👧 | **Families, elders and People of Determination** | Large text, sunlight contrast, read-aloud and an accessibility filter one tap away on every screen, plus an events guide that says what is known about access before they travel. |
@@ -61,16 +61,29 @@ WhatsApp. No forms, no app to download, no middleman taking a cut.
 
 ## Tested by real people
 
-Two real people outside the team used the listing flow themselves, one in
-Arabic and one in English, and their listings are live in the marketplace
-today: honey and dates from Madinat Zayed, and tourism services in Liwa.
+Two real people outside the team, Abdullah and Abdul Rehman, tested the site
+themselves, in two rounds.
+
+**Round 1: making a listing.** Abdullah listed honey and dates from Madinat
+Zayed in Arabic. Abdul Rehman listed tourism services in Liwa in English.
+Their listings are live in the marketplace today.
 
 <p align="center">
   <img src="docs/tester-listings-dec19.jpg" alt="Marketplace showing the listings made by the two testers" width="100%">
 </p>
 
-What we learned from them, and what we are changing because of it, is written
-up in [TESTING.md](TESTING.md).
+**Round 2: planning a trip.** Each planned a route on the site and sent it to
+himself on WhatsApp. Both plans arrived with a named route, the distance, the
+driving time and a link to every stop.
+
+**What we learned and changed:**
+
+- A "starting from" price did not fit one fixed figure, so listings now show a price range.
+- Their listings vanished from the demo, so the site now stores listings in a database.
+- A seller's own listing showed up as a stop in both planned trips, which is the two sides of the site working together as intended.
+- A listing typed as a full sentence appears under that whole sentence in a shared trip. Not fixed yet.
+
+The full record is in [TESTING.md](TESTING.md).
 
 ## Accessibility: built for elders and People of Determination
 
@@ -118,6 +131,97 @@ with an icon and a word each, and the choices are remembered on the device.
 
 The "Easy access & family" switch narrows the marketplace, the map and the events list to entries whose own page, or Abu Dhabi's official tourism listing, states the feature. Each of those listings links to where it is stated. We never guess: where an organiser says nothing about wheelchair access, the site says exactly that and suggests asking before the trip.
 
+## Feasibility: could this run for real?
+
+Short answer: yes. It already runs on the public internet, it is free for
+everyone who uses it, and it costs very little to keep running.
+
+### Who runs it
+
+**Today:** the team that built it. The site, its database and the WhatsApp bot
+are all live, and nobody has to be online for a seller to publish a listing or
+for a visitor to find one.
+
+**To run it for real, it needs three small jobs, not a company:**
+
+| Job | What it involves | How much time |
+| --- | --- | --- |
+| Keeping listings honest | Reading new listings and removing ones that are fake, unsafe or not from Al Dhafra. Today anyone can publish with no review, which is the main thing to fix before a public launch. | A few minutes a day at the start |
+| Helping sellers get started | Showing a seller the microphone or the WhatsApp chat once. After the first listing they do it themselves. | Occasional, most at festivals and markets |
+| Keeping the events page current | Checking festival dates and prices against the official pages each season. | A few hours a season |
+
+The natural home for those jobs is a local body that already knows the
+sellers, such as a community association, a municipality office or a festival
+organiser. **We do not have an agreement with any of them yet**, and we are not
+claiming one.
+
+### How easy it is to use
+
+A marketplace only works if sellers can actually get onto it, so there are
+three ways in, and the easiest needs no website at all.
+
+- **On WhatsApp.** If the website feels like too much, a seller opens a
+  WhatsApp chat with the Sanaa bot instead. It asks one short question at a
+  time, in Arabic or English, and almost every answer is a tap on a button:
+  product or service, category, town, price range, name. A photo is optional.
+  The seller sees a preview, taps **Publish**, and the listing is on the site
+  with their own WhatsApp number on it.
+- **It runs itself.** The whole chat is automated. Nobody on our side reads the
+  messages, types the listing or presses a button to publish it, at any hour.
+  That is what makes it possible for a small team, or one person at a local
+  office, to serve many sellers.
+- **Sellers stay in control.** Sending **delete** removes everything their
+  number published, after one confirm tap. **menu** starts again and
+  **cancel** stops.
+- **On the website,** the same listing can be made by speaking one sentence or
+  by typing it, with large buttons, read-aloud and the accessibility bar.
+
+The limit today, stated plainly: the bot runs on Meta's free test number, so
+for now it works with selected phone numbers only (see "List on WhatsApp").
+
+### What it costs
+
+**For the people who use it: nothing.**
+
+| Who | What they pay | What they need |
+| --- | --- | --- |
+| A seller listing honey, food, a craft or a tour | Nothing. No listing fee, no commission on sales, no subscription, no account to create. | A phone with a browser or WhatsApp. No app to install. |
+| A buyer | Only the seller's own price, paid to the seller directly. The site adds nothing on top and never handles the money. | A phone to call or message the seller. |
+| A visitor planning a trip | Nothing to browse the marketplace, the map and the events, or to plan a route. No sign-up. | Nothing. |
+
+Why that matters here: the sellers this is built for are small. A family farm
+selling honey at AED 20 a box cannot give up a share of each sale to a
+platform, and will not fill in a card form to try something new. So the site
+takes no cut and asks for no card. The buyer and the seller deal with each
+other on WhatsApp or by phone, the way they already do.
+
+The only cost to a seller is a minute of their time: one spoken sentence on the
+site, or a few taps in the WhatsApp chat.
+
+**To keep it running: very little.** Hosting, the database, the WhatsApp bot
+and the read-aloud voice are all on free plans today. The one paid part is the
+AI model that writes listings and answers questions, charged per use on the
+team's own key; if it is off, the site's built-in writer takes over at no
+cost. A public launch would add a paid hosting plan (USD 20 a month at Vercel's
+listed price, checked 19 December 2026) and a real WhatsApp business number,
+on which replies inside a chat the seller started are free. We have not yet
+measured the AI cost per listing.
+
+### Who benefits
+
+| Who | What changes for them |
+| --- | --- |
+| Farmers, home kitchens and craft makers | They can be found online without a website, a shop page or typing in a second language. A sentence, spoken or sent on WhatsApp, is enough. |
+| Hosts and guides | Visitors planning a drive find them on the map and in the trip planner, and contact them directly. |
+| Visitors | Real local places and the region's festivals in one place, with a route that fits their car and their time. |
+| Elders, families and People of Determination | Large text, strong contrast, read-aloud and an access filter on every page, and events that say what is known about access before they travel. |
+| The region | Visitors who come for one festival see what else there is across the six towns, so spending spreads beyond one place and one season. |
+
+**What would stop it:** sellers not hearing about it, and listings going stale.
+Both are solved by the same thing, a local body that sellers already trust
+introducing it to them, which is why that partnership is the next step and not
+more features.
+
 ## Events and festivals
 
 Al Dhafra's year is full of festivals, and most visitors only hear about one of
@@ -140,6 +244,54 @@ Each event card shows:
 
 Every fact on the page was read on the source it links to, and anything we could not confirm is left out rather than guessed. Dates change every year, so the page shows when the details were last checked and tells visitors to confirm on the official page.
 
+## List on WhatsApp
+
+Many sellers in Al Dhafra already run their whole business from WhatsApp. So a
+seller can also make a listing without opening the website at all: they message
+the Sanaa number, tap a few buttons, and the listing is published on the site
+with their own WhatsApp number on it. Buyers then contact them directly from
+the listing.
+
+<p align="center">
+  <img src="docs/list-on-whatsapp.jpg" alt="The listing page with three ways to list: Speak, Type it instead, and List on WhatsApp" width="100%">
+</p>
+
+On the site's listing page, "List on WhatsApp" sits beside "Speak" and "Type it
+instead". It opens the chat with the Sanaa bot.
+
+> **Who can use it today:** we are a student team on a limited budget, so the bot runs on Meta's free test number. That number only works with a small set of selected phone numbers, which for now are the team's own. A message from any other number gets no reply. Everything else about the bot is real: it publishes real listings to the live site.
+
+The chat is in Arabic or English and takes eight short steps, almost all of
+them taps rather than typing:
+
+| Step | The bot asks | The seller |
+| --- | --- | --- |
+| Welcome | Language | taps العربية or English |
+| 1 | Product or service | taps one |
+| 2 | Category | taps a choice, or **Other** and types it |
+| 3 | Town | taps Liwa, Madinat Zayed or Ghayathi, or **Other area** and types it |
+| 4 | Price range | taps a range; the site shows, for example, "AED 50 – 100" |
+| 5 | Delivery (products) or car access (services) | taps one |
+| 6 | The name buyers see | keeps their WhatsApp name, or types another |
+| 7 | Extra details (optional) | sends one message, or skips |
+| 8 | Photos (optional, up to 3) | sends photos, or skips |
+| Preview | Shows the listing | taps **Publish**, **Start over** or **Cancel** |
+
+At any point the seller can send **menu** to start again, **cancel** to stop,
+or **delete** to remove every listing their number made, after a confirm tap.
+What is kept and how to delete it is explained on the site's
+[privacy page](https://sanaa-al-dhafra.vercel.app/privacy/).
+
+How it is built, and its limits today:
+
+- **No AI and no paid service.** The bot is a fixed set of questions and buttons on Meta's WhatsApp Cloud API. Replies to chats that sellers start are free.
+- **It only talks to sellers.** The bot never messages visitors and sends sellers no order notifications. Visitors reach a seller through the "Message on WhatsApp" button on the listing.
+- **Listings stay.** Listings, photos and chat progress are stored in Upstash Redis, so they no longer disappear from the live site.
+- **Selected numbers only, for now.** Because of a limited budget it runs on Meta's free test number, which works only with the few phone numbers registered with the app. Opening it to every seller needs a real business number approved by Meta.
+- **One tap from the site.** The "List on WhatsApp" button on the listing page opens the bot's chat with "hi" ready to send.
+
+Setup is in [docs/WHATSAPP.md](docs/WHATSAPP.md); where the work stands is in [docs/HANDOFF-WHATSAPP.md](docs/HANDOFF-WHATSAPP.md).
+
 ## Watch the video
 
 <p align="center">
@@ -150,10 +302,44 @@ Every fact on the page was read on the source it links to, and anything we could
   <a href="https://youtu.be/XjwqhVxkDAw"><b>▶ Watch Sanaa Al Dhafra on YouTube</b></a>
 </p>
 
+## What is new here, and what already exists
+
+We looked for what already does this before claiming it is new (searched 19
+December 2026). Parts of it exist. The whole of it, in one place and for this
+region, we did not find.
+
+| What exists | What it does well | What it leaves out for an Al Dhafra seller or visitor |
+| --- | --- | --- |
+| Classifieds and shopping apps (Dubizzle, Noon, Botim's farm sales) | Reach a very large audience | The seller types a listing into a form, manages an account, and competes with the whole country. Nothing connects a listing to a visitor's route. |
+| Instagram and WhatsApp Business catalogues | Free, and sellers already use them | Only people who already follow the seller or have their number ever see it. A visitor driving through cannot discover them. |
+| Platforms for home businesses elsewhere in the UAE (for example Sharjah's Intaj store, Nativ) | Give home sellers a shop window | Curated or run for another emirate. We found none for Al Dhafra, and none tied to visiting the place. |
+| Tourism sites and map apps (Visit Abu Dhabi, Google Maps) | Hotels, attractions and big events | Built around established businesses. A family farm or a home kitchen is not on them and cannot add itself in a sentence. |
+| Voice-made listings | A Dubai car-parts marketplace and a Lebanese property app let sellers describe an item by voice | Each is for one trade. Neither is for a home seller of honey, food or crafts, and neither is tied to a region's visitors. |
+
+**So the voice listing on its own is not our invention, and we do not claim it
+is.** What is new is what it is joined to:
+
+- **One place for both sides.** The same site is where a seller in Al Dhafra
+  lists and where a visitor plans the drive. A listing made by voice in the
+  morning is a stop on someone's route and a pin on the map the same day. On
+  the other platforms those are separate worlds.
+- **Three ways to list, built for people who do not fill in forms.** Speak one
+  sentence, type it, or tap through a WhatsApp chat. Whichever they choose, the
+  listing comes out in Arabic and English.
+- **Access is part of finding a place, not an afterthought.** A family can
+  switch on wheelchair access, a paved path or kid-friendly, and the
+  marketplace, the map and the events all narrow to what suits them. Each
+  marked place links to where that is stated.
+- **It is about one region.** Six towns, their sellers, their roads and their
+  twelve festivals, with what a normal car can and cannot reach. A national
+  app has no reason to go that deep on Al Dhafra.
+- **No cut and no card.** Sellers pay nothing and deal with buyers directly.
+
 ## Why it stands out
 
 - **Voice first, Arabic first.** The listing flow was designed for someone who has never filled in an online form. With Read aloud on, an Arabic voice talks them through every step.
 - **Open to everyone.** Elders, people with low vision, people who read little and families with a wheelchair or small children get the same site as everyone else, with the tools they need one tap away.
+- **Meets sellers where they are.** Three ways to list: speak, type, or chat on WhatsApp, the app most sellers already use every day.
 - **Bilingual by default.** Every listing exists in Arabic and English from the moment it is published, with a proper right-to-left layout rather than a translated afterthought.
 - **Honest by design.** Listed businesses are real, each with a link to its public source. WhatsApp buttons appear only where the business publishes a number. Illustrative photos are labelled as illustrative.
 - **Built for the phone in your hand.** Bottom tabs, a side menu and a big welcome popup make it feel like an app, with nothing to install.
@@ -161,8 +347,7 @@ Every fact on the page was read on the source it links to, and anything we could
 
 ## Where it's going
 
-- Listing by WhatsApp is built: sellers chat with the Sanaa number and the bot publishes their listing (setup in [docs/WHATSAPP.md](docs/WHATSAPP.md)).
-- Listings, photos and chats persist in Upstash Redis on the live site.
+- A real, Meta-approved business number for the WhatsApp bot, so any seller can use it, with the Sanaa name and logo on the chat.
 - More towns, more sellers, and seller-owned photos in place of illustrative ones.
 
 ## What it does
@@ -170,6 +355,7 @@ Every fact on the page was read on the source it links to, and anything we could
 | | |
 | --- | --- |
 | 🎙️ **List by voice or by typing** | A seller says or writes one sentence, in Arabic or English. Sanaa turns it into a listing in both languages, with the town and price filled in. |
+| 💬 **List on WhatsApp** | From the listing page or straight from WhatsApp, a seller chats with the Sanaa bot, taps through eight short steps in Arabic or English, and the listing is published with their own WhatsApp number. |
 | 🛍️ **Marketplace of real local businesses and sellers** | Listings from real community sellers, plus 25 real Al Dhafra businesses from public sources, each with its source link, a Call button, and WhatsApp only where the business publishes one. |
 | 🧭 **Trip planner** | Pick a vehicle, how much time you have and what you enjoy. Sanaa suggests a route between local places. |
 | 🎪 **Events and festivals** | Twelve Al Dhafra festivals and public events with dates, place, prices, a Google Maps link, the official page and what is known about access. |
@@ -191,7 +377,7 @@ Every fact on the page was read on the source it links to, and anything we could
 </p>
 
 <p align="center">
-  <img src="docs/phone-type-v2.jpg" alt="Phone: type a listing in Arabic or English" width="31%">
+  <img src="docs/phone-list-v3.jpg" alt="Phone listing page: Speak, Type it instead and List on WhatsApp" width="31%">
   &nbsp;
   <img src="docs/phone-market-v2.jpg" alt="Phone: a tester's listing in the marketplace, with the Real user badge and the bottom tab bar" width="31%">
   &nbsp;
@@ -205,9 +391,10 @@ Every fact on the page was read on the source it links to, and anything we could
 ## Good to know
 
 - Listed businesses are real and taken from public pages; their photos are illustrative, free-licence images and are labelled as such (credits in `public/photos/CREDITS.txt`).
-- The live demo has no permanent database, so listings created there can disappear.
-- Without an `ANTHROPIC_API_KEY` the AI features fall back to a simpler built-in writer.
-- User testing with two real people is recorded in [TESTING.md](TESTING.md); a project handoff is in [HANDOFF.md](HANDOFF.md).
+- Listings on the live site are stored in Upstash Redis and stay. Without Redis configured (for example when run locally) the store falls back to a file.
+- Because of a limited budget, the WhatsApp bot runs on Meta's free test number and currently works with selected phone numbers only (see "List on WhatsApp").
+- The live site has its AI key set, so listings and Ask Sanaa use the AI model. Without an `ANTHROPIC_API_KEY` (for example when run locally) the AI features fall back to a simpler built-in writer.
+- User testing with two real people is recorded in [TESTING.md](TESTING.md); a project handoff is in [HANDOFF.md](HANDOFF.md), and the WhatsApp bot's handoff is in [docs/HANDOFF-WHATSAPP.md](docs/HANDOFF-WHATSAPP.md).
 
 ---
 
@@ -246,6 +433,8 @@ deployed server build.
 | `/seller-hub` | `components/seller/SellerHubScreen` |
 | `/passport` | `components/passport/PassportScreen` |
 | `/impact` | `components/impact/ImpactScreen` |
+| `/privacy` | `components/privacy/PrivacyScreen` (privacy and data deletion) |
+| `/api/whatsapp/webhook/` | Meta webhook for the WhatsApp listing bot (`lib/whatsapp/*`); the address must end with `/` |
 | `/directory` | client redirect to `/marketplace/` |
 | `/host` | client redirect to `/voice-sell/` (`components/host/*` is parked) |
 
@@ -288,11 +477,12 @@ The opening animation is `components/shell/IntroReveal.tsx`. It plays once per s
 | `lib/store/directory-data.ts` | 25 real Al Dhafra businesses from public sources, each with its source link |
 | `lib/store/seed.ts` | Seeds the store: the real directory plus sample records (samples are hidden, see `lib/store/visibility.ts`) |
 | `lib/store/engine.ts` | Pure validators, mutations and `computeImpact`, shared by the server and local mode |
-| `lib/store/server.ts` | JSON-file store (`.data/store.json`) with atomic writes, a mutex and photo files |
+| `lib/store/server.ts` | The store: Upstash Redis when `KV_REST_API_URL` / `KV_REST_API_TOKEN` are set, otherwise a JSON file (`.data/store.json`) with atomic writes, a mutex and photo files |
+| `lib/store/redis.ts` | Small Upstash Redis client over its REST API |
 | `lib/store/client.tsx` | `StoreProvider` plus hooks |
 | `app/api/store/**` | REST, SSE and version endpoints |
 
-**The file store does not persist on serverless hosts.** Use a Node server with a persistent disk, or implement `StorageAdapter`.
+**The file store does not persist on serverless hosts.** On Vercel the store uses Upstash Redis, which does persist; without it, use a Node server with a persistent disk.
 
 **Hooks** (from `@/lib/store/client`):
 - `useStore`

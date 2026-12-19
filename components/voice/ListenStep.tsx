@@ -1,9 +1,10 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, Check, FastForward, Keyboard, Mic, MicOff, Play, RotateCcw, Square, Volume2, VolumeX } from "lucide-react";
+import { ArrowRight, Check, FastForward, Keyboard, Mic, MicOff, Play, RotateCcw, Square, Volume2, VolumeX, MessageCircle, ArrowUpRight } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { interpolate } from "@/lib/i18n";
+import { SANAA_BOT_URL } from "@/lib/links";
 import { DURATION, EASE_OUT } from "@/lib/motion";
 import { getRecognitionCtor, speakIn, useRecognitionSupport } from "./browser";
 import { cancelSpeech } from "@/lib/speech";
@@ -320,15 +321,34 @@ export function ListenStep({
             </BigButton>
           )}
 
-          {/* Two equal ways in: speak or type. Always visible, so the seller can switch at any time. */}
+          {/* Three ways in: speak, type, or chat with the WhatsApp bot. Always visible, so the
+              seller can switch at any time. Phones: speak and type side by side, WhatsApp full
+              width under them. From 640px: three equal tiles. */}
           {!listening && (
-            <div role="group" aria-label={`${s.inputSpeak} · ${s.typeInstead}`} className="grid w-full grid-cols-2 gap-3">
-              <Tile icon={Mic} selected={!typing} onClick={() => chooseInput("voice")} sub={s.inputSpeakSub} className="px-4">
-                {s.inputSpeak}
-              </Tile>
-              <Tile icon={Keyboard} selected={typing} onClick={() => chooseInput("type")} sub={s.typeInsteadSub} className="px-4">
-                {s.typeInstead}
-              </Tile>
+            <div className="flex w-full flex-col gap-2">
+              <div role="group" aria-label={`${s.inputSpeak} · ${s.typeInstead} · ${s.viaWhatsApp}`} className="grid w-full grid-cols-2 gap-3 sm:grid-cols-3">
+                <Tile icon={Mic} selected={!typing} onClick={() => chooseInput("voice")} sub={s.inputSpeakSub} className="px-4 sm:px-3.5">
+                  {s.inputSpeak}
+                </Tile>
+                <Tile icon={Keyboard} selected={typing} onClick={() => chooseInput("type")} sub={s.typeInsteadSub} className="px-4 sm:px-3.5">
+                  {s.typeInstead}
+                </Tile>
+                <a
+                  href={SANAA_BOT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${s.viaWhatsApp}: ${s.viaWhatsAppSub} (${s.opensWhatsApp})`}
+                  className="col-span-2 flex min-h-[4.5rem] items-center gap-3 rounded-2xl border-2 border-line-strong bg-card px-4 py-3 text-start text-ink transition-[background-color,border-color,color] duration-200 hover:border-accent focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] focus-visible:outline-solid sm:col-span-1 sm:px-3.5"
+                >
+                  <MessageCircle aria-hidden className="size-7 shrink-0 text-ink" strokeWidth={2} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[1.25rem] leading-tight font-medium">{s.viaWhatsApp}</span>
+                    <span className="mt-0.5 block text-[0.9375rem] text-ink-muted">{s.viaWhatsAppSub}</span>
+                  </span>
+                  <ArrowUpRight aria-hidden className="size-5 shrink-0 text-ink-muted rtl:-scale-x-100" />
+                </a>
+              </div>
+              <p className="text-center text-[0.875rem] text-ink-muted">{s.viaWhatsAppNote}</p>
             </div>
           )}
 

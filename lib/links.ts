@@ -71,3 +71,11 @@ export function isDemoContact(record: { sample?: boolean; whatsapp?: string }): 
   if (DEMO_WHATSAPP_NUMBER && !!record.whatsapp && isFictionalNumber(record.whatsapp)) return false;
   return DEMO_CONTACTS;
 }
+
+/**
+ * The Sanaa WhatsApp listing bot (docs/WHATSAPP.md). Meta's free test number:
+ * it answers only the phone numbers registered with the project.
+ */
+export const SANAA_BOT_WHATSAPP = "15556566400";
+/** Opens the bot chat with "hi" ready to send, which starts the listing questions. */
+export const SANAA_BOT_URL = `https://wa.me/${SANAA_BOT_WHATSAPP}?text=hi`;
