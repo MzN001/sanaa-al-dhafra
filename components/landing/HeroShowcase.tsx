@@ -103,7 +103,7 @@ export function HeroShowcase() {
           disablePictureInPicture
           className="absolute inset-0 size-full object-cover"
         >
-          <source src="/video/hero-camp.mp4" type="video/mp4" />
+          <source src="/video/hero-camp.mp4?v=2" type="video/mp4" />
         </video>
       </div>
 
