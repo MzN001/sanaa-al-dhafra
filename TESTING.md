@@ -13,8 +13,10 @@ Live link: https://sanaa-al-dhafra.vercel.app
 - Their photos are illustrative, not the businesses' own.
 - The map is a stylised drawing of the region; road distances and drive times
   are estimates from a simplified road network, not live navigation.
-- The trip planner on the live site runs on a built-in planner (no live AI
-  model is connected), choosing among the real businesses.
+- When the two sellers tested, the live site had no AI model connected, so
+  their listings were written by the built-in writer. Since 19 December 2026
+  the AI model is connected: the listing writer and Ask Sanaa use it. The trip
+  planner chooses among the real businesses.
 - The Impact page figures are simulated sample data.
 
 ## Tasks for each tester (about 10 minutes)

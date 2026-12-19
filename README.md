@@ -148,7 +148,7 @@ claiming one.
 
 ### What it costs
 
-**Today: nothing.** Every service the live site uses is on a free plan.
+**Today: almost nothing.** Every service the live site uses is on a free plan, except the AI listing writer, which is paid per use.
 
 | Part | What it is for | Cost today | At real scale |
 | --- | --- | --- | --- |
@@ -156,16 +156,16 @@ claiming one.
 | Database (Upstash Redis) | Keeps listings, photos and chat progress | Free plan | Pay for what is used once the free allowance is passed |
 | WhatsApp bot (Meta Cloud API) | The listing chat | Free test number | A real business number. Replies inside a chat that the seller started are free on Meta's platform, and this bot only ever replies |
 | Read-aloud voice (ElevenLabs) | Natural Arabic and English voice | Free plan | Optional. Without it the site reads aloud with the phone's own voice, at no cost |
-| Listing writer (Claude) | Turns a spoken sentence into a polished bilingual listing | **Not switched on in the live demo** | A small charge per listing, paid per use. Without it the site uses its own built-in writer, at no cost |
+| Listing writer and Ask Sanaa (Claude) | Turns a spoken sentence into a polished bilingual listing, and answers visitors' questions | Paid per use, on the team's own key | A small charge per listing or question. If the key is missing or the model fails, the site falls back to its own built-in writer, at no cost |
 
 Two honest notes on that table:
 
-- **The live demo runs without the AI model.** No AI key is set on the live
-  site, so listings there are written by the site's built-in writer and the
-  trip planner uses its built-in planner. The AI path is built and switches on
-  when a key is added. We have not yet measured the AI cost per listing.
-- **Nothing here needs a card on file today**, which is why a small team could
-  build and test all of it.
+- **The AI is the only part that costs money today.** It is switched on in the
+  live site: a spoken or typed sentence is written into a listing by the AI
+  model, and Ask Sanaa answers with it. We have not yet measured the cost per
+  listing, and the site keeps working on its built-in writer if the AI is off.
+- **Everything else needs no card on file today**, which is why a small team
+  could build and test all of it.
 
 What sellers and visitors pay: **nothing.** There is no commission, no listing
 fee and no account. A buyer contacts the seller directly on WhatsApp or by
@@ -324,7 +324,7 @@ Setup is in [docs/WHATSAPP.md](docs/WHATSAPP.md); where the work stands is in [d
 - Listed businesses are real and taken from public pages; their photos are illustrative, free-licence images and are labelled as such (credits in `public/photos/CREDITS.txt`).
 - Listings on the live site are stored in Upstash Redis and stay. Without Redis configured (for example when run locally) the store falls back to a file.
 - Because of a limited budget, the WhatsApp bot runs on Meta's free test number and currently works with selected phone numbers only (see "List on WhatsApp").
-- Without an `ANTHROPIC_API_KEY` the AI features fall back to a simpler built-in writer.
+- The live site has its AI key set, so listings and Ask Sanaa use the AI model. Without an `ANTHROPIC_API_KEY` (for example when run locally) the AI features fall back to a simpler built-in writer.
 - User testing with two real people is recorded in [TESTING.md](TESTING.md); a project handoff is in [HANDOFF.md](HANDOFF.md), and the WhatsApp bot's handoff is in [docs/HANDOFF-WHATSAPP.md](docs/HANDOFF-WHATSAPP.md).
 
 ---
