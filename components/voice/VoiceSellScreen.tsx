@@ -13,6 +13,7 @@ import { cn } from "@/lib/cn";
 import { interpolate, useStrings, useT } from "@/lib/i18n";
 import type { Bilingual } from "@/lib/i18n";
 import { DURATION, EASE_OUT } from "@/lib/motion";
+import { usePrefs } from "@/lib/prefs";
 import { cancelSpeech, speak, useSpeech } from "@/lib/speech";
 import { createListing, forgetSeller, StoreError, useStore } from "@/lib/store/client";
 import type { Listing, ListingInput, PhotoKind } from "@/lib/store/types";
@@ -30,14 +31,13 @@ import { ReviewStep } from "./ReviewStep";
 import type { SellerChoice } from "./ReviewStep";
 import { VOICE_STRINGS } from "./strings";
 import type { VoiceStrings } from "./strings";
-import { GuideToggle } from "./ui";
 
 type Step = "listen" | "photo" | "thinking" | "town" | "price" | "phone" | "nophoto" | "review" | "done";
 
 /* ------------------------------------------------------- voice guide */
 
 export type Guide = {
-  /** Auto-guidance on (the user can mute it). Explicit "hear" buttons always speak. */
+  /** Auto-guidance on: follows the Read aloud comfort switch. Explicit "hear" buttons always speak. */
   on: boolean;
   speaking: boolean;
   say: (text: string) => void;
@@ -45,28 +45,7 @@ export type Guide = {
   stop: () => void;
 };
 
-const GUIDE_KEY = "sanaa:voice-guide:v1";
 const GUIDE_ID = "voice-guide";
-const guideListeners = new Set<() => void>();
-const readGuide = () => {
-  try {
-    return localStorage.getItem(GUIDE_KEY) !== "off";
-  } catch {
-    return true;
-  }
-};
-function writeGuide(on: boolean) {
-  try {
-    localStorage.setItem(GUIDE_KEY, on ? "on" : "off");
-  } catch {
-    /* private mode */
-  }
-  guideListeners.forEach((l) => l());
-}
-const subscribeGuide = (cb: () => void) => {
-  guideListeners.add(cb);
-  return () => guideListeners.delete(cb);
-};
 
 /* --------------------------------------------------------- endpoint */
 
@@ -127,7 +106,8 @@ export function VoiceSellScreen() {
   const { locale } = useT();
   const { ready, identity } = useStore();
   const { speakingId } = useSpeech();
-  const guideOn = useSyncExternalStore(subscribeGuide, readGuide, () => true);
+  // The spoken guide follows the site-wide Read aloud switch (no separate voice-guide button).
+  const guideOn = usePrefs().readAloud;
 
   const [step, setStep] = useState<Step>("listen");
   const [spokenLang, setSpokenLang] = useState<SpokenLang | null>(null);
@@ -154,7 +134,7 @@ export function VoiceSellScreen() {
 
   const lang: SpokenLang = spokenLang ?? (locale === "ar" ? "ar-AE" : "en-US");
 
-  /* ---- guide speech (read regardless of the Read-Aloud comfort switch) */
+  /* ---- guide speech (automatic prompts play when Read aloud is on) */
   const gestured = useRef(false);
   const speaking = speakingId === GUIDE_ID;
   /** Guide text shown on screen when the device cannot speak this language. */
@@ -457,7 +437,6 @@ export function VoiceSellScreen() {
         title={s.title}
         subtitle={s.subtitle}
         speakText={`${s.title}. ${s.subtitle}`}
-        actions={<GuideToggle on={guideOn} onToggle={() => (guideOn ? (cancelSpeech(), writeGuide(false)) : writeGuide(true))} onLabel={s.guideOn} offLabel={s.guideOff} />}
       />
 
       <div

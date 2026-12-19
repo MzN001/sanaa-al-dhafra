@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, Check, FastForward, Keyboard, Mic, MicOff, Play, RotateCcw, Square, Volume2 } from "lucide-react";
+import { ArrowRight, Check, FastForward, Keyboard, Mic, MicOff, Play, RotateCcw, Square, Volume2, VolumeX } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { interpolate } from "@/lib/i18n";
 import { DURATION, EASE_OUT } from "@/lib/motion";
@@ -58,6 +58,8 @@ export function ListenStep({
   const [interim, setInterim] = useState("");
   const [notice, setNotice] = useState<Notice>(null);
   const [demoLang, setDemoLang] = useState<SpokenLang | null>(null);
+  /** The demo always starts with sound; this button silences it while the words keep appearing. */
+  const [demoMuted, setDemoMuted] = useState(false);
   const [typed, setTyped] = useState(inputMode === "type" ? initialTranscript : "");
   const typeRef = useRef<HTMLTextAreaElement>(null);
   /** Typing is the default where the browser cannot listen. */
@@ -194,6 +196,7 @@ export function ListenStep({
     guide.stop();
     setNotice(null);
     setDemoLang(d.lang);
+    setDemoMuted(false);
     setFinalText("");
     setInterim("");
     setMode("demo");
@@ -203,7 +206,7 @@ export function ListenStep({
     demoWords.current = words;
     if (demoTimer.current) window.clearInterval(demoTimer.current);
 
-    /** Words appear at a steady pace (no sound, or the device voice as a fallback). */
+    /** Words appear at a steady pace (when the clip cannot play and the device voice reads instead). */
     const typeOut = () => {
       let i = 0;
       if (demoTimer.current) window.clearInterval(demoTimer.current);
@@ -213,8 +216,6 @@ export function ListenStep({
         setFinalText(words.slice(0, i).join(" "));
       }, 210);
     };
-
-    if (!guide.on) return typeOut();
 
     // A recorded clip, so every language sounds the same on every phone. The words follow the clip.
     // Bump ?v= whenever a clip is re-recorded, so browsers do not keep playing their saved copy.
@@ -236,6 +237,14 @@ export function ListenStep({
       setFinalText(words.slice(0, shown).join(" "));
     }, 120);
     audio.play().catch(fallBack);
+  };
+
+  const toggleDemoSound = () => {
+    const next = !demoMuted;
+    setDemoMuted(next);
+    if (demoAudio.current) demoAudio.current.muted = next;
+    // No clip playing means the device voice is reading: silence it (it cannot be resumed mid-sentence).
+    else if (next) cancelSpeech();
   };
 
   const again = () => {
@@ -410,9 +419,14 @@ export function ListenStep({
           </AnimatePresence>
 
           {mode === "demo" && (
-            <BigButton size="lg" variant="secondary" icon={FastForward} iconClassName="rtl:-scale-x-100" onClick={() => endDemo(DEMOS.find((d) => d.lang === demoLang)!.transcript)}>
-              {s.skip}
-            </BigButton>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <BigButton size="lg" variant="secondary" icon={demoMuted ? Volume2 : VolumeX} aria-pressed={demoMuted} onClick={toggleDemoSound}>
+                {demoMuted ? s.demoSoundOn : s.demoMute}
+              </BigButton>
+              <BigButton size="lg" variant="secondary" icon={FastForward} iconClassName="rtl:-scale-x-100" onClick={() => endDemo(DEMOS.find((d) => d.lang === demoLang)!.transcript)}>
+                {s.skip}
+              </BigButton>
+            </div>
           )}
 
           {noticeText && !listening && (
