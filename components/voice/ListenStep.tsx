@@ -7,7 +7,7 @@ import { interpolate } from "@/lib/i18n";
 import { SANAA_BOT_URL } from "@/lib/links";
 import { DURATION, EASE_OUT } from "@/lib/motion";
 import { getRecognitionCtor, speakIn, useRecognitionSupport } from "./browser";
-import { cancelSpeech } from "@/lib/speech";
+import { SPEECH_SPEED, cancelSpeech } from "@/lib/speech";
 import type { Recognition } from "./browser";
 import { detectTypedLang, htmlLang, isRtlLang, TRANSCRIPT_MAX, TYPED_MIN } from "./contract";
 import type { SpokenLang } from "./contract";
@@ -221,11 +221,12 @@ export function ListenStep({
     // A recorded clip, so every language sounds the same on every phone. The words follow the clip.
     // Bump ?v= whenever a clip is re-recorded, so browsers do not keep playing their saved copy.
     const audio = new Audio(`/audio/demo/${d.id}.mp3?v=5`);
+    audio.defaultPlaybackRate = audio.playbackRate = SPEECH_SPEED;
     demoAudio.current = audio;
     const fallBack = () => {
       if (demoAudio.current !== audio) return; // already skipped or replaced
       demoAudio.current = null;
-      speakIn(d.transcript, d.lang, 1.05);
+      speakIn(d.transcript, d.lang, 1.05 * SPEECH_SPEED);
       typeOut();
     };
     audio.onended = () => {

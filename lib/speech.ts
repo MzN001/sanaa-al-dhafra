@@ -18,6 +18,9 @@ import { AR_CLIPS, READ_ALOUD_MAX_CHARS, clipKey } from "@/lib/speech-clips";
 type SpeechState = { speakingId: string | null };
 
 let state: SpeechState = { speakingId: null };
+/** How fast every voice on the site plays: recorded clips, the AI voice and the device voice. 1 = as recorded. */
+export const SPEECH_SPEED = 1.15;
+
 const listeners = new Set<() => void>();
 const emit = (next: SpeechState) => {
   state = next;
@@ -103,7 +106,7 @@ function speakWithDevice(text: string, locale: Locale, id?: string): boolean {
   u.lang = LANG[locale];
   const v = pickVoice(locale);
   if (v) u.voice = v;
-  u.rate = locale === "ar" ? 0.92 : 0.95;
+  u.rate = (locale === "ar" ? 0.92 : 0.95) * SPEECH_SPEED;
   const myId = id ?? `speech-${++counter}`;
   u.onstart = () => emit({ speakingId: myId });
   const end = () => {
@@ -135,6 +138,7 @@ export function playClip(url: string, id: string, onFail?: () => void): boolean 
   if (isSpeechSupported()) window.speechSynthesis.cancel();
   stopClip();
   const a = new Audio(url);
+  a.defaultPlaybackRate = a.playbackRate = SPEECH_SPEED;
   clip = a;
   const end = () => {
     if (clip === a) clip = null;
