@@ -79,22 +79,60 @@ These are our own conclusions from what the two testers listed and asked for.
 
 - **One seller, two products, two prices.** Tester 1 described honey and dates
   in one go, each with its own price. A listing holds one price, so this had
-  to become two listings. *To change:* let one spoken or typed description
-  produce several listings.
+  to become two listings. **Not changed yet:** one spoken or typed description
+  still produces one listing.
 - **"Starting from" prices.** Tester 2's price is a starting price, not a fixed
-  one. The site shows a single figure per person. *To change:* a "from" option
-  on the price.
+  one. The site showed a single figure per person. **Changed:** a listing can
+  now carry a price range, shown on the card as, for example, "AED 50 – 100" or
+  "Up to AED 100". The WhatsApp listing chat asks for a range instead of one
+  figure.
 - **Sellers often have no photo ready.** Both asked for a realistic stock
   photo. This is the case the "Use an illustrative photo" choice was built
   for, and both listings use it, labelled "Illustrative photo".
 - **The town was missing.** Neither report included the seller's town; we had
   to ask afterwards. The flow already asks for a town when it cannot find one,
   and this confirms that step is needed.
-- **Listings on the live demo do not persist.** The demo has no permanent
+- **Listings on the live demo did not persist.** The demo had no permanent
   database, so the testers' listings were saved into the site's own data to
-  keep them. *To change:* a real database.
+  keep them. **Changed:** the live site now stores listings and photos in a
+  database (Upstash Redis), so a new listing stays.
 - **Both languages were used.** One tester chose Arabic and the other English,
   which supports keeping the two languages equal.
+
+## What we changed, in short
+
+| What testing showed | Status |
+| --- | --- |
+| A "starting from" price does not fit one fixed figure | Changed: price ranges on listings |
+| Listings on the live site disappeared | Changed: stored in a database |
+| Sellers already run their business in WhatsApp and have no photo ready | Changed: a seller can now list by chatting on WhatsApp, with photos optional (see README, "List on WhatsApp") |
+| One description with two products | Not changed yet |
+
+## Our own testing on phones (the team, 19 December 2026)
+
+This section is **the team's own testing, not outside users**. It is here
+because each point led to a change the same day, and each change is in the
+repository's history.
+
+- **The WhatsApp listing chat, end to end.** Two team phones made listings
+  through the bot on the live site (a farm visit in Madinat Zayed, and
+  chocolate dates in Liwa). The first test listing was then removed with the
+  bot's own **delete** command, and we checked on the live site that it was
+  gone.
+  - *Found:* a seller who types a whole sentence as the category gets that
+    sentence as the listing's title. **Not fixed yet.**
+  - *Found:* at first no messages reached the site at all. The cause was on
+    Meta's side (the business account was not subscribed to the app), found by
+    reading the site's request logs. **Fixed**, and the webhook now logs what
+    it does with each message.
+- **Explore page on a phone.** A teammate on an Android phone reported that the
+  map was too cramped to read and asked for events to be shown under the
+  listings. **Changed:** the phone map is now a wider canvas that slides
+  sideways, and an Events row sits under the listings row.
+- **Home page on a phone.** The cards over the hero picture covered it.
+  **Changed:** on phones they now only touch its corners.
+- **Accessibility tab on a phone.** Screenshots showed the new tab covering
+  card text. **Changed:** it is a slim handle on phones.
 
 ### Still to record
 
