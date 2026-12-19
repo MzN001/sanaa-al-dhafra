@@ -15,10 +15,12 @@
  *    sorted after the sedan-safe ones.
  */
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { MoveHorizontal } from "lucide-react";
 import type { Host, TownId, Vehicle } from "@/data/aldhafra";
 import { ListingActionsProvider, useListingActions } from "@/components/checkout/ListingActions";
 import { CategoryFilter } from "@/components/explore/CategoryFilter";
+import { EventsRow } from "@/components/explore/EventsRow";
 import type { CategoryValue, KindValue } from "@/components/explore/CategoryFilter";
 import { ListingList } from "@/components/explore/ListingList";
 import { MapLegend } from "@/components/explore/MapLegend";
@@ -145,6 +147,27 @@ function Explore() {
 
   const MAP_H = "lg:h-[clamp(26rem,calc(100dvh-15rem),46rem)]";
 
+  // Phones (<640px): the map is drawn 1.7× the screen width inside a sideways
+  // scroller, so the six towns are not crammed into ~350px. It opens on the east
+  // side, where most places are. A town zoom goes back to the screen width, so the
+  // zoomed town and the Back button are all in view.
+  const scroller = useRef<HTMLDivElement>(null);
+  const [swiped, setSwiped] = useState(false);
+  useEffect(() => {
+    const el = scroller.current;
+    if (!el) return;
+    const place = () => {
+      const max = el.scrollWidth - el.clientWidth;
+      if (max <= 0 || focusTown) return;
+      const rtl = getComputedStyle(el).direction === "rtl";
+      // LTR: 0 is the west edge. RTL: 0 is the east edge and positions run negative.
+      el.scrollLeft = rtl ? 0 : max;
+    };
+    place();
+    const t = window.setTimeout(place, 350);
+    return () => window.clearTimeout(t);
+  }, [focusTown, prefs.locale]);
+
   return (
     <>
       <PageHeader
@@ -161,6 +184,12 @@ function Explore() {
 
       <Stagger className="flex flex-col">
         <StaggerItem className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-start lg:gap-5">
+          <div className="relative min-w-0">
+            <div
+              ref={scroller}
+              onPointerDown={() => setSwiped(true)}
+              className="no-scrollbar overflow-x-auto overscroll-x-contain rounded-card sm:overflow-visible"
+            >
           <RegionMap
             hosts={mapHosts}
             vehicle={vehicle}
@@ -171,15 +200,24 @@ function Explore() {
             onPinSelect={selectPin}
             onZoomOut={zoomOut}
             describedBy="explore-map-hint"
-            className={`aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto ${MAP_H}`}
+            className={`${focusTown ? "aspect-[4/3]" : "aspect-[17/10] max-sm:w-[170%] max-sm:max-w-none"} sm:aspect-[16/10] lg:aspect-auto ${MAP_H}`}
           >
             <p id="explore-map-hint" className="sr-only">
               {focusTown ? s.mapHintZoomed : s.mapHint}
             </p>
+          </RegionMap>
+            </div>
+            {/* Outside the scroller, so they stay put while the phone map slides. */}
             <div className="absolute start-3 bottom-3 z-20">
               <MapLegend vehicle={vehicle} zoomed={focusTown !== null} />
             </div>
-          </RegionMap>
+            {!swiped && !focusTown && (
+              <p aria-hidden className="pointer-events-none absolute end-3 top-3 z-20 inline-flex h-9 items-center gap-1.5 rounded-full bg-card/95 px-3 text-[0.8125rem] font-medium text-ink shadow-card sm:hidden">
+                <MoveHorizontal className="size-4 text-accent-ink" />
+                {prefs.locale === "ar" ? "اسحب الخريطة" : "Swipe the map"}
+              </p>
+            )}
+          </div>
 
           {ready ? (
             <ListingList
@@ -206,6 +244,9 @@ function Explore() {
               ))}
             </div>
           )}
+        </StaggerItem>
+        <StaggerItem>
+          <EventsRow className="mt-6" />
         </StaggerItem>
       </Stagger>
     </>
