@@ -33,6 +33,12 @@ export type RegionEvent = {
    * Left out when no source names where the event is held.
    */
   map?: string;
+  /**
+   * What the event's own sources say about access and families. Only what a
+   * page states is marked: no organiser page mentions wheelchair access or
+   * paved paths for any of these events, so those stay unset.
+   */
+  access?: { wheelchair?: boolean; pavedPath?: boolean; kidFriendly?: boolean; note: Bilingual };
   /** Usual time of year. */
   season: Bilingual;
   /** An edition with exact dates stated by a source (YYYY-MM-DD). */
@@ -59,6 +65,7 @@ export const EVENTS_CHECKED_ON = "2026-12-19";
 export const EVENTS: RegionEvent[] = [
   {
     id: "liwa-international-festival",
+    access: { kidFriendly: true, note: { en: "The festival describes its programme as family-friendly, and Liwa Walk has a children's playground.", ar: "يصف المهرجان برنامجه بأنه مناسب للعائلات، وفي ممشى ليوا ملعب للأطفال." } },
     map: "Tal Moreeb, Liwa, Abu Dhabi",
     kind: "family",
     name: { en: "Liwa International Festival 2027", ar: "مهرجان ليوا الدولي 2027" },
@@ -100,6 +107,7 @@ export const EVENTS: RegionEvent[] = [
   },
   {
     id: "al-sila-marine-festival",
+    access: { kidFriendly: true, note: { en: "The organisers describe a family-friendly atmosphere.", ar: "يصف المنظمون أجواءه بأنها مناسبة للعائلات." } },
     map: "Al Sila, Al Dhafra Region, Abu Dhabi",
     kind: "marine",
     name: { en: "Al Sila Marine Festival", ar: "مهرجان السلع البحري" },
@@ -114,6 +122,7 @@ export const EVENTS: RegionEvent[] = [
   },
   {
     id: "motn-al-dhafra",
+    access: { kidFriendly: true, note: { en: "Billed as family entertainment, with rides.", ar: "يُقدَّم كترفيه عائلي ويضم ألعابًا." } },
     map: "Al Mugheirah Bay, Al Mirfa, Abu Dhabi",
     kind: "family",
     name: { en: "Mother of the Nation Festival – Al Dhafra", ar: "مهرجان أم الإمارات – الظفرة" },
@@ -139,6 +148,7 @@ export const EVENTS: RegionEvent[] = [
   },
   {
     id: "dalma-historic-race",
+    access: { kidFriendly: true, note: { en: "Has a Children's Village with activities.", ar: "يضم قرية للأطفال فيها أنشطة." } },
     map: "Dalma Island, Abu Dhabi",
     kind: "marine",
     name: { en: "Dalma Historic Race Festival", ar: "مهرجان سباق دلما التاريخي" },
@@ -153,6 +163,7 @@ export const EVENTS: RegionEvent[] = [
   },
   {
     id: "al-dhafra-dates-festival",
+    access: { kidFriendly: true, note: { en: "Includes family-friendly activities.", ar: "يتضمن أنشطة مناسبة للعائلات." } },
     map: "Madinat Zayed, Al Dhafra Region, Abu Dhabi",
     kind: "heritage",
     name: { en: "Al Dhafra Dates Festival", ar: "مهرجان الظفرة للتمور" },
@@ -167,6 +178,7 @@ export const EVENTS: RegionEvent[] = [
   },
   {
     id: "liwa-dates-festival",
+    access: { kidFriendly: true, note: { en: "Has a family zone.", ar: "يضم منطقة للعائلات." } },
     map: "Liwa, Al Dhafra Region, Abu Dhabi",
     kind: "heritage",
     name: { en: "Liwa Dates Festival", ar: "مهرجان ليوا للرطب" },
@@ -187,6 +199,7 @@ export const EVENTS: RegionEvent[] = [
   },
   {
     id: "al-dhafra-book-festival",
+    access: { kidFriendly: true, note: { en: "Has events for children and families.", ar: "يضم فعاليات للأطفال والعائلات." } },
     map: "Madinat Zayed, Al Dhafra Region, Abu Dhabi",
     kind: "culture",
     name: { en: "Al Dhafra Book Festival", ar: "مهرجان الظفرة للكتاب" },
@@ -214,6 +227,7 @@ export const EVENTS: RegionEvent[] = [
   },
   {
     id: "al-yasat-festival",
+    access: { kidFriendly: true, note: { en: "Has children's zones with games.", ar: "يضم مناطق للأطفال فيها ألعاب." } },
     map: "Al Sila, Al Dhafra Region, Abu Dhabi",
     kind: "marine",
     name: { en: "Al Yasat Festival", ar: "مهرجان الياسات" },
@@ -228,6 +242,7 @@ export const EVENTS: RegionEvent[] = [
   },
   {
     id: "al-dhafra-maritime-festival",
+    access: { kidFriendly: true, note: { en: "Has a Children's Village.", ar: "يضم قرية للأطفال." } },
     map: "Al Mugheirah Beach, Al Mirfa, Abu Dhabi",
     kind: "marine",
     name: { en: "Al Dhafra Maritime Festival", ar: "مهرجان الظفرة البحري" },
@@ -242,6 +257,7 @@ export const EVENTS: RegionEvent[] = [
   },
   {
     id: "lammat-ramadan-al-dhafra",
+    access: { kidFriendly: true, note: { en: "Has storytelling sessions and workshops for children.", ar: "يضم جلسات حكايات وورش عمل للأطفال." } },
     map: "Madinat Zayed, Al Dhafra Region, Abu Dhabi",
     kind: "family",
     name: { en: "Lammat Ramadan – Al Dhafra", ar: "لمّة رمضان – الظفرة" },

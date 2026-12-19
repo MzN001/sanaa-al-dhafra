@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Banknote, Building2, Navigation, CalendarDays, CalendarRange, Info, MapPin, Ticket } from "lucide-react";
+import { Accessibility, ArrowUpRight, Baby, Banknote, Building2, Navigation, CalendarDays, CalendarRange, Info, MapPin, Ticket } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Segmented } from "@/components/checkout/fields";
 import { PageHeader } from "@/components/shell/PageHeader";
@@ -8,6 +8,7 @@ import { Stagger, StaggerItem } from "@/components/shell/Stagger";
 import { SpeakButton } from "@/components/ui/SpeakButton";
 import { cn } from "@/lib/cn";
 import { useStrings, useT } from "@/lib/i18n";
+import { usePrefs } from "@/lib/prefs";
 import { EVENT_KINDS, EVENTS, EVENTS_CHECKED_ON } from "@/data/events";
 import type { EventKind, RegionEvent } from "@/data/events";
 
@@ -40,6 +41,13 @@ const STR = {
     note: "Dates change every year. Always confirm on the official page before you travel.",
     checked: "Details last checked on {date}.",
     empty: "No events in this group yet.",
+    accessOn: "Access filter on",
+    accessOff: "Turn off",
+    kid: "Kid-friendly",
+    accessEmptyTitle: "No event matches these access needs",
+    accessEmptyBody: "No organiser page says its event is wheelchair accessible or has paved paths, so we do not mark any. Kid-friendly events are marked where the organisers say so. Try the Kid-friendly filter on its own, or turn the filter off to see every event.",
+    onlyKid: "Show kid-friendly events",
+    showAll: "Show all events",
     count1: "1 event",
     count: "{n} events",
   },
@@ -71,6 +79,13 @@ const STR = {
     note: "تتغير المواعيد كل سنة. تأكد دائمًا من الصفحة الرسمية قبل السفر.",
     checked: "آخر تحقق من التفاصيل في {date}.",
     empty: "لا توجد فعاليات في هذه المجموعة بعد.",
+    accessOn: "تصفية الوصول مفعّلة",
+    accessOff: "أوقفها",
+    kid: "مناسب للأطفال",
+    accessEmptyTitle: "لا توجد فعالية تطابق احتياجات الوصول هذه",
+    accessEmptyBody: "لا تذكر أي صفحة للمنظمين أن فعاليتها مهيأة للكراسي المتحركة أو فيها ممرات مرصوفة، لذلك لا نضع هذه العلامة على أي فعالية. نضع علامة «مناسب للأطفال» حيث يذكر المنظمون ذلك. جرّب تصفية «مناسب للأطفال» وحدها، أو أوقف التصفية لرؤية كل الفعاليات.",
+    onlyKid: "اعرض الفعاليات المناسبة للأطفال",
+    showAll: "اعرض كل الفعاليات",
     count1: "فعالية واحدة",
     count: "{n} فعاليات",
   },
@@ -97,6 +112,9 @@ const ORDER: Record<string, number> = { now: 0, upcoming: 1, none: 2, ended: 3 }
 export function EventsScreen() {
   const s = useStrings(STR);
   const { l, fmtDate, fmtNumber } = useT();
+  const prefs = usePrefs();
+  // The header's "Easy access & family" filter narrows this page too: an event must be marked for every need that is switched on.
+  const pod = prefs.podFilter ? prefs.podNeeds : null;
   const [kind, setKind] = useState<EventKind | "all">("all");
   const today = useMemo(() => new Date().toISOString().slice(0, 10), []);
 
@@ -104,6 +122,7 @@ export function EventsScreen() {
   const shown = useMemo(
     () =>
       EVENTS.filter((e) => kind === "all" || e.kind === kind)
+        .filter((e) => !pod || ((!pod.wheelchair || !!e.access?.wheelchair) && (!pod.pavedPath || !!e.access?.pavedPath) && (!pod.kidFriendly || !!e.access?.kidFriendly)))
         .map((e) => ({ e, phase: phaseOf(e, today) }))
         // On now, then coming up (soonest first), then undated, then ended (most recent first).
         .sort((a, b) => {
@@ -113,7 +132,7 @@ export function EventsScreen() {
           const y = b.e.edition?.start ?? "";
           return a.phase === "ended" ? y.localeCompare(x) : x.localeCompare(y);
         }),
-    [kind, today],
+    [kind, today, pod],
   );
 
   return (
@@ -129,7 +148,18 @@ export function EventsScreen() {
           className="max-w-full overflow-x-auto"
           options={[{ id: "all", label: s.all }, ...kinds.map((k) => ({ id: k.id, label: l(k.label) }))]}
         />
-        <p className="tabular text-[0.875rem] text-ink-muted">{shown.length === 1 ? s.count1 : s.count.replace("{n}", fmtNumber(shown.length))}</p>
+        <p className="tabular flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.875rem] text-ink-muted">
+          {pod && (
+            <span className="inline-flex items-center gap-2">
+              <Accessibility aria-hidden className="size-4 text-ink" />
+              {s.accessOn}
+              <button type="button" onClick={() => prefs.setPodFilter(false)} className="min-h-9 font-medium text-ink underline underline-offset-4 hover:text-accent-ink">
+                {s.accessOff}
+              </button>
+            </span>
+          )}
+          <span aria-live="polite">{shown.length === 1 ? s.count1 : s.count.replace("{n}", fmtNumber(shown.length))}</span>
+        </p>
       </div>
 
       <p className="mt-4 flex items-start gap-2 rounded-card border border-line bg-card px-4 py-3 text-[0.9375rem] text-ink-muted">
@@ -139,7 +169,30 @@ export function EventsScreen() {
         </span>
       </p>
 
-      {shown.length === 0 ? (
+      {shown.length === 0 && pod ? (
+        <div className="mt-6 flex flex-col items-center gap-3 rounded-card border border-dashed border-line-strong bg-card px-6 py-12 text-center">
+          <Accessibility aria-hidden className="size-8 text-ink-subtle" strokeWidth={1.5} />
+          <p className="text-[1.25rem] font-semibold text-ink">{s.accessEmptyTitle}</p>
+          <p className="max-w-xl text-ink-muted">{s.accessEmptyBody}</p>
+          <div className="mt-2 flex flex-wrap justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => prefs.setPodNeeds({ wheelchair: false, pavedPath: false, kidFriendly: true })}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--brand)] px-5 text-[0.9375rem] font-medium text-[var(--on-brand)] transition-colors hover:bg-[var(--brand-hover)]"
+            >
+              <Baby aria-hidden className="size-4" />
+              {s.onlyKid}
+            </button>
+            <button
+              type="button"
+              onClick={() => prefs.setPodFilter(false)}
+              className="inline-flex min-h-11 items-center rounded-full border border-line-strong px-5 text-[0.9375rem] font-medium text-ink transition-colors hover:border-accent hover:text-accent-ink"
+            >
+              {s.showAll}
+            </button>
+          </div>
+        </div>
+      ) : shown.length === 0 ? (
         <p className="mt-6 rounded-card border border-dashed border-line-strong bg-card px-6 py-12 text-center text-ink-muted">{s.empty}</p>
       ) : (
         <Stagger as="ul" className="mt-6 grid gap-5 lg:grid-cols-2" stagger={0.05}>
@@ -174,6 +227,12 @@ function EventCard({ e, phase, s }: { e: RegionEvent; phase: Phase; s: S }) {
           >
             {phase === "now" && <span aria-hidden className="size-1.5 rounded-full bg-current" />}
             {phase === "now" ? s.onNow : phase === "upcoming" ? s.upcoming : s.ended}
+          </span>
+        )}
+        {e.access?.kidFriendly && (
+          <span className="inline-flex h-7 items-center gap-1.5 rounded-full border border-line-strong px-2.5 text-[0.75rem] font-semibold tracking-[0.04em] text-ink uppercase">
+            <Baby aria-hidden className="size-3.5 text-accent-ink" />
+            {s.kid}
           </span>
         )}
         <span className="ms-auto">
@@ -222,6 +281,11 @@ function EventCard({ e, phase, s }: { e: RegionEvent; phase: Phase; s: S }) {
         {e.entry && (
           <Fact icon={Ticket} label={s.entry}>
             {l(e.entry)}
+          </Fact>
+        )}
+        {e.access && (
+          <Fact icon={Baby} label={s.kid}>
+            {l(e.access.note)}
           </Fact>
         )}
       </dl>

@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { Accessibility, ALargeSmall, ArrowRight, Map as MapIcon, SunMedium, Volume2 } from "lucide-react";
+import { Accessibility, ALargeSmall, ArrowRight, Map as MapIcon, SunMedium, Volume2, CalendarDays } from "lucide-react";
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import { POD_ICONS, POD_KEYS } from "@/components/hosts/PodBadges";
@@ -94,6 +94,10 @@ export function ComfortBar() {
                 <Link href="/explore/" className="link inline-flex min-h-11 items-center gap-1.5 text-sm font-medium">
                   <MapIcon aria-hidden className="size-4" />
                   {locale === "ar" ? "على الخريطة" : "On the map"}
+                </Link>
+                <Link href="/events/" className="link inline-flex min-h-11 items-center gap-1.5 text-sm font-medium">
+                  <CalendarDays aria-hidden className="size-4" />
+                  {locale === "ar" ? "الفعاليات" : "Events"}
                 </Link>
               </div>
               <p aria-live="polite" className="ms-auto inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink">
