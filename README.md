@@ -148,6 +148,10 @@ the Sanaa number, tap a few buttons, and the listing is published on the site
 with their own WhatsApp number on it. Buyers then contact them directly from
 the listing.
 
+**The bot's number: [+1 555 656 6400](https://wa.me/15556566400?text=hi)** (tap to open the chat and send "hi").
+
+> **To try it, your number has to be added first.** This is Meta's free test number, which only delivers to the few phone numbers registered with the app, and the bot answers only numbers on the project's allow list. A message from any other number gets no reply. Send the team the phone number you will test from and we will add it. In WhatsApp the chat shows as "Test Number" with no picture, because Meta does not let a test number be renamed.
+
 The chat is in Arabic or English and takes eight short steps, almost all of
 them taps rather than typing:
 
@@ -247,7 +251,7 @@ Setup is in [docs/WHATSAPP.md](docs/WHATSAPP.md); where the work stands is in [d
 
 - Listed businesses are real and taken from public pages; their photos are illustrative, free-licence images and are labelled as such (credits in `public/photos/CREDITS.txt`).
 - Listings on the live site are stored in Upstash Redis and stay. Without Redis configured (for example when run locally) the store falls back to a file.
-- The WhatsApp bot currently answers only phone numbers registered with the project (see "List on WhatsApp").
+- The WhatsApp bot is on +1 555 656 6400 and currently answers only phone numbers registered with the project (see "List on WhatsApp").
 - Without an `ANTHROPIC_API_KEY` the AI features fall back to a simpler built-in writer.
 - User testing with two real people is recorded in [TESTING.md](TESTING.md); a project handoff is in [HANDOFF.md](HANDOFF.md), and the WhatsApp bot's handoff is in [docs/HANDOFF-WHATSAPP.md](docs/HANDOFF-WHATSAPP.md).
 
