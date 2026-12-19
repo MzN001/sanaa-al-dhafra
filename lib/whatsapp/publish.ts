@@ -4,8 +4,8 @@ import { randomBytes } from "node:crypto";
 import { getTown } from "@/data/aldhafra";
 import { illustrativePhotosFor } from "@/lib/listingImage";
 import { getListingCategory } from "@/lib/store/categories";
-import { applyCreateListing, applyCreateSeller, validateListingInput } from "@/lib/store/engine";
-import { hashKey, mutate } from "@/lib/store/server";
+import { applyCreateListing, applyCreateSeller, applyDeleteListing, validateListingInput } from "@/lib/store/engine";
+import { dropPhotos, hashKey, mutate } from "@/lib/store/server";
 import type { Bilingual, ListingCategory, ListingKind, TownId } from "@/lib/store/types";
 import { defaultDescription, defaultTitle, QUICK_CATEGORIES } from "@/lib/whatsapp/copy";
 import type { Session } from "@/lib/whatsapp/session";
@@ -125,4 +125,18 @@ export async function publishListing(phone: string, s: Session): Promise<{ id: s
     listing.via = "whatsapp";
     return { id: listing.id, title: listing.title };
   });
+}
+
+/** Deletes every listing (and photo) this WhatsApp number published, and the seller record. Returns how many listings. */
+export async function deleteSellerData(phone: string): Promise<number> {
+  const { count, photos } = await mutate((draft, now) => {
+    const ids = new Set(draft.sellers.filter((x) => x.via === "whatsapp" && x.whatsapp === phone).map((x) => x.id));
+    const mine = draft.listings.filter((l) => ids.has(l.sellerId));
+    const photos = mine.flatMap((l) => l.photos);
+    for (const l of mine) applyDeleteListing(draft, l.id, now);
+    if (ids.size) draft.sellers = draft.sellers.filter((x) => !ids.has(x.id));
+    return { count: mine.length, photos };
+  });
+  await dropPhotos(photos);
+  return count;
 }

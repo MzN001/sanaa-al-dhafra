@@ -9,6 +9,8 @@ import {
   BRAND,
   CANCEL_WORDS,
   CATEGORY,
+  DELETE,
+  DELETE_WORDS,
   DELIVERY,
   DELIVERY_BUTTONS,
   DONE,
@@ -29,7 +31,7 @@ import {
   WELCOME,
   ZONES_FOR,
 } from "@/lib/whatsapp/copy";
-import { guessCategory, listingLink, listingTitle, matchTown, placeLabel, publishListing } from "@/lib/whatsapp/publish";
+import { deleteSellerData, guessCategory, listingLink, listingTitle, matchTown, placeLabel, publishListing } from "@/lib/whatsapp/publish";
 import { loadSession, newSession, saveSession, type Session, type Step } from "@/lib/whatsapp/session";
 
 /**
@@ -165,6 +167,17 @@ async function ask(to: string, s: Session, note?: string): Promise<void> {
           { id: "pv:publish", title: PREVIEW[L].publish },
           { id: "pv:restart", title: PREVIEW[L].restart },
           { id: "pv:cancel", title: PREVIEW[L].cancel },
+        ],
+        { header },
+      );
+
+    case "deleteConfirm":
+      return sendButtons(
+        to,
+        body(DELETE[L].ask),
+        [
+          { id: "del-data:yes", title: DELETE[L].yes },
+          { id: "del-data:keep", title: DELETE[L].keep },
         ],
         { header },
       );
@@ -337,6 +350,29 @@ function applyText(s: Session, raw: string): string | null {
 export async function handleMessage(from: string, msg: Incoming, profileName?: string): Promise<void> {
   const saved = await loadSession(from);
   const typed = msg.type === "text" ? norm(msg.text) : "";
+
+  // "delete" at any time: confirm first, then remove everything this number published.
+  if (DELETE_WORDS.includes(typed)) {
+    const s = saved ?? newSession(profileName?.trim());
+    // Before a language was chosen, guess it from the word they typed.
+    if (!saved || saved.step === "lang") s.lang = /[a-z]/.test(typed) ? "en" : "ar";
+    s.step = "deleteConfirm";
+    await saveSession(from, s);
+    return ask(from, s);
+  }
+  if (saved?.step === "deleteConfirm" && msg.type === "choice" && msg.id.startsWith("del-data:")) {
+    saved.step = "done";
+    saved.listingId = undefined;
+    await saveSession(from, saved);
+    if (msg.id !== "del-data:yes") return sendText(from, DELETE[saved.lang].kept);
+    try {
+      const n = await deleteSellerData(from);
+      return sendText(from, DELETE[saved.lang].done(n));
+    } catch (e) {
+      console.warn("[wa] delete failed", e instanceof Error ? `${e.name}: ${e.message}` : "unknown");
+      return sendText(from, DONE[saved.lang].failed);
+    }
+  }
 
   // A repeat tap on "Publish" after publishing: don't create a duplicate.
   if (saved?.step === "done" && msg.type === "choice" && msg.id === "pv:publish" && saved.listingId) {
