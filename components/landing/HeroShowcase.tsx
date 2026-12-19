@@ -48,6 +48,7 @@ export function HeroShowcase() {
   useEffect(() => {
     const v = scene.current;
     if (!v || reduced) return;
+    v.defaultPlaybackRate = v.playbackRate = 1.5;
     const io = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) void v.play().catch(() => {});
       else v.pause();
