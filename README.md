@@ -18,6 +18,15 @@
 </p>
 
 <p align="center">
+  <a href="https://sanaa-al-dhafra.vercel.app/voice-sell/">List by voice</a> ·
+  <a href="https://sanaa-al-dhafra.vercel.app/marketplace/">Marketplace</a> ·
+  <a href="https://sanaa-al-dhafra.vercel.app/events/">Events</a> ·
+  <a href="https://sanaa-al-dhafra.vercel.app/explore/">Explore map</a> ·
+  <a href="https://sanaa-al-dhafra.vercel.app/plan/">Plan a trip</a> ·
+  <a href="https://sanaa-al-dhafra.vercel.app/orders/">Orders</a>
+</p>
+
+<p align="center">
   <img alt="Next.js 15" src="https://img.shields.io/badge/Next.js-15-1e3f32">
   <img alt="React 19" src="https://img.shields.io/badge/React-19-1e3f32">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-1e3f32">
@@ -176,11 +185,17 @@ Every fact on the page was read on the source it links to, and anything we could
 </p>
 
 <p align="center">
-  <img src="docs/phone-welcome-dec19.jpg" alt="Phone: Sanaa welcome popup, sell or host, or visiting" width="31%">
+  <img src="docs/phone-welcome-v2.jpg" alt="Phone: Sanaa welcome popup, sell or host, or visiting" width="31%">
   &nbsp;
-  <img src="docs/phone-type-dec19.jpg" alt="Phone: type a listing in Arabic or English" width="31%">
+  <img src="docs/phone-home-v2.jpg" alt="Phone home page: the camp scene with the marketplace card above it and the example card below" width="31%">
+</p>
+
+<p align="center">
+  <img src="docs/phone-type-v2.jpg" alt="Phone: type a listing in Arabic or English" width="31%">
   &nbsp;
-  <img src="docs/phone-market-dec19.jpg" alt="Phone: a tester's listing in the marketplace, with the Real user badge and the bottom tab bar" width="31%">
+  <img src="docs/phone-market-v2.jpg" alt="Phone: a tester's listing in the marketplace, with the Real user badge and the bottom tab bar" width="31%">
+  &nbsp;
+  <img src="docs/phone-explore-v2.jpg" alt="Phone Explore page: the listings row with the Events row under it" width="31%">
 </p>
 
 <p align="center">
