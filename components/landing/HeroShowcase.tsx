@@ -34,7 +34,8 @@ const SHOWCASE_ICONS: Record<string, { top: LucideIcon; mid: LucideIcon; foot: L
  *   bottom-end — feature showcase: labelled examples of what the site does,
  *                cycling every 5 seconds (mocks, clearly labelled; not real sellers)
  *   top-end    — live marketplace listings with a photo, every one in turn, 2.5 seconds each
- * The offsets (pe-[26%], pt-24, pb-52) keep most of the photo uncovered.
+ * The offsets (pe-[26%], pt-24, pb-52) keep most of the scene uncovered. On phones the
+ * cards only touch its corners: the top card overlaps ~40px, the showcase ~32px.
  */
 export function HeroShowcase() {
   const s = useStrings(LANDING);
@@ -85,9 +86,9 @@ export function HeroShowcase() {
     reduced ? {} : { initial: { opacity: 0, y: 10 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.5, delay, ease: EASE_OUT } };
 
   return (
-    <div className="relative pt-12 sm:pe-[26%] sm:pt-24 sm:pb-52">
+    <div className="relative pt-32 sm:pe-[26%] sm:pt-24 sm:pb-52">
       {/* Scene */}
-      <div className="relative aspect-[5/4] overflow-hidden rounded-panel border-[1.5px] border-accent/45 bg-cream-deep shadow-float sm:aspect-square">
+      <div className="relative aspect-square overflow-hidden rounded-panel border-[1.5px] border-accent/45 bg-cream-deep shadow-float">
         {/* A short silent loop (720×720, under 0.5 MB). The poster shows first and stays for
             visitors who asked for reduced motion; the clip pauses whenever it is off screen. */}
         <video
@@ -117,7 +118,7 @@ export function HeroShowcase() {
         onMouseLeave={() => setPaused(false)}
         onFocus={() => setPaused(true)}
         onBlur={() => setPaused(false)}
-        className="relative z-10 mx-3 -mt-14 rounded-2xl border-[1.5px] border-accent/45 bg-card p-3.5 shadow-float sm:absolute sm:end-0 sm:bottom-0 sm:mx-0 sm:mt-0 sm:w-[min(62%,16.5rem)]"
+        className="relative z-10 mx-3 -mt-8 rounded-2xl border-[1.5px] border-accent/45 bg-card p-3.5 shadow-float sm:absolute sm:end-0 sm:bottom-0 sm:mx-0 sm:mt-0 sm:w-[min(62%,16.5rem)]"
       >
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
