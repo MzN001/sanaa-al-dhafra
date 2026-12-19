@@ -17,7 +17,8 @@ import { useListings } from "@/lib/store/client";
  * languages). The visitor opens and closes it; it starts closed and takes no
  * space in the page. No animation: it appears and disappears at once.
  *
- *  - Tab: left edge, vertically centred, z-50. Icon only below 1024px, icon +
+ *  - Tab: left edge, vertically centred, z-50. Below 1024px a slim 18px handle with
+ *    the icon, so it stays inside the page margin and off the content; icon +
  *    upright label from 1024px. A dot shows when any option is on.
  *  - Panel: four switches (Large Text · Sunlight High-Contrast · Voice
  *    Read-Aloud · POD & Family Filter); with the filter on, the needs chips,
@@ -69,10 +70,10 @@ export function ComfortBar() {
           aria-expanded={false}
           aria-controls={panelId}
           aria-label={`${ar ? "افتح" : "Open"} ${title}`}
-          className="fixed top-1/2 left-0 z-50 flex min-h-12 min-w-11 -translate-y-1/2 flex-col items-center gap-2 rounded-e-2xl border-[1.5px] border-s-0 border-accent/45 bg-card px-2 py-3 text-ink shadow-float hover:bg-cream-deep"
+          className="fixed top-1/2 left-0 z-50 flex min-h-14 w-[1.125rem] -translate-y-1/2 flex-col items-center justify-center gap-2 rounded-e-xl border-[1.5px] border-s-0 border-accent/45 bg-card py-3 lg:w-auto lg:min-w-11 lg:rounded-e-2xl lg:px-2 text-ink shadow-float hover:bg-cream-deep"
         >
           <span className="relative">
-            <Accessibility aria-hidden className="size-5 text-accent-ink" strokeWidth={2} />
+            <Accessibility aria-hidden className="size-3.5 text-accent-ink lg:size-5" strokeWidth={2} />
             {anyOn && <span aria-hidden className="absolute -end-1.5 -top-1 size-2.5 rounded-full border-2 border-card bg-accent" />}
           </span>
           <span aria-hidden className="hidden text-[0.8125rem] font-medium [writing-mode:vertical-rl] lg:block">
