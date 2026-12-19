@@ -288,7 +288,14 @@ export function ListenStep({
           animate={{ opacity: 1, y: 0, transition: { duration: DURATION.slow, ease: EASE_OUT } }}
           className="flex w-full flex-col items-center gap-6"
         >
-          <StepHeading title={s.heardTitle} speakLabel={s.hearAgain} stopLabel={s.stopVoice} speaking={guide.speaking} onSpeak={() => guide.toggle(s.heardPrompt)} />
+          {/* After an example, the words are the example seller's, not the visitor's: say so, and offer "Try it yourself". */}
+          <StepHeading
+            title={demoLang ? s.demoHeardTitle : s.heardTitle}
+            speakLabel={s.hearAgain}
+            stopLabel={s.stopVoice}
+            speaking={guide.speaking}
+            onSpeak={() => guide.toggle(demoLang ? s.demoHeardPrompt : s.heardPrompt)}
+          />
           <blockquote
             lang={htmlLang(heardLang)}
             dir={isRtlLang(heardLang) ? "rtl" : "ltr"}
@@ -301,7 +308,7 @@ export function ListenStep({
               {s.useThis}
             </BigButton>
             <BigButton variant="secondary" size="lg" icon={RotateCcw} onClick={again} className="sm:self-center">
-              {s.sayAgain}
+              {demoLang ? s.tryYourself : s.sayAgain}
             </BigButton>
           </div>
         </motion.div>
