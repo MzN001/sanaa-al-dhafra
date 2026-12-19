@@ -142,6 +142,30 @@ sellers, such as a community association, a municipality office or a festival
 organiser. **We do not have an agreement with any of them yet**, and we are not
 claiming one.
 
+### How easy it is to use
+
+A marketplace only works if sellers can actually get onto it, so there are
+three ways in, and the easiest needs no website at all.
+
+- **On WhatsApp.** If the website feels like too much, a seller opens a
+  WhatsApp chat with the Sanaa bot instead. It asks one short question at a
+  time, in Arabic or English, and almost every answer is a tap on a button:
+  product or service, category, town, price range, name. A photo is optional.
+  The seller sees a preview, taps **Publish**, and the listing is on the site
+  with their own WhatsApp number on it.
+- **It runs itself.** The whole chat is automated. Nobody on our side reads the
+  messages, types the listing or presses a button to publish it, at any hour.
+  That is what makes it possible for a small team, or one person at a local
+  office, to serve many sellers.
+- **Sellers stay in control.** Sending **delete** removes everything their
+  number published, after one confirm tap. **menu** starts again and
+  **cancel** stops.
+- **On the website,** the same listing can be made by speaking one sentence or
+  by typing it, with large buttons, read-aloud and the accessibility bar.
+
+The limit today, stated plainly: the bot runs on Meta's free test number, so
+for now it works with selected phone numbers only (see "List on WhatsApp").
+
 ### What it costs
 
 **For the people who use it: nothing.**
