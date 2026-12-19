@@ -28,7 +28,7 @@ import { usePrefs } from "@/lib/prefs";
  *           Listing · Pro Seller Hub, sliding burnt-orange underline on the active one
  *           (items marked menuOnly, e.g. /plan, appear only in the menu sheet)
  *   end   — AR/EN · Plan Your Trip → /plan/ (primary) · Become a Seller (outline, ≥1480px)
- *           · Ask Sanaa · dark mode · menu (<1280px)
+ *           · Ask Sanaa (icon; icon + name ≥1600px) · dark mode · menu (<1280px)
  * Cream bar; a hairline + slight translucency appear once it is stuck.
  */
 export function TopBar() {
@@ -71,7 +71,7 @@ export function TopBar() {
         stuck ? "border-line bg-sand/92 backdrop-blur-md" : "border-transparent bg-sand",
       )}
     >
-      <div className="mx-auto flex h-full w-full max-w-[1440px] items-center gap-3 px-3 sm:px-6 min-[1280px]:gap-5 lg:px-8">
+      <div className="mx-auto flex h-full w-full max-w-[1440px] min-[1600px]:max-w-[1560px] items-center gap-3 px-3 sm:px-6 min-[1280px]:gap-5 lg:px-8">
         {/* Brand */}
         <Link href="/" onClick={() => window.dispatchEvent(new Event("sanaa:welcome"))} aria-label={t("common.appName")} className="group/brand flex min-h-11 shrink-0 items-center gap-2.5 rounded-lg pe-1 text-ink">
           <SanaaMark size={34} className="transition-transform duration-300 group-hover/brand:scale-[1.04]" />
@@ -150,9 +150,23 @@ export function TopBar() {
           <span className="hidden min-[480px]:inline-flex">
             <SiteQr variant="icon" />
           </span>
-          <IconButton label={t("nav.ask")} tooltip={t("nav.ask")} onClick={() => openAsk()} aria-expanded={askOpen} active={askOpen}>
+          {/* Ask Sanaa: icon only on narrower bars; icon + its name from 1600px, where the bar has room. */}
+          <button
+            type="button"
+            onClick={() => openAsk()}
+            aria-expanded={askOpen}
+            aria-label={t("nav.ask")}
+            title={t("nav.ask")}
+            className={cn(
+              "inline-flex h-10 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-full text-[0.875rem] font-medium whitespace-nowrap text-ink transition-colors duration-200 hover:bg-sand-deep min-[1600px]:border min-[1600px]:border-line-strong min-[1600px]:px-3.5",
+              askOpen && "bg-sand-deep",
+            )}
+          >
             <AnimatedIcon icon={Sparkles} effect="twinkle" aria-hidden className="size-5 text-accent-ink" strokeWidth={1.8} />
-          </IconButton>
+            <span aria-hidden className="hide-when-large hidden min-[1600px]:inline">
+              {t("nav.ask")}
+            </span>
+          </button>
           <ThemeToggle variant="header" />
           <IconButton
             label={t("nav.openMenu")}
