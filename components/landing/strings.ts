@@ -98,6 +98,8 @@ const en = {
   showcaseRouteTitle: "Liwa to Mirfa",
   step: "Step",
   localHost: "Local host",
+  localSeller: "Local seller",
+  fromMarket: "From the marketplace",
   sceneLabel: "A 4x4 on a dirt track through open grassland under a wide, cloudy sky",
 
   howEyebrow: "How it works",
@@ -230,6 +232,8 @@ const ar: LandingStrings = {
   showcaseRouteTitle: "من ليوا إلى المرفأ",
   step: "المحطة",
   localHost: "مضيف محلي",
+  localSeller: "بائع محلي",
+  fromMarket: "من السوق",
   sceneLabel: "سيارة دفع رباعي على طريق ترابي في أرض عشبية مفتوحة تحت سماء غائمة واسعة",
 
   howEyebrow: "كيف تعمل",

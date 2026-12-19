@@ -15,7 +15,10 @@ import { resolvePhotoUrl, useStore } from "@/lib/store/client";
 import { QuietPanel } from "./QuietPanel";
 import { LANDING } from "./strings";
 
-const HOST_PREF = "marfa-mangrove-kayak";
+/** How long each marketplace listing stays on the small top card. */
+const HOST_MS = 4000;
+/** How many listings the small top card cycles through. */
+const HOST_MAX = 10;
 
 /** How long each feature stays on the hero card. */
 const SHOWCASE_MS = 5000;
@@ -32,7 +35,7 @@ const SHOWCASE_ICONS: Record<string, { top: LucideIcon; mid: LucideIcon; foot: L
  * Hero visual: the photo with two green-outlined cards.
  *   bottom-end — feature showcase: labelled examples of what the site does,
  *                cycling every 5 seconds (mocks, clearly labelled; not real sellers)
- *   top-end    — a real local host from the store
+ *   top-end    — live marketplace listings with a photo, one every 4 seconds
  * The offsets (pe-[26%], pt-24, pb-52) keep most of the photo uncovered.
  */
 export function HeroShowcase() {
@@ -54,12 +57,17 @@ export function HeroShowcase() {
     return () => window.clearTimeout(t);
   }, [index, paused, reduced, slides.length]);
 
-  const host = useMemo(
-    () =>
-      listings.find((x) => x.id === HOST_PREF && x.status === "live") ??
-      listings.filter((x) => x.status === "live" && x.kind === "experience" && (typeof x.rating === "number" || !!x.directory)).sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0))[0],
-    [listings],
-  );
+  // Live listings with a photo, newest first as the store gives them: real sellers
+  // and the real directory businesses, products and experiences alike.
+  const hosts = useMemo(() => listings.filter((x) => x.status === "live" && !!x.photos[0]).slice(0, HOST_MAX), [listings]);
+  const [hostIndex, setHostIndex] = useState(0);
+  const [hostPaused, setHostPaused] = useState(false);
+  const host = hosts.length ? hosts[hostIndex % hosts.length] : undefined;
+  useEffect(() => {
+    if (hostPaused || reduced || hosts.length < 2) return;
+    const t = window.setTimeout(() => setHostIndex((i) => (i + 1) % hosts.length), HOST_MS);
+    return () => window.clearTimeout(t);
+  }, [hostIndex, hostPaused, reduced, hosts.length]);
 
   /** One short entrance per card: fade + small rise. No loops. */
   const enter = (delay: number) =>
@@ -146,6 +154,12 @@ export function HeroShowcase() {
       {host && (
         <motion.div
           {...enter(0.25)}
+          role="group"
+          aria-label={s.fromMarket}
+          onMouseEnter={() => setHostPaused(true)}
+          onMouseLeave={() => setHostPaused(false)}
+          onFocus={() => setHostPaused(true)}
+          onBlur={() => setHostPaused(false)}
           className={cn(
             "absolute end-3 top-0 z-10 w-40 overflow-hidden rounded-2xl border-[1.5px] border-accent/45 bg-card shadow-float sm:-end-4 sm:w-40",
           )}
@@ -164,10 +178,10 @@ export function HeroShowcase() {
             ) : (
               <>
                 <div className="flex items-center justify-between gap-1">
-                  <p className="text-[0.6875rem] text-ink-muted">{s.localHost}</p>
+                  <p className="text-[0.6875rem] text-ink-muted">{host.kind === "experience" ? s.localHost : s.localSeller}</p>
                   {host.sample && <SampleTag className="!h-5 !px-1.5 !text-[0.5625rem]" />}
                 </div>
-                <Link href={`/marketplace/?l=${encodeURIComponent(host.id)}`} className="link-quiet mt-0.5 line-clamp-2 text-[0.8125rem] leading-snug font-medium text-ink">
+                <Link href={`/marketplace/?l=${encodeURIComponent(host.id)}`} className="link-quiet mt-0.5 line-clamp-2 min-h-[2.25rem] text-[0.8125rem] leading-snug font-medium text-ink">
                   {l(host.title)}
                 </Link>
                 <p className="tabular mt-0.5 flex items-center gap-1 text-[0.75rem] text-ink-muted">
