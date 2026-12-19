@@ -124,6 +124,55 @@ These are our own conclusions from what the two testers listed and asked for.
 - **A map that fits a desktop does not fit a phone.** Six towns in the width of
   a phone were unreadable. **Changed:** see tester 3 above.
 
+## From one comment to a change: the Events row
+
+This is the clearest case of a tester's comment turning into something on the
+live site, so it is written out in full.
+
+**What the tester saw.** Tester 3 opened the Explore page on his phone. Under
+the map there was one row of cards to swipe through, and every card was a
+product or a place. He wrote: "I see listings of product". Then he asked for
+"another same scroll card with title events" below it.
+
+**Why we agreed with him.** We had built an Events page with twelve Al Dhafra
+festivals, but it was a separate page, reached from the menu. A visitor
+standing on the map, deciding where to drive, had no sign that a festival was
+on nearby. Two of the region's biggest events, the Al Dhafra Festival and the
+Liwa International Festival, were running on the day he tested. He was looking
+at a map of the region during festival season and the map said nothing about
+it. That was our mistake in how we had arranged the site, and he found it in
+under a minute.
+
+**What we built, the same day.**
+
+- A second row on the Explore page, directly under the listings row and the
+  same card size, titled "Events".
+- One card for each of the twelve festivals, showing the event's photo, its
+  name, its dates and where it is held.
+- Events that are on now come first and carry an "On now" label, then the ones
+  coming up, then the ones that have ended.
+- An "All events" link beside the title, and every card opens the Events page.
+
+**What his second point led to.** In the same message he sent a screenshot in
+which the six town names on the map sat on top of each other. We redrew the
+phone map 1.7 times wider than the screen so it slides sideways, opening on
+the eastern side where most places are. Tapping a town still zooms in as
+before.
+
+**How we checked it.** At phone width on the live site: the Events row shows
+twelve cards, the map opens on the eastern side, sliding it shows the western
+towns, and zooming into a town and back out works. The desktop layout was
+confirmed unchanged.
+
+**What is still open.** The cards open the Events page as a whole rather than
+the one event that was tapped. We have not yet gone back to the tester to ask
+whether the result is what he had in mind.
+
+**What we took from it.** We had tested the site mostly as its builders, going
+page by page. He used it the way a visitor does: one page, one question
+("what is here?"). The lesson is to put related things where the visitor
+already is, not where they fit our menu.
+
 ## What we changed, in short
 
 | What testing showed | Status |
