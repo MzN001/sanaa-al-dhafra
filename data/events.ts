@@ -27,12 +27,27 @@ export type RegionEvent = {
   about: Bilingual;
   /** Short chips: what happens there. */
   highlights: Bilingual[];
+  /**
+   * What to search for in Google Maps to reach the venue. A search, not a pin:
+   * the festival sites have no fixed address, so the link opens the named place.
+   * Left out when no source names where the event is held.
+   */
+  map?: string;
   /** Usual time of year. */
   season: Bilingual;
   /** An edition with exact dates stated by a source (YYYY-MM-DD). */
   edition?: { label: Bilingual; start: string; end: string };
   organiser?: Bilingual;
+  /** Other entry conditions that are not a price (for example registration). */
   entry?: Bilingual;
+  /**
+   * Entry price, only when a page we opened states it. Left out when the
+   * organisers' pages say nothing: the card then says the price is not stated.
+   *   free  — entry is free
+   *   paid  — a ticket is needed
+   *   mixed — free to enter, with paid areas or shows
+   */
+  price?: { kind: "free" | "paid" | "mixed"; lines: Bilingual[]; note?: Bilingual; source: { url: string; name: string } };
   /** Official page for visitors (checked: it loads and is about this event). */
   link?: { url: string; label?: Bilingual };
   source: { url: string; name: string };
@@ -44,6 +59,7 @@ export const EVENTS_CHECKED_ON = "2026-12-19";
 export const EVENTS: RegionEvent[] = [
   {
     id: "liwa-international-festival",
+    map: "Tal Moreeb, Liwa, Abu Dhabi",
     kind: "family",
     name: { en: "Liwa International Festival 2027", ar: "مهرجان ليوا الدولي 2027" },
     place: { en: "Liwa desert, around Tal Moreeb dune", ar: "صحراء ليوا، حول تل مرعب" },
@@ -52,12 +68,25 @@ export const EVENTS: RegionEvent[] = [
     season: { en: "December to early January", ar: "من ديسمبر إلى أوائل يناير" },
     edition: { label: { en: "2027 edition", ar: "دورة 2027" }, start: "2026-12-11", end: "2027-01-02" },
     organiser: { en: "Department of Culture and Tourism – Abu Dhabi, with Liwa Sports Club and partners", ar: "دائرة الثقافة والسياحة – أبوظبي مع نادي ليوا الرياضي وشركاء" },
-    entry: { en: "General admission to the festival grounds is free. Some sports competitions, VIP areas and special events may charge separately.", ar: "الدخول العام إلى أرض المهرجان مجاني. قد تُفرض رسوم منفصلة على بعض المسابقات الرياضية ومناطق كبار الزوار والفعاليات الخاصة." },
+    price: {
+      kind: "mixed",
+      lines: [
+        { en: "Festival grounds, Liwa Walk, Liwa Souk and Heritage Village: free", ar: "أرض المهرجان وممشى ليوا وسوق ليوا والقرية التراثية: مجانًا" },
+        { en: "Liwa Village: AED 25 for ages 11 and above", ar: "قرية ليوا: 25 درهمًا لمن عمره 11 سنة فأكثر" },
+        { en: "Liwa Village: AED 10 for children aged 4 to 10 and seniors aged 60 and above", ar: "قرية ليوا: 10 دراهم للأطفال من 4 إلى 10 سنوات ولكبار السن من 60 سنة فأكثر" },
+        { en: "Liwa Village: free for children aged 3 and below and People of Determination", ar: "قرية ليوا: مجانًا للأطفال من 3 سنوات فأقل ولأصحاب الهمم" },
+        { en: "Liwa Village family pass (2 adults and 2 children aged 4 to 10): AED 65", ar: "تذكرة العائلة لقرية ليوا (بالغان وطفلان من 4 إلى 10 سنوات): 65 درهمًا" },
+        { en: "Shows are extra: Nitro Circus from AED 75, New Year's Eve concert from AED 195", ar: "العروض برسوم إضافية: نيترو سيركس من 75 درهمًا، وحفل ليلة رأس السنة من 195 درهمًا" },
+      ],
+      note: { en: "Some rides, sports competitions and VIP areas charge separately.", ar: "بعض الألعاب والمسابقات الرياضية ومناطق كبار الزوار برسوم منفصلة." },
+      source: { url: "https://www.khaleejtimes.com/uae/uaes-liwa-festival-2027-guide-free-entry-6000-drone-shows-camping-fireworks", name: "Khaleej Times, 14 Dec 2026" },
+    },
     link: { url: "https://liwainternationalfestival.ae/en", label: { en: "Official site", ar: "الموقع الرسمي" } },
     source: { url: "https://visitabudhabi.ae/en/events/liwa-international-festival", name: "Visit Abu Dhabi" },
   },
   {
     id: "al-dhafra-festival",
+    map: "Al Dhafra Festival, Madinat Zayed, Abu Dhabi",
     kind: "heritage",
     name: { en: "Al Dhafra Festival", ar: "مهرجان الظفرة" },
     place: { en: "Madinat Zayed (earlier rounds are held in Sweihan and Razeen, outside the region)", ar: "مدينة زايد (تقام الجولات الأولى في سويحان ورزين خارج المنطقة)" },
@@ -71,6 +100,7 @@ export const EVENTS: RegionEvent[] = [
   },
   {
     id: "al-sila-marine-festival",
+    map: "Al Sila, Al Dhafra Region, Abu Dhabi",
     kind: "marine",
     name: { en: "Al Sila Marine Festival", ar: "مهرجان السلع البحري" },
     place: { en: "Al Sila waterfront", ar: "الواجهة البحرية في السلع" },
@@ -84,6 +114,7 @@ export const EVENTS: RegionEvent[] = [
   },
   {
     id: "motn-al-dhafra",
+    map: "Al Mugheirah Bay, Al Mirfa, Abu Dhabi",
     kind: "family",
     name: { en: "Mother of the Nation Festival – Al Dhafra", ar: "مهرجان أم الإمارات – الظفرة" },
     place: { en: "Al Mugheirah Bay", ar: "خليج المغيرة" },
@@ -92,12 +123,23 @@ export const EVENTS: RegionEvent[] = [
     season: { en: "Late November to early December", ar: "من أواخر نوفمبر إلى أوائل ديسمبر" },
     edition: { label: { en: "10th festival, Al Dhafra dates", ar: "الدورة العاشرة، مواعيد الظفرة" }, start: "2026-11-28", end: "2026-12-02" },
     organiser: { en: "Department of Culture and Tourism – Abu Dhabi", ar: "دائرة الثقافة والسياحة – أبوظبي" },
-    entry: { en: "Ticketed. Check the official site for prices.", ar: "بتذاكر. راجع الموقع الرسمي لمعرفة الأسعار." },
+    price: {
+      kind: "paid",
+      lines: [
+        { en: "2025 edition: general admission from AED 25 online", ar: "دورة 2025: الدخول العام من 25 درهمًا عبر الإنترنت" },
+        { en: "2025 edition: day pass AED 100", ar: "دورة 2025: تذكرة اليوم الكامل 100 درهم" },
+        { en: "2025 edition: family and friends offer (3 + 1 free) AED 295", ar: "دورة 2025: عرض العائلة والأصدقاء (3 + 1 مجانًا) 295 درهمًا" },
+        { en: "2025 edition: AED 5 more at the door", ar: "دورة 2025: 5 دراهم إضافية عند الشراء من البوابة" },
+      ],
+      note: { en: "These are the 2025 prices. We could not find the 2026 prices for the Al Dhafra dates.", ar: "هذه أسعار دورة 2025. لم نجد أسعار 2026 لمواعيد الظفرة." },
+      source: { url: "https://www.zawya.com/en/press-release/events-and-conferences/motn-festival-kicks-off-with-an-interstellar-out-of-this-world-edition-r3fyuruk", name: "Festival press release on Zawya" },
+    },
     link: { url: "https://motn.ae", label: { en: "Official site", ar: "الموقع الرسمي" } },
     source: { url: "https://www.mediaoffice.abudhabi/en/tourism/organised-by-department-of-culture-and-tourism-abu-dhabi-10th-motn-festival-to-take-place-across-emirate/", name: "Abu Dhabi Media Office" },
   },
   {
     id: "dalma-historic-race",
+    map: "Dalma Island, Abu Dhabi",
     kind: "marine",
     name: { en: "Dalma Historic Race Festival", ar: "مهرجان سباق دلما التاريخي" },
     place: { en: "Dalma Island; the main race finishes at Al Mugheirah beach", ar: "جزيرة دلما؛ ينتهي السباق الرئيسي عند شاطئ المغيرة" },
@@ -111,6 +153,7 @@ export const EVENTS: RegionEvent[] = [
   },
   {
     id: "al-dhafra-dates-festival",
+    map: "Madinat Zayed, Al Dhafra Region, Abu Dhabi",
     kind: "heritage",
     name: { en: "Al Dhafra Dates Festival", ar: "مهرجان الظفرة للتمور" },
     place: { en: "Madinat Zayed", ar: "مدينة زايد" },
@@ -124,6 +167,7 @@ export const EVENTS: RegionEvent[] = [
   },
   {
     id: "liwa-dates-festival",
+    map: "Liwa, Al Dhafra Region, Abu Dhabi",
     kind: "heritage",
     name: { en: "Liwa Dates Festival", ar: "مهرجان ليوا للرطب" },
     place: { en: "Liwa", ar: "ليوا" },
@@ -132,11 +176,18 @@ export const EVENTS: RegionEvent[] = [
     season: { en: "July", ar: "يوليو" },
     edition: { label: { en: "22nd edition", ar: "الدورة الثانية والعشرون" }, start: "2026-07-14", end: "2026-07-23" },
     organiser: { en: "Abu Dhabi Heritage Authority", ar: "هيئة أبوظبي للتراث" },
+    price: {
+      kind: "free",
+      lines: [{ en: "Entry is free for all visitors (2026 edition)", ar: "الدخول مجاني لجميع الزوار (دورة 2026)" }],
+      note: { en: "Reported by a travel news site; the official announcement does not mention entry.", ar: "بحسب موقع أخبار سفر؛ الإعلان الرسمي لا يذكر الدخول." },
+      source: { url: "https://curlytales.com/middle-east/experiences/nearly-tonnes-of-fresh-dates-arrive-on-day-one-of-liwa-date-festival-in-al-dhafra/", name: "Curly Tales, 17 Jul 2026" },
+    },
     link: { url: "https://www.mediaoffice.abudhabi/en/arts-culture/under-the-patronage-of-mansour-bin-zayed-22nd-liwa-dates-festival-to-take-place-in-al-dhafra-region/", label: { en: "Official announcement", ar: "الإعلان الرسمي" } },
     source: { url: "https://www.mediaoffice.abudhabi/en/arts-culture/under-the-patronage-of-mansour-bin-zayed-22nd-liwa-dates-festival-to-take-place-in-al-dhafra-region/", name: "Abu Dhabi Media Office" },
   },
   {
     id: "al-dhafra-book-festival",
+    map: "Madinat Zayed, Al Dhafra Region, Abu Dhabi",
     kind: "culture",
     name: { en: "Al Dhafra Book Festival", ar: "مهرجان الظفرة للكتاب" },
     place: { en: "Public Park, Madinat Zayed", ar: "الحديقة العامة، مدينة زايد" },
@@ -163,6 +214,7 @@ export const EVENTS: RegionEvent[] = [
   },
   {
     id: "al-yasat-festival",
+    map: "Al Sila, Al Dhafra Region, Abu Dhabi",
     kind: "marine",
     name: { en: "Al Yasat Festival", ar: "مهرجان الياسات" },
     place: { en: "Al Sila waterfront", ar: "الواجهة البحرية في السلع" },
@@ -176,6 +228,7 @@ export const EVENTS: RegionEvent[] = [
   },
   {
     id: "al-dhafra-maritime-festival",
+    map: "Al Mugheirah Beach, Al Mirfa, Abu Dhabi",
     kind: "marine",
     name: { en: "Al Dhafra Maritime Festival", ar: "مهرجان الظفرة البحري" },
     place: { en: "Al Mugheirah coast, near Al Mirfa", ar: "ساحل المغيرة، قرب المرفأ" },
@@ -186,5 +239,22 @@ export const EVENTS: RegionEvent[] = [
     organiser: { en: "Abu Dhabi Heritage Authority and Abu Dhabi Marine Sports Club", ar: "هيئة أبوظبي للتراث ونادي أبوظبي للرياضات البحرية" },
     link: { url: "https://www.mediaoffice.abudhabi/en/arts-culture/under-the-patronage-of-hamdan-bin-zayed-16th-al-dhafra-maritime-festival-to-take-place/", label: { en: "Official announcement", ar: "الإعلان الرسمي" } },
     source: { url: "https://www.mediaoffice.abudhabi/en/arts-culture/under-the-patronage-of-hamdan-bin-zayed-16th-al-dhafra-maritime-festival-to-take-place/", name: "Abu Dhabi Media Office" },
+  },
+  {
+    id: "lammat-ramadan-al-dhafra",
+    map: "Madinat Zayed, Al Dhafra Region, Abu Dhabi",
+    kind: "family",
+    name: { en: "Lammat Ramadan – Al Dhafra", ar: "لمّة رمضان – الظفرة" },
+    place: { en: "Madinat Zayed Park", ar: "حديقة مدينة زايد" },
+    about: { en: "A Ramadan evening festival in the park with performances, food and markets, open from 8pm to 2am.", ar: "مهرجان رمضاني مسائي في الحديقة يضم عروضًا ومأكولات وأسواقًا، من 8 مساءً إلى 2 صباحًا." },
+    highlights: [{ en: "Performances", ar: "عروض" }, { en: "Food", ar: "مأكولات" }, { en: "Markets", ar: "أسواق" }],
+    season: { en: "During Ramadan", ar: "خلال شهر رمضان" },
+    edition: { label: { en: "2026 edition", ar: "دورة 2026" }, start: "2026-02-20", end: "2026-03-01" },
+    price: {
+      kind: "paid",
+      lines: [{ en: "A ticket is needed to enter. The amount was not published in the pages we could open.", ar: "الدخول بتذكرة. لم يُنشر المبلغ في الصفحات التي تمكنّا من فتحها." }],
+      source: { url: "https://www.khaleejtimes.com/uae/ramadan-festival-to-kick-off-across-abu-dhabi-performances-food-markets", name: "Khaleej Times, 9 Feb 2026" },
+    },
+    source: { url: "https://www.khaleejtimes.com/uae/ramadan-festival-to-kick-off-across-abu-dhabi-performances-food-markets", name: "Khaleej Times" },
   },
 ];

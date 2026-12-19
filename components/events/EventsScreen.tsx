@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Building2, CalendarDays, CalendarRange, Info, MapPin, Ticket } from "lucide-react";
+import { ArrowUpRight, Banknote, Building2, Navigation, CalendarDays, CalendarRange, Info, MapPin, Ticket } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Segmented } from "@/components/checkout/fields";
 import { PageHeader } from "@/components/shell/PageHeader";
@@ -21,11 +21,19 @@ const STR = {
     where: "Where",
     organiser: "Organised by",
     entry: "Entry",
+    price: "Price",
+    free: "Free entry",
+    paid: "Ticket needed",
+    mixed: "Free entry, some areas paid",
+    unknown: "Price not stated",
+    unknownBody: "The organisers' pages do not say whether entry is free or paid. Check the official page before you go.",
+    priceSource: "Price source",
     dates: "Dates",
     onNow: "On now",
     upcoming: "Coming up",
     ended: "This edition has ended",
     official: "Official page",
+    map: "Open in Google Maps",
     officialNew: "opens in a new tab",
     noLink: "No official page found yet",
     source: "Where this is stated",
@@ -44,11 +52,19 @@ const STR = {
     where: "أين",
     organiser: "الجهة المنظمة",
     entry: "الدخول",
+    price: "السعر",
+    free: "الدخول مجاني",
+    paid: "الدخول بتذكرة",
+    mixed: "الدخول مجاني، وبعض المناطق برسوم",
+    unknown: "السعر غير مذكور",
+    unknownBody: "صفحات المنظمين لا تذكر إن كان الدخول مجانيًا أو برسوم. راجع الصفحة الرسمية قبل الذهاب.",
+    priceSource: "مصدر السعر",
     dates: "التواريخ",
     onNow: "قائمة الآن",
     upcoming: "قريبًا",
     ended: "انتهت هذه الدورة",
     official: "الصفحة الرسمية",
+    map: "افتح في خرائط Google",
     officialNew: "تفتح في تبويب جديد",
     noLink: "لم نجد صفحة رسمية بعد",
     source: "مصدر هذه المعلومة",
@@ -210,7 +226,40 @@ function EventCard({ e, phase, s }: { e: RegionEvent; phase: Phase; s: S }) {
         )}
       </dl>
 
-      <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-5">
+      <section aria-label={s.price} className="mt-4 rounded-card border border-line bg-cream-deep/50 p-4">
+        <div className="flex flex-wrap items-center gap-2">
+          <Banknote aria-hidden className="size-4 text-accent-ink" />
+          <h3 className="text-[0.75rem] font-semibold tracking-[0.05em] text-ink-muted uppercase">{s.price}</h3>
+          <span
+            className={cn(
+              "inline-flex h-7 items-center rounded-full px-2.5 text-[0.8125rem] font-semibold",
+              e.price ? (e.price.kind === "paid" ? "bg-accent text-on-accent" : "bg-[var(--brand)] text-[var(--on-brand)]") : "border border-line-strong text-ink-muted",
+            )}
+          >
+            {e.price ? s[e.price.kind] : s.unknown}
+          </span>
+        </div>
+        {e.price ? (
+          <>
+            <ul className="mt-3 flex flex-col gap-1.5 text-[0.9375rem] leading-snug text-ink">
+              {e.price.lines.map((p) => (
+                <li key={p.en} className="flex gap-2">
+                  <span aria-hidden className="mt-2 size-1 shrink-0 rounded-full bg-ink-subtle" />
+                  <span className="tabular min-w-0">{l(p)}</span>
+                </li>
+              ))}
+            </ul>
+            {e.price.note && <p className="mt-2 text-[0.8125rem] text-ink-muted">{l(e.price.note)}</p>}
+            <a href={e.price.source.url} target="_blank" rel="noopener noreferrer" className="link mt-1 inline-flex min-h-9 items-center text-[0.8125rem] text-ink-muted">
+              {s.priceSource}: {e.price.source.name}
+            </a>
+          </>
+        ) : (
+          <p className="mt-2 text-[0.875rem] text-ink-muted">{s.unknownBody}</p>
+        )}
+      </section>
+
+      <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-2 pt-5">
         {e.link ? (
           <a
             href={e.link.url}
@@ -225,7 +274,19 @@ function EventCard({ e, phase, s }: { e: RegionEvent; phase: Phase; s: S }) {
         ) : (
           <span className="text-[0.875rem] text-ink-subtle">{s.noLink}</span>
         )}
-        <a href={e.source.url} target="_blank" rel="noopener noreferrer" className="link inline-flex min-h-11 items-center text-[0.8125rem] text-ink-muted">
+        {e.map && (
+          <a
+            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.map)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong px-4 text-[0.9375rem] font-medium text-ink transition-colors hover:border-accent hover:text-accent-ink"
+          >
+            <Navigation aria-hidden className="size-4" />
+            {s.map}
+            <span className="sr-only">({s.officialNew})</span>
+          </a>
+        )}
+        <a href={e.source.url} target="_blank" rel="noopener noreferrer" className="link ms-auto inline-flex min-h-11 items-center text-[0.8125rem] text-ink-muted">
           {s.source}: {e.source.name}
         </a>
       </div>
