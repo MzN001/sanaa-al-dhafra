@@ -148,6 +148,13 @@ the Sanaa number, tap a few buttons, and the listing is published on the site
 with their own WhatsApp number on it. Buyers then contact them directly from
 the listing.
 
+<p align="center">
+  <img src="docs/list-on-whatsapp.jpg" alt="The listing page with three ways to list: Speak, Type it instead, and List on WhatsApp" width="100%">
+</p>
+
+On the site's listing page, "List on WhatsApp" sits beside "Speak" and "Type it
+instead". It opens the chat with the Sanaa bot.
+
 > **Who can use it today:** we are a student team on a limited budget, so the bot runs on Meta's free test number. That number only works with a small set of selected phone numbers, which for now are the team's own. A message from any other number gets no reply. Everything else about the bot is real: it publishes real listings to the live site.
 
 The chat is in Arabic or English and takes eight short steps, almost all of
@@ -177,7 +184,7 @@ How it is built, and its limits today:
 - **It only talks to sellers.** The bot never messages visitors and sends sellers no order notifications. Visitors reach a seller through the "Message on WhatsApp" button on the listing.
 - **Listings stay.** Listings, photos and chat progress are stored in Upstash Redis, so they no longer disappear from the live site.
 - **Selected numbers only, for now.** Because of a limited budget it runs on Meta's free test number, which works only with the few phone numbers registered with the app. Opening it to every seller needs a real business number approved by Meta.
-- **Started from WhatsApp, not from the site yet.** A "Chat on WhatsApp" button on the website that opens the bot is not built yet.
+- **One tap from the site.** The "List on WhatsApp" button on the listing page opens the bot's chat with "hi" ready to send.
 
 Setup is in [docs/WHATSAPP.md](docs/WHATSAPP.md); where the work stands is in [docs/HANDOFF-WHATSAPP.md](docs/HANDOFF-WHATSAPP.md).
 
@@ -204,7 +211,6 @@ Setup is in [docs/WHATSAPP.md](docs/WHATSAPP.md); where the work stands is in [d
 ## Where it's going
 
 - A real, Meta-approved business number for the WhatsApp bot, so any seller can use it, with the Sanaa name and logo on the chat.
-- A "Chat on WhatsApp" button on the website that opens the bot.
 - More towns, more sellers, and seller-owned photos in place of illustrative ones.
 
 ## What it does
@@ -212,7 +218,7 @@ Setup is in [docs/WHATSAPP.md](docs/WHATSAPP.md); where the work stands is in [d
 | | |
 | --- | --- |
 | 🎙️ **List by voice or by typing** | A seller says or writes one sentence, in Arabic or English. Sanaa turns it into a listing in both languages, with the town and price filled in. |
-| 💬 **List on WhatsApp** | A seller chats with the Sanaa number, taps through eight short steps in Arabic or English, and the listing is published with their own WhatsApp number. |
+| 💬 **List on WhatsApp** | From the listing page or straight from WhatsApp, a seller chats with the Sanaa bot, taps through eight short steps in Arabic or English, and the listing is published with their own WhatsApp number. |
 | 🛍️ **Marketplace of real local businesses and sellers** | Listings from real community sellers, plus 25 real Al Dhafra businesses from public sources, each with its source link, a Call button, and WhatsApp only where the business publishes one. |
 | 🧭 **Trip planner** | Pick a vehicle, how much time you have and what you enjoy. Sanaa suggests a route between local places. |
 | 🎪 **Events and festivals** | Twelve Al Dhafra festivals and public events with dates, place, prices, a Google Maps link, the official page and what is known about access. |
@@ -234,7 +240,7 @@ Setup is in [docs/WHATSAPP.md](docs/WHATSAPP.md); where the work stands is in [d
 </p>
 
 <p align="center">
-  <img src="docs/phone-type-v2.jpg" alt="Phone: type a listing in Arabic or English" width="31%">
+  <img src="docs/phone-list-v3.jpg" alt="Phone listing page: Speak, Type it instead and List on WhatsApp" width="31%">
   &nbsp;
   <img src="docs/phone-market-v2.jpg" alt="Phone: a tester's listing in the marketplace, with the Real user badge and the bottom tab bar" width="31%">
   &nbsp;
