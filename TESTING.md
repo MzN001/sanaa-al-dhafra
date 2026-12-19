@@ -57,7 +57,10 @@ recorded, it says so rather than guessing.
 - Result on the site: two product listings (honey, dates), each in Arabic and
   English, with their mobile number as the contact.
 - Device, date of the session, time taken and where they got stuck: not recorded.
-- Their own words: not recorded.
+- Their own words (a message to the team, in Arabic):
+  «تدري وش بيكون حلو يا خوي؟ لو يضيفون ميزة الفعاليات، بتطلع رهيبة مرة!»
+  In English: "You know what would be nice, brother? If they add an events
+  feature, it would turn out really great!"
 
 ### Tester 2: Abdul Rehman, tourism services, Liwa
 
@@ -100,6 +103,10 @@ These are our own conclusions from what the two testers listed and asked for.
   database (Upstash Redis), so a new listing stays.
 - **Both languages were used.** One tester chose Arabic and the other English,
   which supports keeping the two languages equal.
+- **A seller asked for events.** Abdullah told us an events feature would make
+  the site much better (his words are above). **On the site:** an Events page
+  with twelve Al Dhafra festivals, each with dates, place, prices, a map link
+  and the official page, and an Events row on the Explore page.
 
 
 ## From one comment to a change: the Events row
@@ -161,6 +168,7 @@ already is, not where they fit our menu.
 | Listings on the live site disappeared | Changed: stored in a database |
 | Sellers already run their business in WhatsApp and have no photo ready | Changed: a seller can now list by chatting on WhatsApp, with photos optional (see README, "List on WhatsApp") |
 | On a phone, the Explore map was cramped and showed no events (a friend of the team, see below) | Changed the same day: a wider map that slides, and an Events row |
+| A seller said an events feature would make the site better (Abdullah) | On the site: an Events page with twelve festivals, and an Events row on Explore |
 | One description with two products | Not changed yet |
 
 ## Our own testing on phones (the team, 19 December 2026)
