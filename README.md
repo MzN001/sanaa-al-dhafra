@@ -76,12 +76,6 @@ Their listings are live in the marketplace today.
 himself on WhatsApp. Both plans arrived with a named route, the distance, the
 driving time and a link to every stop.
 
-<p align="center">
-  <img src="docs/tester-trip-abdullah.png" alt="Abdullah's planned trip as it arrived in WhatsApp" width="48%">
-  &nbsp;
-  <img src="docs/tester-trip-abdul-rehman.jpg" alt="Abdul Rehman's planned trip as it arrived in WhatsApp" width="40%">
-</p>
-
 **What we learned and changed:**
 
 - A "starting from" price did not fit one fixed figure, so listings now show a price range.
