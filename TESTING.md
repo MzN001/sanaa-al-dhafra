@@ -39,7 +39,7 @@ flow, in December 2026. Both agreed to have their listing and mobile number
 shown on the site. They are not named in this document. Their listings are
 live in the marketplace: https://sanaa-al-dhafra.vercel.app/marketplace/
 
-![The testers' listings in the marketplace](docs/tester-listings-dec18.jpg)
+![The testers' listings in the marketplace](docs/tester-listings-dec19.jpg)
 
 Only what was reported back to us is written here. Where something was not
 recorded, it says so rather than guessing.

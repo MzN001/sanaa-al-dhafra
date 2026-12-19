@@ -8,7 +8,7 @@
 </h1>
 
 <p align="center">
-  <b>The local marketplace and trip planner of Al Dhafra, Abu Dhabi.</b><br>
+  <b>The local marketplace, events guide and trip planner of Al Dhafra, Abu Dhabi.</b><br>
   Farms, home kitchens, craft makers and hosts list what they sell by speaking or typing,<br>
   in Arabic or English, and Sanaa writes the listing in both languages.
 </p>
@@ -53,7 +53,7 @@ WhatsApp. No forms, no app to download, no middleman taking a cut.
 | 🧵 | **Home kitchens and craft makers** (sadu, talli, bakhoor, luqaimat) | A way to sell from home, including for sellers who are more comfortable speaking than typing. |
 | ⛺ | **Hosts** (desert camps, farm visits, majlis dining, guides) | Bookings from visitors who are already planning a route past their door. |
 | 🚙 | **Visitors and road-trippers** | Real local places instead of the same five hotels, and a route built around their car, their time and their interests. |
-| 👨‍👩‍👧 | **Families, elders and People of Determination** | Large text, sunlight contrast, read-aloud and an accessibility filter built in from the first screen, not bolted on. |
+| 👨‍👩‍👧 | **Families, elders and People of Determination** | Large text, sunlight contrast, read-aloud and an accessibility filter one tap away on every screen, plus an events guide that says what is known about access before they travel. |
 | 🏛️ | **The region** | Spending that stays local and spreads across all six towns instead of pooling in one. |
 
 ## Tested by real people
@@ -63,7 +63,7 @@ Arabic and one in English, and their listings are live in the marketplace
 today: honey and dates from Madinat Zayed, and tourism services in Liwa.
 
 <p align="center">
-  <img src="docs/tester-listings-dec18.jpg" alt="Marketplace showing the listings made by the two testers" width="100%">
+  <img src="docs/tester-listings-dec19.jpg" alt="Marketplace showing the listings made by the two testers" width="100%">
 </p>
 
 What we learned from them, and what we are changing because of it, is written
@@ -73,28 +73,31 @@ up in [TESTING.md](TESTING.md).
 
 Many of the people Sanaa is meant for are older sellers, people with low
 vision, people who find reading or typing hard, and families travelling with a
-wheelchair or small children. So the accessibility tools are not hidden in a
-settings page. They sit in a **Comfort bar at the very top of every screen**,
-as four large switches with an icon and a word each, and the choices are
-remembered on the device.
+wheelchair or small children. We want every one of them to be able to use the
+site and enjoy the region, not only the people who find screens easy. So the
+accessibility tools are not hidden in a settings page. They sit in an
+**Accessibility bar on the left edge of every screen**: one tab that the
+visitor opens and closes whenever they like. Inside are four large switches
+with an icon and a word each, and the choices are remembered on the device.
 
 | Switch | What it does | Who it helps |
 | --- | --- | --- |
 | **Large text** | Makes everything on the site 20% bigger, and the layout reflows so nothing is cut off. | Elders and anyone with weak eyesight. |
 | **Sunlight contrast** | Switches to a strong black-and-white look with thick outlines and no glass or shadow effects. | Low vision, and anyone reading a phone outdoors in desert sun. |
-| **Read aloud** | Adds a listen button to cards and steps, read in Arabic or English. | People who cannot read small text, or who read little. |
-| **Easy access & family** | Shows only places that fit your needs, such as wheelchair access, a paved path or child-friendly. | Wheelchair users, families with strollers, visitors with elders. |
+| **Read aloud** | Adds a listen button to pages, cards and steps, and speaks the listing steps out loud, in Arabic or English, in a natural voice. | People who cannot read small text, or who read little. |
+| **Easy access & family** | Shows only places and events that fit your needs, such as wheelchair access, a paved path or child-friendly. | Wheelchair users, families with strollers, visitors with elders. |
 
 **Listing without reading or typing**
 
 - A seller can make a whole listing **by speaking**, in their own Arabic. Typing is there as an equal choice for people who cannot or prefer not to speak.
-- A **recorded Arabic voice guide** explains each step out loud. If a device cannot play it, the same instructions appear as text on screen.
+- With **Read aloud** switched on, each step is explained out loud in Arabic or English. Every step also has its own "Hear instructions" button, and the same instructions are always on screen as text.
+- The demo on the listing page plays with sound in Arabic, English and Urdu, with a Mute button for anyone who prefers it silent.
 - The phone number step uses a **big on-screen number pad** instead of a small keyboard.
 - Steps are short, one question at a time, with one large main button.
 
 **Easier for hands and eyes**
 
-- Buttons and links are large: at least 44 px everywhere, and 56 px in the Comfort bar, so they are easy to hit with shaky or large fingers.
+- Buttons and links are large: at least 44 px almost everywhere, and 56 px for the switches in the Accessibility bar, so they are easy to hit with shaky or large fingers.
 - Meaning is never carried by colour alone. Every control has an icon and a text label, which also helps colour-blind users.
 - Light and dark themes, plus the high-contrast mode.
 - Animations switch off for people who have asked their device to reduce motion.
@@ -107,14 +110,36 @@ remembered on the device.
 **What we have not done yet:** the site has not had a formal accessibility audit or testing with screen-reader users, so we do not claim a WCAG level. That is the next step.
 
 <p align="center">
-  <img src="docs/access-filter-dec18.jpg" alt="Easy access filter switched on with Wheelchair chosen: links to the places and the map, and the five matching places" width="100%">
+  <img src="docs/access-filter-dec19.jpg" alt="The Accessibility bar open on the left of the marketplace, with the Easy access filter on and Wheelchair chosen: the list narrows to the five matching places" width="100%">
 </p>
 
-The "Easy access & family" switch narrows the marketplace and the map to places whose own page, or Abu Dhabi's official tourism listing, states the feature. Each of those listings links to where it is stated.
+The "Easy access & family" switch narrows the marketplace, the map and the events list to entries whose own page, or Abu Dhabi's official tourism listing, states the feature. Each of those listings links to where it is stated. We never guess: where an organiser says nothing about wheelchair access, the site says exactly that and suggests asking before the trip.
+
+## Events and festivals
+
+Al Dhafra's year is full of festivals, and most visitors only hear about one of
+them. The **Events** page puts twelve of the region's festivals and public
+events in one place, from the Al Dhafra Festival and the Liwa Dates Festival to
+the sea festivals near Al Mirfa, at Al Sila and on Dalma Island.
+
+<p align="center">
+  <img src="docs/events-dec19.jpg" alt="Events page: the Al Dhafra Festival and Liwa International Festival cards with dates, place, organiser, wheelchair access, prices and links" width="100%">
+</p>
+
+Each event card shows:
+
+- **When and where**, with the dates of the current or latest edition and who organises it.
+- **Price**: free entry, ticketed, or free with some paid areas, with the ticket prices where a source states them and a link to that source.
+- **Open in Google Maps**, so a family can check the drive before leaving.
+- **The official page**, where one exists, to confirm dates and book.
+- **Kid-friendly** and **Wheelchair access** lines, so families, elders and People of Determination know what to expect before they travel.
+
+Every fact on the page was read on the source it links to, and anything we could not confirm is left out rather than guessed. Dates change every year, so the page shows when the details were last checked and tells visitors to confirm on the official page.
 
 ## Why it stands out
 
-- **Voice first, Arabic first.** The listing flow was designed for someone who has never filled in an online form. A recorded Arabic voice guide talks them through every step.
+- **Voice first, Arabic first.** The listing flow was designed for someone who has never filled in an online form. With Read aloud on, an Arabic voice talks them through every step.
+- **Open to everyone.** Elders, people with low vision, people who read little and families with a wheelchair or small children get the same site as everyone else, with the tools they need one tap away.
 - **Bilingual by default.** Every listing exists in Arabic and English from the moment it is published, with a proper right-to-left layout rather than a translated afterthought.
 - **Honest by design.** Listed businesses are real, each with a link to its public source. WhatsApp buttons appear only where the business publishes a number. Illustrative photos are labelled as illustrative.
 - **Built for the phone in your hand.** Bottom tabs, a side menu and a big welcome popup make it feel like an app, with nothing to install.
@@ -133,26 +158,28 @@ The "Easy access & family" switch narrows the marketplace and the map to places 
 | 🎙️ **List by voice or by typing** | A seller says or writes one sentence, in Arabic or English. Sanaa turns it into a listing in both languages, with the town and price filled in. |
 | 🛍️ **Marketplace of real local businesses and sellers** | Listings from real community sellers, plus 25 real Al Dhafra businesses from public sources, each with its source link, a Call button, and WhatsApp only where the business publishes one. |
 | 🧭 **Trip planner** | Pick a vehicle, how much time you have and what you enjoy. Sanaa suggests a route between local places. |
-| 🔊 **Arabic voice guide** | Recorded Arabic narration walks sellers through every step, for people who prefer listening to reading. |
-| ♿ **Comfort controls** | Large text, sunlight contrast, read-aloud, and an accessibility and family filter on every page. |
+| 🎪 **Events and festivals** | Twelve Al Dhafra festivals and public events with dates, place, prices, a Google Maps link, the official page and what is known about access. |
+| 🧾 **Orders and passes** | A visitor's own orders and booking passes on one page, with order numbers and status. |
+| 🔊 **Read aloud in Arabic and English** | Pages, cards and listing steps can be read out loud in a natural voice, for people who prefer listening to reading. |
+| ♿ **Accessibility bar** | Large text, sunlight contrast, read-aloud, and an accessibility and family filter, in a bar on the left of every page that opens and closes. |
 | 📱 **Feels like an app on phones** | Bottom tab bar, slide-in side menu, and a big welcome popup in both languages. |
 
 ## Screenshots
 
 <p align="center">
-  <img src="docs/home-dec18.jpg" alt="Home page: seller-first hero, the rotating feature card and the QR button in the header" width="100%">
+  <img src="docs/home-dec19.jpg" alt="Home page: Say what you sell, Sanaa writes it for you, with the rotating feature card and the Accessibility tab on the left edge" width="100%">
 </p>
 
 <p align="center">
-  <img src="docs/phone-welcome-dec18.jpg" alt="Phone: Sanaa welcome popup, sell or host, or visiting" width="31%">
+  <img src="docs/phone-welcome-dec19.jpg" alt="Phone: Sanaa welcome popup, sell or host, or visiting" width="31%">
   &nbsp;
-  <img src="docs/phone-type-dec18.jpg" alt="Phone: type a listing in Arabic or English" width="31%">
+  <img src="docs/phone-type-dec19.jpg" alt="Phone: type a listing in Arabic or English" width="31%">
   &nbsp;
-  <img src="docs/phone-market-dec18.jpg" alt="Phone: a tester's listing in the marketplace, with the Real user badge and the bottom tab bar" width="31%">
+  <img src="docs/phone-market-dec19.jpg" alt="Phone: a tester's listing in the marketplace, with the Real user badge and the bottom tab bar" width="31%">
 </p>
 
 <p align="center">
-  <img src="docs/plan-dec18.jpg" alt="Plan Your Trip page" width="100%">
+  <img src="docs/plan-dec19.jpg" alt="Plan Your Trip page" width="100%">
 </p>
 
 ## Good to know
@@ -193,6 +220,8 @@ deployed server build.
 | `/plan` | `components/landing/PlanScreen` (visitor trip planner) |
 | `/explore` | `components/explore/ExploreScreen` (map + routes; reads the store) |
 | `/marketplace` | `components/marketplace/MarketplaceScreen` |
+| `/events` | `components/events/EventsScreen` (festivals and public events; data in `data/events.ts`) |
+| `/orders` | `components/checkout/OrdersScreen` (the visitor's own orders and passes) |
 | `/voice-sell` | `components/voice/VoiceSellScreen` |
 | `/seller-hub` | `components/seller/SellerHubScreen` |
 | `/passport` | `components/passport/PassportScreen` |
@@ -204,10 +233,10 @@ All internal links use trailing slashes (`trailingSlash: true`).
 
 ## Shell
 
-From top to bottom, every page has:
+Every page has:
 
-1. **Comfort Bar** (`components/shell/ComfortBar.tsx`). This is the persistent accessibility strip. It is 56px tall (`--comfort-h`) plus a 1px hairline, and it is **not sticky**. It holds four switches: Large Text, Sunlight High-Contrast, Read-Aloud (ar-AE / en-US) and POD & Family Filter. When the POD filter is on, a row of need chips appears below it.
-2. **TopBar** (plus, under 768px, an app-style **bottom tab bar**, `components/shell/BottomTabs.tsx`). It is `sticky top-0 z-40` and its height is `--bar-h`: 64px on phones and 72px from 1024px up. The nav links collapse into the `MenuSheet` below 1100px. Offset your own sticky elements with `top-[calc(var(--bar-h)+1rem)]`.
+1. **Accessibility bar** (`components/shell/ComfortBar.tsx`). A tab fixed to the left edge that opens a panel and closes again; it starts closed, takes no space in the page and has no animation. The panel holds four switches: Large Text, Sunlight High-Contrast, Read-Aloud and POD & Family Filter. When the POD filter is on, the need chips and the links to the marketplace, map and events appear under the switches.
+2. **TopBar** (plus, under 768px, an app-style **bottom tab bar**, `components/shell/BottomTabs.tsx`). It is `sticky top-0 z-40` and its height is `--bar-h`: 64px on phones and 72px from 1024px up. The nav links collapse into the `MenuSheet` below 1280px. Offset your own sticky elements with `top-[calc(var(--bar-h)+1rem)]`.
 3. **`<main id="main">`**. It is already padded and capped at 1240px wide. The exception is `/`, which is full-bleed.
 4. **Footer**.
 
@@ -229,7 +258,7 @@ The opening animation is `components/shell/IntroReveal.tsx`. It plays once per s
   - `primary`: ink, turning orange on hover.
   - `secondary`: outline.
   - `accent`, `ghost`.
-- **Touch targets:** at least 44px everywhere; 56px in the Comfort Bar.
+- **Touch targets:** at least 44px almost everywhere (the phone Accessibility tab is a slim 18px handle); 56px for the Accessibility bar switches.
 
 ## Shared data store
 
