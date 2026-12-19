@@ -73,9 +73,32 @@ recorded, it says so rather than guessing.
 - Device, date of the session, time taken and where they got stuck: not recorded.
 - Their own words: not recorded.
 
+### Second round: planning a trip (19 December 2026)
+
+After the listing test, the same two testers tried the visitor side: plan a
+trip on the site and send it to themselves on WhatsApp. These were test plans,
+not trips they took. Each sent us a screenshot of the message the site made.
+
+| | Abdullah | Abdul Rehman |
+| --- | --- | --- |
+| What they did | Planned a trip and used "share on WhatsApp" to send it to himself | The same. He told us he chose stargazing as his interest. |
+| Route the site gave | "Liwa to Madinat Zayed and Back: Honey, Local Flavours & Desert Stars" | "Liwa to Madinat Zayed: Desert Nights, Starry Skies & Sweet Dates" |
+| Distance and driving time | 160 km, 2 h 10 min | 104 km, 1 h 50 min |
+| Stops | 4: Honey, small box (Madinat Zayed) · Maskoop Restaurant (Madinat Zayed) · Green Liwa Oasis Restaurant (Liwa) · Liwa Nights Bedouin Glamping Retreat (Liwa) | 5: a chocolate dates listing (Liwa) · Green Liwa Oasis Restaurant (Liwa) · Liwa Nights Bedouin Glamping Retreat (Liwa) · Qasr Al Sarab Desert Resort by Anantara (Liwa) · Honey, small box (Madinat Zayed) |
+| Result | The plan arrived in his WhatsApp with a link for every stop | The same |
+
+<p align="center">
+  <img src="docs/tester-trip-abdullah.png" alt="Abdullah's planned trip as it arrived in WhatsApp: four stops with a link each" width="48%">
+  &nbsp;
+  <img src="docs/tester-trip-abdul-rehman.jpg" alt="Abdul Rehman's planned trip as it arrived in WhatsApp: five stops with a link each" width="40%">
+</p>
+
+The device each used, how long it took and where they hesitated: not recorded.
+
 ### Evidence
 
 - The three live listings (link and screenshot above).
+- The two planned trips as they arrived in WhatsApp (screenshots above).
 - The listing data as stored: `lib/store/community-data.ts`.
 
 ## What we learned
@@ -103,6 +126,27 @@ These are our own conclusions from what the two testers listed and asked for.
   database (Upstash Redis), so a new listing stays.
 - **Both languages were used.** One tester chose Arabic and the other English,
   which supports keeping the two languages equal.
+- **Planning and sharing a trip worked start to finish.** Both testers got from
+  the planner to a message in their own WhatsApp: a named route, the distance,
+  the driving time and a link to each stop. A plan that can be forwarded is
+  what makes it useful to a family deciding where to go, so we are keeping
+  "share on WhatsApp" as the main action after a plan.
+- **A seller's listing really does become a stop.** Abdullah's own honey
+  listing came up as a stop in both plans, and a listing made that same day
+  through the WhatsApp chat (the chocolate dates) was the first stop in Abdul
+  Rehman's. This is the link between the two sides of the site working as
+  intended: a listing made in the morning is on a visitor's route the same day.
+- **Listing titles need tidying.** That chocolate dates stop appears in the
+  shared plan under the whole sentence its seller typed, not a short name. It
+  looks wrong in a message meant to be forwarded. **To change:** shorten what a
+  seller types into a proper title.
+- **Two different choices gave two different routes.** The plans share three
+  stops but differ in length (160 km and 104 km) and in theme, so the planner
+  is responding to what the visitor picks. We did not record every choice each
+  tester made, so we cannot say more than that.
+- **The shared message says where, not when.** It lists the stops and the total
+  distance, but not how long to spend at each stop or which car the route
+  suits. **To change:** add the vehicle and a line per stop.
 - **A seller asked for events.** Abdullah told us an events feature would make
   the site much better (his words are above). **On the site:** an Events page
   with twelve Al Dhafra festivals, each with dates, place, prices, a map link
@@ -169,6 +213,8 @@ already is, not where they fit our menu.
 | Sellers already run their business in WhatsApp and have no photo ready | Changed: a seller can now list by chatting on WhatsApp, with photos optional (see README, "List on WhatsApp") |
 | On a phone, the Explore map was cramped and showed no events (a friend of the team, see below) | Changed the same day: a wider map that slides, and an Events row |
 | A seller said an events feature would make the site better (Abdullah) | On the site: an Events page with twelve festivals, and an Events row on Explore |
+| A typed sentence shows up as a stop's name in a shared trip | Not changed yet |
+| The shared trip message does not say which car or how long per stop | Not changed yet |
 | One description with two products | Not changed yet |
 
 ## Our own testing on phones (the team, 19 December 2026)
