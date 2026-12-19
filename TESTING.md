@@ -36,10 +36,9 @@ stuck. Ask them to think out loud, or to send a voice note / screen recording.
 
 ## Record
 
-Three real people outside the team tested the site in December 2026. Two of
-them tested the working core, the seller listing flow, and agreed to have their
-listing and mobile number shown on the site. The third tested the visitor side
-on his own phone. They are not named in this document. Their listings are
+Two real people outside the team, Abdullah and Abdul Rehman, tested the working
+core, the seller listing flow, in December 2026. Both agreed to have their
+name, their listing and their mobile number shown. Their listings are
 live in the marketplace: https://sanaa-al-dhafra.vercel.app/marketplace/
 
 ![The testers' listings in the marketplace](docs/tester-listings-dec19.jpg)
@@ -47,7 +46,7 @@ live in the marketplace: https://sanaa-al-dhafra.vercel.app/marketplace/
 Only what was reported back to us is written here. Where something was not
 recorded, it says so rather than guessing.
 
-### Tester 1: seller of honey and dates, Madinat Zayed
+### Tester 1: Abdullah, seller of honey and dates, Madinat Zayed
 
 - Relation to team: outside the team.
 - What they did: made a listing themselves, **in Arabic**.
@@ -60,7 +59,7 @@ recorded, it says so rather than guessing.
 - Device, date of the session, time taken and where they got stuck: not recorded.
 - Their own words: not recorded.
 
-### Tester 2: tourism services, Liwa
+### Tester 2: Abdul Rehman, tourism services, Liwa
 
 - Relation to team: outside the team.
 - What they did: made a listing themselves, **in English**.
@@ -71,29 +70,9 @@ recorded, it says so rather than guessing.
 - Device, date of the session, time taken and where they got stuck: not recorded.
 - Their own words: not recorded.
 
-### Tester 3: visitor on an Android phone
-
-- Relation to team: outside the team.
-- When: 19 December 2026.
-- What they did: opened the live site on their own Android phone, used the
-  Explore page (the map and the listings under it), and sent us a screenshot
-  with comments on WhatsApp.
-- What they reported: under the map they saw only product listings, and asked
-  for events to be shown the same way. The map itself was cramped on the phone:
-  the town names sat on top of each other.
-- Their own words (WhatsApp, about the row under the map): "I see listings of
-  product", then "Below that another same scroll card with title events".
-- What we changed, the same day:
-  - An **Events** row now sits under the listings row on the Explore page, with
-    the same card size, one card per festival.
-  - The phone map is now a wider canvas that slides sideways, so the towns are
-    further apart and their names no longer overlap.
-- Time taken and where else they hesitated: not recorded.
-
 ### Evidence
 
 - The three live listings (link and screenshot above).
-- Tester 3's changes on the live Explore page, on a phone: https://sanaa-al-dhafra.vercel.app/explore/ (screenshot in the README, "Phone Explore page").
 - The listing data as stored: `lib/store/community-data.ts`.
 
 ## What we learned
@@ -121,17 +100,16 @@ These are our own conclusions from what the two testers listed and asked for.
   database (Upstash Redis), so a new listing stays.
 - **Both languages were used.** One tester chose Arabic and the other English,
   which supports keeping the two languages equal.
-- **Visitors look for events next to places.** Tester 3 expected events on the
-  Explore page, not only on their own page. **Changed:** see tester 3 above.
-- **A map that fits a desktop does not fit a phone.** Six towns in the width of
-  a phone were unreadable. **Changed:** see tester 3 above.
+
 
 ## From one comment to a change: the Events row
 
-This is the clearest case of a tester's comment turning into something on the
-live site, so it is written out in full.
+This is the clearest case of one comment turning into something on the live
+site, so it is written out in full. The comment came from a friend of the team
+who tried the site on his own Android phone on 19 December 2026. He is **not
+one of the two outside testers above** and is not counted as one.
 
-**What the tester saw.** Tester 3 opened the Explore page on his phone. Under
+**What he saw.** He opened the Explore page on his phone. Under
 the map there was one row of cards to swipe through, and every card was a
 product or a place. He wrote: "I see listings of product". Then he asked for
 "another same scroll card with title events" below it.
@@ -167,7 +145,7 @@ towns, and zooming into a town and back out works. The desktop layout was
 confirmed unchanged.
 
 **What is still open.** The cards open the Events page as a whole rather than
-the one event that was tapped. We have not yet gone back to the tester to ask
+the one event that was tapped. We have not yet gone back to him to ask
 whether the result is what he had in mind.
 
 **What we took from it.** We had tested the site mostly as its builders, going
@@ -182,7 +160,7 @@ already is, not where they fit our menu.
 | A "starting from" price does not fit one fixed figure | Changed: price ranges on listings |
 | Listings on the live site disappeared | Changed: stored in a database |
 | Sellers already run their business in WhatsApp and have no photo ready | Changed: a seller can now list by chatting on WhatsApp, with photos optional (see README, "List on WhatsApp") |
-| On a phone, the Explore map was cramped and showed no events (tester 3) | Changed the same day: a wider map that slides, and an Events row |
+| On a phone, the Explore map was cramped and showed no events (a friend of the team, see below) | Changed the same day: a wider map that slides, and an Events row |
 | One description with two products | Not changed yet |
 
 ## Our own testing on phones (the team, 19 December 2026)
