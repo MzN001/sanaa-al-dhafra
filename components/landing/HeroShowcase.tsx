@@ -92,7 +92,7 @@ export function HeroShowcase() {
             visitors who asked for reduced motion; the clip pauses whenever it is off screen. */}
         <video
           ref={scene}
-          poster="/photos/hero-camp-poster.webp"
+          poster="/photos/hero-camp-poster.webp?v=3"
           aria-label={s.sceneLabel}
           width={720}
           height={720}
@@ -103,7 +103,7 @@ export function HeroShowcase() {
           disablePictureInPicture
           className="absolute inset-0 size-full object-cover"
         >
-          <source src="/video/hero-camp.mp4?v=2" type="video/mp4" />
+          <source src="/video/hero-camp.mp4?v=3" type="video/mp4" />
         </video>
       </div>
 
