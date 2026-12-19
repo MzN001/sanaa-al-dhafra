@@ -131,6 +131,16 @@ Each event card shows:
 
 Every fact on the page was read on the source it links to, and anything we could not confirm is left out rather than guessed. Dates change every year, so the page shows when the details were last checked and tells visitors to confirm on the official page.
 
+## Watch the video
+
+<p align="center">
+  <a href="https://youtu.be/XjwqhVxkDAw"><img src="https://img.youtube.com/vi/XjwqhVxkDAw/maxresdefault.jpg" alt="Watch the Sanaa Al Dhafra video on YouTube" width="80%"></a>
+</p>
+
+<p align="center">
+  <a href="https://youtu.be/XjwqhVxkDAw"><b>▶ Watch Sanaa Al Dhafra on YouTube</b></a>
+</p>
+
 ## Why it stands out
 
 - **Voice first, Arabic first.** The listing flow was designed for someone who has never filled in an online form. With Read aloud on, an Arabic voice talks them through every step.
@@ -162,7 +172,7 @@ Every fact on the page was read on the source it links to, and anything we could
 ## Screenshots
 
 <p align="center">
-  <img src="docs/home-dec19.jpg" alt="Home page: Say what you sell, Sanaa writes it for you, with the rotating feature card and the Accessibility tab on the left edge" width="100%">
+  <img src="docs/home-cards-dec19.jpg" alt="Home page: Say what you sell, Sanaa writes it for you, with the rotating feature card, the card that cycles through marketplace listings, and the Accessibility tab on the left edge" width="100%">
 </p>
 
 <p align="center">
