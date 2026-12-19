@@ -16,9 +16,7 @@ import { QuietPanel } from "./QuietPanel";
 import { LANDING } from "./strings";
 
 /** How long each marketplace listing stays on the small top card. */
-const HOST_MS = 4000;
-/** How many listings the small top card cycles through. */
-const HOST_MAX = 10;
+const HOST_MS = 2500;
 
 /** How long each feature stays on the hero card. */
 const SHOWCASE_MS = 5000;
@@ -35,7 +33,7 @@ const SHOWCASE_ICONS: Record<string, { top: LucideIcon; mid: LucideIcon; foot: L
  * Hero visual: the photo with two green-outlined cards.
  *   bottom-end — feature showcase: labelled examples of what the site does,
  *                cycling every 5 seconds (mocks, clearly labelled; not real sellers)
- *   top-end    — live marketplace listings with a photo, one every 4 seconds
+ *   top-end    — live marketplace listings with a photo, every one in turn, 2.5 seconds each
  * The offsets (pe-[26%], pt-24, pb-52) keep most of the photo uncovered.
  */
 export function HeroShowcase() {
@@ -59,7 +57,7 @@ export function HeroShowcase() {
 
   // Live listings with a photo, newest first as the store gives them: real sellers
   // and the real directory businesses, products and experiences alike.
-  const hosts = useMemo(() => listings.filter((x) => x.status === "live" && !!x.photos[0]).slice(0, HOST_MAX), [listings]);
+  const hosts = useMemo(() => listings.filter((x) => x.status === "live" && !!x.photos[0]), [listings]);
   const [hostIndex, setHostIndex] = useState(0);
   const [hostPaused, setHostPaused] = useState(false);
   const host = hosts.length ? hosts[hostIndex % hosts.length] : undefined;
