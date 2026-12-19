@@ -1,5 +1,6 @@
 "use client";
 
+import { formatPriceRange } from "@/lib/priceRange";
 import { directoryWhatsappHref } from "@/lib/store/directory";
 import { AnimatePresence, motion } from "motion/react";
 import { CalendarCheck, CalendarDays, Check, ChevronLeft, ChevronRight, Link2, MapPin, MessageCircle, Package, PackageCheck, Phone, Share2, Star, Store, Truck, Users } from "lucide-react";
@@ -41,7 +42,10 @@ export function ListingDetailSheet({ listing, open, onClose, onAction }: { listi
   const town = getTown(listing.town);
   const stop = listing.stop ? getStop(listing.stop) : undefined;
   const waHref = directoryWhatsappHref(listing, locale);
-  const place = listing.directory?.place ? l(listing.directory.place) : stop ? `${l(stop.name)}, ${l(town.name)}` : l(town.name);
+  const place = listing.directory?.place ? l(listing.directory.place) : listing.place ? l(listing.place) : stop ? `${l(stop.name)}, ${l(town.name)}` : l(town.name);
+  // A price range (WhatsApp listings) has no "per unit".
+  const priceText = listing.priceRange ? formatPriceRange(locale, listing.priceRange) : fmtAED(listing.priceAED);
+  const unitText = listing.priceRange ? "" : t(`common.per.${listing.priceUnit}`);
   const other = locale === "ar" ? "en" : "ar";
   const isProduct = listing.kind === "product";
   const soldOut = isProduct && listing.stockQty === 0;
@@ -49,7 +53,7 @@ export function ListingDetailSheet({ listing, open, onClose, onAction }: { listi
   const sessions = (listing.sessions ?? []).filter((x) => x.date >= today).slice(0, 6);
   const url = listingUrl(listing.id);
   const shareHref = `https://wa.me/?text=${encodeURIComponent(whatsappShareMessage(listing, locale, { url }))}`;
-  const speech = `${l(listing.title)}. ${l(cat.name)}, ${place}. ${l(listing.description)} ${fmtAED(listing.priceAED)} ${t(`common.per.${listing.priceUnit}`)}.`;
+  const speech = `${l(listing.title)}. ${l(cat.name)}, ${place}. ${l(listing.description)} ${priceText} ${unitText}.`;
 
   return (
     <Sheet
@@ -99,7 +103,7 @@ export function ListingDetailSheet({ listing, open, onClose, onAction }: { listi
           </p>
         ) : (
           <p className="text-ink-muted">
-            <span className="tabular font-display text-[1.75rem] font-medium text-ink">{fmtAED(listing.priceAED)}</span> {t(`common.per.${listing.priceUnit}`)}
+            <span className="tabular font-display text-[1.75rem] font-medium text-ink">{priceText}</span> {unitText}
           </p>
         )}
         {typeof listing.rating === "number" && (
@@ -113,9 +117,12 @@ export function ListingDetailSheet({ listing, open, onClose, onAction }: { listi
       </div>
 
       <p className="mt-4 max-w-[62ch] text-[1.0625rem] leading-relaxed [overflow-wrap:anywhere]">{l(listing.description)}</p>
-      <p lang={other} dir={other === "ar" ? "rtl" : "ltr"} className="mt-3 max-w-[62ch] border-s-2 border-line ps-4 text-[0.9375rem] leading-relaxed text-ink-muted [overflow-wrap:anywhere]">
-        {listing.description[other]}
-      </p>
+      {/* Second language, unless the seller wrote one text for both (WhatsApp listings). */}
+      {listing.description[other] !== l(listing.description) && (
+        <p lang={other} dir={other === "ar" ? "rtl" : "ltr"} className="mt-3 max-w-[62ch] border-s-2 border-line ps-4 text-[0.9375rem] leading-relaxed text-ink-muted [overflow-wrap:anywhere]">
+          {listing.description[other]}
+        </p>
+      )}
 
       <dl className="mt-6 grid gap-4 border-t border-line pt-5 sm:grid-cols-2">
         <Fact icon={Store} label={s.seller}>

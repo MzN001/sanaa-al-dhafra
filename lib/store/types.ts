@@ -96,6 +96,16 @@ export type Listing = {
   priceAED: number;
   priceUnit: PriceUnit;
   /**
+   * Set when the seller gave a price RANGE instead of one price (WhatsApp
+   * listings). priceAED then holds the low end; max absent = open-ended
+   * ("AED 500+"). Shown with formatPriceRange() and no "per unit".
+   */
+  priceRange?: PriceRange;
+  /** A place the seller typed that is not one of the six towns (pin sits at `town`). Shown instead of the town name. */
+  place?: Bilingual;
+  /** How the listing was made, when not on the website. */
+  via?: "whatsapp";
+  /**
    * Photo sources; the first is the cover. Either "/..." public paths,
    * "/api/store/photos/<id>/" (server-hosted; resolve with resolvePhotoUrl()),
    * or data: URLs (local/offline mode). May be empty → <CategoryArt>.
@@ -133,6 +143,9 @@ export type Listing = {
   views: number;
 };
 
+/** A price range in AED. min 0 = "up to max"; no max = "min and above". */
+export type PriceRange = { min: number; max?: number };
+
 /** A real business's published contact details (see Listing.directory). */
 export type DirectoryInfo = {
   /** Digits only, incl. country code, exactly as published by the business. */
@@ -166,6 +179,8 @@ export type Seller = {
   kind: SellerKind;
   sample: boolean;
   createdAt: string;
+  /** Set for sellers who signed up through the WhatsApp bot (identified by their WhatsApp number). */
+  via?: "whatsapp";
 };
 
 /** Server-side record: + sha256(sellerKey). NEVER sent to clients. */

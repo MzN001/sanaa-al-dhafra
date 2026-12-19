@@ -1,5 +1,7 @@
 "use client";
 
+import { RangeNote } from "@/components/checkout/RangeNote";
+import { formatPriceRange } from "@/lib/priceRange";
 import { AnimatePresence, motion } from "motion/react";
 import { History, PackageCheck, Store, Tent, Truck } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -86,7 +88,7 @@ export function OrderSheet({ listing, open, onClose, onOpenActivity }: { listing
       onClose={onClose}
       size="md"
       title={order ? s.orderSent : s.orderTitle}
-      description={order ? undefined : `${l(listing.title)} · ${fmtAED(listing.priceAED)} ${t(`common.per.${listing.priceUnit}`)}`}
+      description={order ? undefined : `${l(listing.title)} · ${listing.priceRange ? formatPriceRange(locale, listing.priceRange) : `${fmtAED(listing.priceAED)} ${t(`common.per.${listing.priceUnit}`)}`}`}
       footer={
         order ? (
           <>
@@ -119,7 +121,7 @@ export function OrderSheet({ listing, open, onClose, onOpenActivity }: { listing
                 {ref}
               </p>
               <p className="mt-2 text-[0.9375rem] text-ink-muted">
-                {l(listing.title)} {fill(s.qtyOf, { qty: fmtNumber(order.qty) })} · {s.zoneTitle[order.method]} · <span className="tabular font-medium text-ink">{fmtAED(order.totalAED)}</span>
+                {l(listing.title)} {fill(s.qtyOf, { qty: fmtNumber(order.qty) })} · {s.zoneTitle[order.method]} · <span className="tabular font-medium text-ink">{listing.priceRange ? formatPriceRange(locale, listing.priceRange) : fmtAED(order.totalAED)}</span>
               </p>
             </div>
             <HandoffButton listing={listing} message={whatsappOrderMessage(listing, order, locale)} label={fill(s.whatsappSeller, { seller: l(listing.sellerName) })} size="lg" fullWidth />
@@ -177,7 +179,7 @@ export function OrderSheet({ listing, open, onClose, onOpenActivity }: { listing
 
             <BuyerFields name={name} phone={phone} onName={setName} onPhone={setPhone} />
             <DiscountField listing={listing} date={today} applied={code} onApply={setCode} />
-            <TotalBlock subtotal={subtotal} total={total} pct={pct} />
+            {listing.priceRange ? <RangeNote listing={listing} /> : <TotalBlock subtotal={subtotal} total={total} pct={pct} />}
             {error && <ErrorNote>{error}</ErrorNote>}
           </motion.div>
         )}

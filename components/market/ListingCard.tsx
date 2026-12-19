@@ -3,6 +3,7 @@
 import { CalendarCheck, MapPin, MessageCircle, PackageCheck, Phone, Star } from "lucide-react";
 import type { MouseEvent, ReactNode, Ref } from "react";
 import { getStop, getTown } from "@/data/aldhafra";
+import { formatPriceRange } from "@/lib/priceRange";
 import { PodBadges } from "@/components/hosts/PodBadges";
 import { CategoryArt } from "@/components/market/CategoryArt";
 import { KindTag, PublicTag, RealUserTag, SampleTag, VehicleBadge } from "@/components/market/Tags";
@@ -68,14 +69,16 @@ export function ListingCard({
   const cat = getListingCategory(l.category);
   const town = getTown(l.town);
   const stop = l.stop ? getStop(l.stop) : undefined;
-  const place = l.directory?.place ? pick(l.directory.place) : stop ? `${pick(stop.name)}, ${pick(town.name)}` : pick(town.name);
-  const unit = t(`common.per.${l.priceUnit}`);
+  const place = l.directory?.place ? pick(l.directory.place) : l.place ? pick(l.place) : stop ? `${pick(stop.name)}, ${pick(town.name)}` : pick(town.name);
+  // A price range (WhatsApp listings) has no "per unit".
+  const unit = l.priceRange ? "" : t(`common.per.${l.priceUnit}`);
+  const priceText = l.priceRange ? formatPriceRange(locale, l.priceRange) : fmtAED(l.priceAED);
   const label = actionLabel ?? (l.kind === "product" ? t("market.requestDelivery") : t("market.bookSpot"));
   const ActionIcon = l.kind === "product" ? PackageCheck : CalendarCheck;
   const soldOut = l.kind === "product" && l.stockQty === 0;
   const speech = dir
     ? `${pick(l.title)}. ${pick(cat.name)}, ${place}. ${pick(l.description)}`
-    : `${pick(l.title)}. ${l.kind === "product" ? t("market.product") : t("market.experience")}, ${pick(cat.name)}, ${place}. ${pick(l.description)} ${fmtAED(l.priceAED)} ${unit}.`;
+    : `${pick(l.title)}. ${l.kind === "product" ? t("market.product") : t("market.experience")}, ${pick(cat.name)}, ${place}. ${pick(l.description)} ${priceText} ${unit}.`;
   const cover = l.photos[0];
   // Directory photos and illustrative seller photos are stock images. The seller's own photos are not labelled.
   const photoNote = cover && (dir || l.photoKind === "illustrative") ? (locale === "ar" ? "صورة توضيحية" : "Illustrative photo") : null;
@@ -127,7 +130,7 @@ export function ListingCard({
     </a>
   ) : (
     <p className="text-[0.875rem] text-ink-muted">
-      <span className="tabular font-display text-lg font-medium text-ink">{fmtAED(l.priceAED)}</span> {unit}
+      <span className="tabular font-display text-lg font-medium text-ink">{priceText}</span> {unit}
     </p>
   );
 

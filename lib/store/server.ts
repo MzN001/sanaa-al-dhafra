@@ -7,6 +7,10 @@ import "server-only";
  *   .data/photos/<id>.<ext>  listing photos (uploaded as data URLs, served by
  *                            GET /api/store/photos/<id>/)
  *
+ * When Upstash Redis is configured (KV_REST_API_URL / KV_REST_API_TOKEN, set by
+ * Vercel's Upstash integration) the RedisAdapter below is used instead, and
+ * data does persist on Vercel.
+ *
  * ⚠ FILE STORAGE DOES NOT PERSIST ON SERVERLESS HOSTS (Vercel, Netlify, …):
  * their filesystem is read-only or wiped per instance, and instances don't
  * share it. It is fine for `next start` on one machine / one container with a
@@ -24,6 +28,7 @@ import "server-only";
 import { createHash, timingSafeEqual } from "node:crypto";
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { redis, redisConfigured } from "@/lib/store/redis";
 import { buildSeedState } from "@/lib/store/seed";
 import { isStoreState, LIMITS, newId, StoreError, validatePhoto } from "@/lib/store/engine";
 import type { SellerRecord, StoreState } from "@/lib/store/types";
@@ -105,7 +110,89 @@ class FileAdapter implements StorageAdapter {
   }
 }
 
-const adapter: StorageAdapter = new FileAdapter(
+/**
+ * Upstash Redis (set up through Vercel → Storage). Used automatically when
+ * KV_REST_API_URL / KV_REST_API_TOKEN are present, so listings and photos
+ * survive Vercel cold starts and are shared by every server instance.
+ *   sanaa:state        the whole StoreState as JSON
+ *   sanaa:stamp        a counter bumped on every write (change marker)
+ *   sanaa:photo:<id>   {"mime": "...", "b64": "..."}
+ */
+class RedisAdapter implements StorageAdapter {
+  async read() {
+    const [raw, stamp] = await redis<[string | null, string | null]>(["MGET", "sanaa:state", "sanaa:stamp"]);
+    if (!raw) return null;
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(raw);
+    } catch {
+      parsed = null;
+    }
+    if (!isStoreState(parsed)) {
+      console.warn("[store] redis state is not a valid store; starting from the seed");
+      return null;
+    }
+    return { state: withFreshSeed(parsed), stamp: Number(stamp) || 0 };
+  }
+  async write(state: StoreState) {
+    const json = JSON.stringify(state);
+    if (json.length > MAX_FILE_BYTES) throw new StoreError("limit_reached", "storage");
+    await redis(["SET", "sanaa:state", json]);
+    return Number(await redis<number>(["INCR", "sanaa:stamp"]));
+  }
+  async stamp() {
+    const v = await redis<string | null>(["GET", "sanaa:stamp"]);
+    return v === null ? null : Number(v);
+  }
+  async putPhoto(id: string, mime: string, data: Buffer) {
+    await redis(["SET", `sanaa:photo:${id}`, JSON.stringify({ mime, b64: data.toString("base64") })]);
+  }
+  async getPhoto(id: string) {
+    if (!/^[a-z0-9-]{4,60}$/.test(id)) return null;
+    const raw = await redis<string | null>(["GET", `sanaa:photo:${id}`]);
+    if (!raw) return null;
+    try {
+      const v = JSON.parse(raw) as { mime: string; b64: string };
+      return { mime: v.mime, data: Buffer.from(v.b64, "base64") };
+    } catch {
+      return null;
+    }
+  }
+  async deletePhoto(id: string) {
+    if (!/^[a-z0-9-]{4,60}$/.test(id)) return;
+    await redis(["DEL", `sanaa:photo:${id}`]);
+  }
+}
+
+/**
+ * Redis outlives deployments, so records that come from code (the real
+ * directory, community listings, hidden samples) are refreshed from the
+ * current seed on every read: edits to directory-data.ts etc. still show up
+ * after a deploy. Records created by users (any id the seed doesn't have)
+ * are kept as they are.
+ */
+function withFreshSeed(state: StoreState): StoreState {
+  const seed = buildSeedState();
+  const seedListingIds = new Set(seed.listings.map((l) => l.id));
+  const seedSellerIds = new Set(seed.sellers.map((x) => x.id));
+  const prevSeed = new Map(state.listings.filter((l) => seedListingIds.has(l.id)).map((l) => [l.id, l]));
+  return {
+    ...state,
+    listings: [
+      ...state.listings.filter((l) => !seedListingIds.has(l.id)),
+      // Keep live counters (views, stock) of code records; take everything else from code.
+      ...seed.listings.map((l) => {
+        const prev = prevSeed.get(l.id);
+        return prev ? { ...l, views: prev.views, ...(typeof prev.stockQty === "number" ? { stockQty: prev.stockQty } : {}) } : l;
+      }),
+    ],
+    sellers: [...state.sellers.filter((x) => !seedSellerIds.has(x.id)), ...seed.sellers],
+  };
+}
+
+const adapter: StorageAdapter = redisConfigured()
+  ? new RedisAdapter()
+  : new FileAdapter(
   // Serverless hosts (Vercel) have a read-only project folder: only the temp dir is writable there.
   process.env.SANAA_DATA_DIR?.trim() || (process.env.VERCEL ? path.join("/tmp", "sanaa-data") : path.join(process.cwd(), ".data")),
 );
@@ -243,6 +330,17 @@ export async function ingestPhotos(photos: string[] | undefined): Promise<string
     out.push(`${PHOTO_PATH}/${id}/`);
   }
   return out;
+}
+
+/** Max bytes for a photo that arrives from WhatsApp (already compressed by WhatsApp). */
+const WA_PHOTO_BYTES = 4_000_000;
+
+/** Store raw image bytes (e.g. a WhatsApp photo) and return its "/api/store/photos/<id>/" URL. */
+export async function storePhotoBytes(mime: string, data: Buffer): Promise<string> {
+  if (!MIME_EXT[mime] || data.length > WA_PHOTO_BYTES || !sniffImage(data, mime)) throw new StoreError("bad_request", "photo");
+  const id = newId("ph").toLowerCase();
+  await adapter.putPhoto(id, mime, data);
+  return `${PHOTO_PATH}/${id}/`;
 }
 
 /** Magic-byte check so a "photo" really is the image type it claims. */
