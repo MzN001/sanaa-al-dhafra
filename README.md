@@ -122,6 +122,70 @@ with an icon and a word each, and the choices are remembered on the device.
 
 The "Easy access & family" switch narrows the marketplace, the map and the events list to entries whose own page, or Abu Dhabi's official tourism listing, states the feature. Each of those listings links to where it is stated. We never guess: where an organiser says nothing about wheelchair access, the site says exactly that and suggests asking before the trip.
 
+## Feasibility: could this run for real?
+
+Short answer: yes, and cheaply. It already runs on the public internet, for
+nothing, and the parts that would cost money at real scale are small and known.
+
+### Who runs it
+
+**Today:** the team that built it. The site, its database and the WhatsApp bot
+are all live, and nobody has to be online for a seller to publish a listing or
+for a visitor to find one.
+
+**To run it for real, it needs three small jobs, not a company:**
+
+| Job | What it involves | How much time |
+| --- | --- | --- |
+| Keeping listings honest | Reading new listings and removing ones that are fake, unsafe or not from Al Dhafra. Today anyone can publish with no review, which is the main thing to fix before a public launch. | A few minutes a day at the start |
+| Helping sellers get started | Showing a seller the microphone or the WhatsApp chat once. After the first listing they do it themselves. | Occasional, most at festivals and markets |
+| Keeping the events page current | Checking festival dates and prices against the official pages each season. | A few hours a season |
+
+The natural home for those jobs is a local body that already knows the
+sellers, such as a community association, a municipality office or a festival
+organiser. **We do not have an agreement with any of them yet**, and we are not
+claiming one.
+
+### What it costs
+
+**Today: nothing.** Every service the live site uses is on a free plan.
+
+| Part | What it is for | Cost today | At real scale |
+| --- | --- | --- | --- |
+| Hosting (Vercel) | Serves the site and its API | Free plan | The free plan is for non-commercial use, so a real launch needs the paid plan: USD 20 a month at Vercel's listed price (checked 19 December 2026) |
+| Database (Upstash Redis) | Keeps listings, photos and chat progress | Free plan | Pay for what is used once the free allowance is passed |
+| WhatsApp bot (Meta Cloud API) | The listing chat | Free test number | A real business number. Replies inside a chat that the seller started are free on Meta's platform, and this bot only ever replies |
+| Read-aloud voice (ElevenLabs) | Natural Arabic and English voice | Free plan | Optional. Without it the site reads aloud with the phone's own voice, at no cost |
+| Listing writer (Claude) | Turns a spoken sentence into a polished bilingual listing | **Not switched on in the live demo** | A small charge per listing, paid per use. Without it the site uses its own built-in writer, at no cost |
+
+Two honest notes on that table:
+
+- **The live demo runs without the AI model.** No AI key is set on the live
+  site, so listings there are written by the site's built-in writer and the
+  trip planner uses its built-in planner. The AI path is built and switches on
+  when a key is added. We have not yet measured the AI cost per listing.
+- **Nothing here needs a card on file today**, which is why a small team could
+  build and test all of it.
+
+What sellers and visitors pay: **nothing.** There is no commission, no listing
+fee and no account. A buyer contacts the seller directly on WhatsApp or by
+phone, and the money goes from one to the other.
+
+### Who benefits
+
+| Who | What changes for them |
+| --- | --- |
+| Farmers, home kitchens and craft makers | They can be found online without a website, a shop page or typing in a second language. A sentence, spoken or sent on WhatsApp, is enough. |
+| Hosts and guides | Visitors planning a drive find them on the map and in the trip planner, and contact them directly. |
+| Visitors | Real local places and the region's festivals in one place, with a route that fits their car and their time. |
+| Elders, families and People of Determination | Large text, strong contrast, read-aloud and an access filter on every page, and events that say what is known about access before they travel. |
+| The region | Visitors who come for one festival see what else there is across the six towns, so spending spreads beyond one place and one season. |
+
+**What would stop it:** sellers not hearing about it, and listings going stale.
+Both are solved by the same thing, a local body that sellers already trust
+introducing it to them, which is why that partnership is the next step and not
+more features.
+
 ## Events and festivals
 
 Al Dhafra's year is full of festivals, and most visitors only hear about one of
