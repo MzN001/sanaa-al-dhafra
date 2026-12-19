@@ -172,7 +172,7 @@ Every fact on the page was read on the source it links to, and anything we could
 ## Screenshots
 
 <p align="center">
-  <img src="docs/home-cards-dec19.jpg" alt="Home page: Say what you sell, Sanaa writes it for you, with the rotating feature card, the card that cycles through marketplace listings, and the Accessibility tab on the left edge" width="100%">
+  <img src="docs/home-camp-dec19.jpg" alt="Home page: Say what you sell, Sanaa writes it for you, with the desert camp scene and its moving campfire, the rotating feature card, the card that cycles through marketplace listings, and the Accessibility tab on the left edge" width="100%">
 </p>
 
 <p align="center">
