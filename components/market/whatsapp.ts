@@ -9,6 +9,7 @@
  * listings created by users open wa.me to the seller's own number.
  */
 
+import { formatPriceRange } from "@/lib/priceRange";
 import { getStop, getTown } from "@/data/aldhafra";
 import { formatAED, translate } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n";
@@ -80,15 +81,15 @@ export function whatsappShareMessage(listing: Listing, locale: Locale, opts: { u
 export function whatsappOrderMessage(listing: Listing, order: Pick<Order, "qty" | "method" | "totalAED" | "id">, locale: Locale): string {
   const t = (k: Parameters<typeof translate>[1]) => translate(locale, k);
   return locale === "ar"
-    ? `مرحبًا ${pick(locale, listing.sellerName)}، طلبت عبر صناعة الظفرة:\n*${pick(locale, listing.title)}* × ${order.qty}\n${t(`market.zones.${order.method}`)} · ${formatAED(locale, order.totalAED)}\nرقم الطلب: ${order.id}`
-    : `Hello ${pick(locale, listing.sellerName)}, I ordered on Sanaa Al Dhafra:\n*${pick(locale, listing.title)}* × ${order.qty}\n${t(`market.zones.${order.method}`)} · ${formatAED(locale, order.totalAED)}\nOrder: ${order.id}`;
+    ? `مرحبًا ${pick(locale, listing.sellerName)}، طلبت عبر صناعة الظفرة:\n*${pick(locale, listing.title)}* × ${order.qty}\n${t(`market.zones.${order.method}`)} · ${listing.priceRange ? formatPriceRange(locale, listing.priceRange) : formatAED(locale, order.totalAED)}\nرقم الطلب: ${order.id}`
+    : `Hello ${pick(locale, listing.sellerName)}, I ordered on Sanaa Al Dhafra:\n*${pick(locale, listing.title)}* × ${order.qty}\n${t(`market.zones.${order.method}`)} · ${listing.priceRange ? formatPriceRange(locale, listing.priceRange) : formatAED(locale, order.totalAED)}\nOrder: ${order.id}`;
 }
 
 /** Message a visitor sends the seller after booking a spot. */
 export function whatsappBookingMessage(listing: Listing, booking: Pick<Booking, "date" | "groupSize" | "passCode" | "totalAED">, locale: Locale): string {
   return locale === "ar"
-    ? `مرحبًا ${pick(locale, listing.sellerName)}، حجزت عبر صناعة الظفرة:\n*${pick(locale, listing.title)}*\n${booking.date} · ${booking.groupSize} أشخاص · ${formatAED(locale, booking.totalAED)}\nرمز التذكرة: ${booking.passCode}`
-    : `Hello ${pick(locale, listing.sellerName)}, I booked on Sanaa Al Dhafra:\n*${pick(locale, listing.title)}*\n${booking.date} · ${booking.groupSize} people · ${formatAED(locale, booking.totalAED)}\nPass: ${booking.passCode}`;
+    ? `مرحبًا ${pick(locale, listing.sellerName)}، حجزت عبر صناعة الظفرة:\n*${pick(locale, listing.title)}*\n${booking.date} · ${booking.groupSize} أشخاص · ${listing.priceRange ? formatPriceRange(locale, listing.priceRange) : formatAED(locale, booking.totalAED)}\nرمز التذكرة: ${booking.passCode}`
+    : `Hello ${pick(locale, listing.sellerName)}, I booked on Sanaa Al Dhafra:\n*${pick(locale, listing.title)}*\n${booking.date} · ${booking.groupSize} people · ${listing.priceRange ? formatPriceRange(locale, listing.priceRange) : formatAED(locale, booking.totalAED)}\nPass: ${booking.passCode}`;
 }
 
 /** Absolute URL of a listing in the marketplace (for QR codes and shares). */

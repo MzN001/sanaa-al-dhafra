@@ -161,8 +161,8 @@ Every fact on the page was read on the source it links to, and anything we could
 
 ## Where it's going
 
-- Listing by sending a WhatsApp message to Sanaa, with no website visit at all.
-- A permanent database so every live listing stays.
+- Listing by WhatsApp is built: sellers chat with the Sanaa number and the bot publishes their listing (setup in [docs/WHATSAPP.md](docs/WHATSAPP.md)).
+- Listings, photos and chats persist in Upstash Redis on the live site.
 - More towns, more sellers, and seller-owned photos in place of illustrative ones.
 
 ## What it does

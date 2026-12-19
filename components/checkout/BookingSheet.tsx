@@ -1,5 +1,7 @@
 "use client";
 
+import { RangeNote } from "@/components/checkout/RangeNote";
+import { formatPriceRange } from "@/lib/priceRange";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { AlertTriangle, CalendarCheck, CarFront, CheckCircle2, Mountain, Stamp as StampIcon } from "lucide-react";
 import { useId, useState } from "react";
@@ -84,7 +86,7 @@ export function BookingSheet({ listing, open, onClose }: { listing: Listing; ope
       onClose={onClose}
       size="md"
       title={done ? s.bookingDone : s.bookTitle}
-      description={done ? undefined : `${l(listing.title)} · ${fmtAED(listing.priceAED)} ${t(`common.per.${listing.priceUnit}`)}`}
+      description={done ? undefined : `${l(listing.title)} · ${listing.priceRange ? formatPriceRange(locale, listing.priceRange) : `${fmtAED(listing.priceAED)} ${t(`common.per.${listing.priceUnit}`)}`}`}
       footer={
         done ? (
           <>
@@ -189,7 +191,7 @@ export function BookingSheet({ listing, open, onClose }: { listing: Listing; ope
 
             <BuyerFields name={name} phone={phone} onName={setName} onPhone={setPhone} />
             <DiscountField listing={listing} date={date} applied={code} onApply={setCode} />
-            <TotalBlock subtotal={subtotal} total={total} pct={pct} />
+            {listing.priceRange ? <RangeNote listing={listing} /> : <TotalBlock subtotal={subtotal} total={total} pct={pct} />}
             {error && <ErrorNote>{error}</ErrorNote>}
           </motion.div>
         )}
