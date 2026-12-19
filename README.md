@@ -25,12 +25,6 @@
   <img alt="Arabic and English" src="https://img.shields.io/badge/العربية_·_English-RTL-2f7d5b">
 </p>
 
-## Demo video
-
-[![Watch the Sanaa Al Dhafra demo video](docs/demo-video.jpg)](docs/sanaa-al-dhafra-demo.mp4)
-
-A two-minute walkthrough: [watch the demo video](docs/sanaa-al-dhafra-demo.mp4) (opens in GitHub's player; use "View raw" to download).
-
 ## The idea
 
 Al Dhafra is the largest region of Abu Dhabi and one of its quietest online. The
@@ -123,11 +117,12 @@ events in one place, from the Al Dhafra Festival and the Liwa Dates Festival to
 the sea festivals near Al Mirfa, at Al Sila and on Dalma Island.
 
 <p align="center">
-  <img src="docs/events-dec19.jpg" alt="Events page: the Al Dhafra Festival and Liwa International Festival cards with dates, place, organiser, wheelchair access, prices and links" width="100%">
+  <img src="docs/events-photos-dec19.jpg" alt="Events page: the Al Dhafra Festival and Liwa International Festival cards, each with a photo of the event, dates, place, organiser, wheelchair access, prices and links" width="100%">
 </p>
 
 Each event card shows:
 
+- **A photo of the event**, taken from its official announcement and credited on the card.
 - **When and where**, with the dates of the current or latest edition and who organises it.
 - **Price**: free entry, ticketed, or free with some paid areas, with the ticket prices where a source states them and a link to that source.
 - **Open in Google Maps**, so a family can check the drive before leaving.
