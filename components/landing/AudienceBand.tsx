@@ -7,7 +7,7 @@ import { Stagger, StaggerItem } from "@/components/shell/Stagger";
 import { useStrings } from "@/lib/i18n";
 import { LANDING } from "./strings";
 
-/** Closing band: three quiet text columns, one per audience. */
+/** Closing band: quiet text columns, one per audience. */
 export function AudienceBand() {
   const s = useStrings(LANDING);
   return (
@@ -16,9 +16,9 @@ export function AudienceBand() {
       <h2 id="audience-title" className="sr-only">
         {s.audienceTitle}
       </h2>
-      <Stagger inView className="grid gap-8 md:grid-cols-3 md:gap-10">
+      <Stagger inView className="grid gap-8 sm:grid-cols-2 sm:gap-10 xl:grid-cols-4">
         {s.audiences.map((a) => (
-          <StaggerItem key={a.who} className="flex flex-col gap-2 md:border-s md:border-line md:ps-6 md:first:border-s-0 md:first:ps-0">
+          <StaggerItem key={a.who} className="flex flex-col gap-2 xl:border-s xl:border-line xl:ps-6 xl:first:border-s-0 xl:first:ps-0">
             <h3 className="text-[1.125rem] font-medium">{a.who}</h3>
             <p className="text-[0.9375rem] leading-snug text-ink-muted">{a.body}</p>
             <p className="mt-1 flex flex-wrap gap-x-5">

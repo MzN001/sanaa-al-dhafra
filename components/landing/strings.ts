@@ -133,6 +133,8 @@ const en = {
     { who: "Visitors", body: "Plan a route between the six towns and buy straight from the people who make it.", links: [{ label: "Plan Your Trip", href: "/plan/" }, { label: "Explore Routes", href: "/explore/" }, { label: "Marketplace", href: "/marketplace/" }] },
     { who: "Voice sellers", body: "Farmers, families and young makers: list a product or experience by speaking, in Arabic or English.", links: [{ label: "Voice Listing", href: "/voice-sell/" }] },
     { who: "Business owners", body: "Garages, guides and kitchens: manage listings, orders and bookings in one place.", links: [{ label: "Pro Seller Hub", href: "/seller-hub/" }] },
+
+    { who: "Young people of Al Dhafra", body: "Guide a desert trip, host visitors, make crafts or food, or put your family's products online for them. A listing takes a minute.", links: [{ label: "List your service", href: "/voice-sell/" }] },
   ],
 };
 
@@ -267,6 +269,8 @@ const ar: LandingStrings = {
     { who: "الزوّار", body: "خطّط مسارًا بين البلدات الست واشترِ مباشرة ممن يصنعون.", links: [{ label: "خطّط لرحلتك", href: "/plan/" }, { label: "استكشف المسارات", href: "/explore/" }, { label: "السوق", href: "/marketplace/" }] },
     { who: "البائعون بالصوت", body: "مزارعون وأسر وشباب مبدعون: اعرض منتجًا أو تجربة بصوتك، بالعربية أو الإنجليزية.", links: [{ label: "العرض الصوتي", href: "/voice-sell/" }] },
     { who: "أصحاب الأعمال", body: "كراجات ومرشدون ومطابخ: أدر العروض والطلبات والحجوزات في مكان واحد.", links: [{ label: "مركز البائع المحترف", href: "/seller-hub/" }] },
+
+    { who: "شباب الظفرة", body: "أرشِد رحلة في الصحراء، أو استضِف الزوّار، أو اصنع حِرفة أو أكلًا، أو اعرض منتجات أهلك نيابةً عنهم. العرض يأخذ دقيقة.", links: [{ label: "اعرض خدمتك", href: "/voice-sell/" }] },
   ],
 };
 

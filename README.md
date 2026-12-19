@@ -48,6 +48,32 @@ Sanaa writes a clean listing in Arabic *and* English, picks out the town and
 the price, and puts it in front of buyers who can reach them directly on
 WhatsApp. No forms, no app to download, no middleman taking a cut.
 
+## How Sanaa answers Track 2: from visitors to opportunity
+
+> *How can the people of Al Dhafra turn those visits into lasting opportunity?*
+
+Each idea in the brief, what Sanaa does about it, and where to see it on the live site:
+
+| The brief | What Sanaa does | See it |
+| --- | --- | --- |
+| **Help local producers, farms and family businesses reach visitors and keep selling after they leave** | A seller lists in about a minute by speaking, typing or tapping through a WhatsApp chat, and the listing appears in Arabic and English. Each listing carries the seller's own WhatsApp number, so a visitor who has gone home can still message and order from them directly. From the Seller Hub a seller can print a QR code for the stall, so buyers can find them again later. | [List a product](https://sanaa-al-dhafra.vercel.app/voice-sell/) · [Marketplace](https://sanaa-al-dhafra.vercel.app/marketplace/) · [Seller Hub](https://sanaa-al-dhafra.vercel.app/seller-hub/) |
+| **Give young people from the region a role** | Anyone can list a service: guiding a desert trip, hosting visitors, a farm visit, crafts or home food. A young person can also put their family's products online for them, by voice or on WhatsApp. | [List your service](https://sanaa-al-dhafra.vercel.app/voice-sell/) |
+| **Share Al Dhafra's culture, heritage and stories in ways visitors remember** | Heritage products (Sidr honey, dates, sadu, bakhoor) listed by the people who make them, twelve festivals each checked against its source, and a passport that a visitor stamps town by town. | [Events](https://sanaa-al-dhafra.vercel.app/events/) · [Passport](https://sanaa-al-dhafra.vercel.app/passport/) |
+| **Bring visitors back outside the festival season** | The region's festivals across the whole year in one place, and off-season return alerts on the passport that a visitor can switch on. | [Events](https://sanaa-al-dhafra.vercel.app/events/) · [Passport](https://sanaa-al-dhafra.vercel.app/passport/) |
+| **Connect visitors to places and experiences across the whole region** | A trip planner that routes between real local places by car type and time, a map of all six towns, and the passport across them. | [Plan a trip](https://sanaa-al-dhafra.vercel.app/plan/) · [Explore map](https://sanaa-al-dhafra.vercel.app/explore/) |
+| **Anything that leaves the region stronger when the season ends** | No commission and no card: buyers pay sellers directly, so the money stays in Al Dhafra. The impact page counts sellers, listings, orders and towns as they happen, kept apart from sample data. | [Impact](https://sanaa-al-dhafra.vercel.app/impact/) |
+
+### Who gains, what they gain, and proof that it works
+
+- **Who gains:** farmers and producers, home kitchens and craft makers, hosts and guides, young people of the region, and the visitors who find them. The full table is in [Who it's for](#who-its-for).
+- **What they gain:** being found online in two languages without a website, a form or a fee, and buyers who contact them directly, during the festival and after it.
+- **Proof that it works:**
+  - Two people outside the team made listings themselves, one in Arabic and one in English, and both are live in the marketplace today ([Tested by real people](#tested-by-real-people), [TESTING.md](TESTING.md)).
+  - In a second round both planned a trip, and a seller's listing showed up as a stop in both routes: the two sides of the site working together.
+  - The 25 businesses in the marketplace are real, each linked to the public page it was taken from.
+  - The WhatsApp bot publishes real listings to the live site. It runs on Meta's test number, so it answers registered phones only; the video shows it end to end.
+  - The [impact page](https://sanaa-al-dhafra.vercel.app/impact/) counts live activity, with a "live only" switch that hides sample data.
+
 ## Who it's for
 
 | | Who | What they get |
@@ -55,6 +81,7 @@ WhatsApp. No forms, no app to download, no middleman taking a cut.
 | 🍯 | **Farmers and producers** (honey, dates, camel milk) | A shop window without building a shop. Speak once, be found in two languages. |
 | 🧵 | **Home kitchens and craft makers** (sadu, talli, bakhoor, luqaimat) | A way to sell from home, including for sellers who are more comfortable speaking than typing, or who would rather do it all in a WhatsApp chat. |
 | ⛺ | **Hosts** (desert camps, farm visits, majlis dining, guides) | Bookings from visitors who are already planning a route past their door. |
+| 🧑‍🎓 | **Young people of the region** (guides, hosts, makers, home cooks) | A role of their own: guiding a desert trip, hosting visitors, selling crafts or food, or putting their family's products online for them, in a minute, by voice or on WhatsApp. |
 | 🚙 | **Visitors and road-trippers** | Real local places instead of the same five hotels, and a route built around their car, their time and their interests. |
 | 👨‍👩‍👧 | **Families, elders and People of Determination** | Large text, sunlight contrast, read-aloud and an accessibility filter one tap away on every screen, plus an events guide that says what is known about access before they travel. |
 | 🏛️ | **The region** | Spending that stays local and spreads across all six towns instead of pooling in one. |
@@ -213,6 +240,7 @@ measured the AI cost per listing.
 | --- | --- |
 | Farmers, home kitchens and craft makers | They can be found online without a website, a shop page or typing in a second language. A sentence, spoken or sent on WhatsApp, is enough. |
 | Hosts and guides | Visitors planning a drive find them on the map and in the trip planner, and contact them directly. |
+| Young people of the region | Something of their own to run: a guided trip, hosting, crafts or food, listed in a minute. They can also list for parents and grandparents who don't use websites. |
 | Visitors | Real local places and the region's festivals in one place, with a route that fits their car and their time. |
 | Elders, families and People of Determination | Large text, strong contrast, read-aloud and an access filter on every page, and events that say what is known about access before they travel. |
 | The region | Visitors who come for one festival see what else there is across the six towns, so spending spreads beyond one place and one season. |
