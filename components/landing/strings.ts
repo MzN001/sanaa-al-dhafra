@@ -6,6 +6,10 @@ const BILINGUAL_TAGLINE = { ar: "بصوتك أو بالكتابة، بالعرب
 const en = {
   badge: "For farms, home kitchens, crafts and hosts",
   badgePlace: "Al Dhafra, Abu Dhabi",
+  heroLine1: "Say what you sell.",
+  heroLine2: "Sanaa writes it for you.",
+  heroLede: "Describe your farm, craft, kitchen or camp in your own words. Sanaa writes your listing in Arabic and English.",
+  heroBrowse: "Browse Marketplace",
   h1Lead: "Say what you sell. ",
   h1Em: "Sanaa writes your listing",
   h1Tail: " for you.",
@@ -135,6 +139,10 @@ export type LandingStrings = typeof en;
 const ar: LandingStrings = {
   badge: "لأصحاب المزارع والمطابخ المنزلية والحِرف والضيافة",
   badgePlace: "الظفرة، أبوظبي",
+  heroLine1: "قل ما تبيعه.",
+  heroLine2: "وصناعة تكتبه عنك.",
+  heroLede: "صِف مزرعتك أو حِرفتك أو مطبخك أو مخيّمك بكلامك، وصناعة تكتب عرضك بالعربية والإنجليزية.",
+  heroBrowse: "تصفّح السوق",
   h1Lead: "قل ما تبيعه، ",
   h1Em: "وصناعة تكتب عرضك",
   h1Tail: " نيابةً عنك.",

@@ -1,146 +1,161 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
-import { Accessibility, ALargeSmall, ArrowRight, Map as MapIcon, SunMedium, Volume2, CalendarDays } from "lucide-react";
+import { Accessibility, ALargeSmall, ArrowRight, CalendarDays, Map as MapIcon, SunMedium, Volume2, X } from "lucide-react";
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
+import { useEffect, useId, useState } from "react";
 import { POD_ICONS, POD_KEYS } from "@/components/hosts/PodBadges";
 import { Chip } from "@/components/ui/Chip";
 import { cn } from "@/lib/cn";
 import { useT } from "@/lib/i18n";
-import { EASE_OUT } from "@/lib/motion";
 import { usePrefs } from "@/lib/prefs";
 import { cancelSpeech } from "@/lib/speech";
 import { useListings } from "@/lib/store/client";
 
 /**
- * Universal Accessibility Comfort Bar — persistent, at the very top of every
- * page, ABOVE the navbar. Four always-visible switches (WCAG AAA 56px
- * targets): Large Text · Sunlight High-Contrast · Voice Read-Aloud
- * (ar-AE / en-US) · POD & Family Filter.
+ * Accessibility bar — a tab fixed to the LEFT edge of every page (both
+ * languages). The visitor opens and closes it; it starts closed and takes no
+ * space in the page. No animation: it appears and disappears at once.
  *
- * Layout facts (for offsets):
- *  - Height: var(--comfort-h) = 3.5rem (56px) + 1px hairline, at every width.
- *    (Large Text scales rem → 70px.)
- *  - NOT sticky: it scrolls away with the page; the navbar below it is
- *    `sticky top-0`. So sticky elements in screens only offset by --bar-h.
- *  - When the POD filter is on, a needs row (chips + "filter on · N places")
- *    appears directly below it (also scrolls away), ~56–64px tall.
- *  - ≥768px: one row, icon + label (short <1024px, full ≥1024px) + switch track.
- *    <768px: four equal columns, icon above a short label, state dot.
+ *  - Tab: left edge, vertically centred, z-50. Icon only below 1024px, icon +
+ *    upright label from 1024px. A dot shows when any option is on.
+ *  - Panel: four switches (Large Text · Sunlight High-Contrast · Voice
+ *    Read-Aloud · POD & Family Filter); with the filter on, the needs chips,
+ *    the links to where it applies and the count of matching places.
+ *  - Closes with its X button, the tab, or Escape.
  */
 export function ComfortBar() {
   const p = usePrefs();
   const { t, tn, locale } = useT();
   const matches = useListings({ pod: p.podNeeds }).length;
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
+  const ar = locale === "ar";
+  const title = ar ? "شريط إمكانية الوصول" : "Accessibility bar";
+  const tabLabel = ar ? "إمكانية الوصول" : "Accessibility";
 
-  const items: Array<{ key: string; icon: LucideIcon; label: string; short: string; checked: boolean; onChange: (v: boolean) => void }> = [
-    { key: "largeText", icon: ALargeSmall, label: t("comfort.largeText"), short: t("comfort.largeTextShort"), checked: p.largeText, onChange: p.setLargeText },
-    { key: "highContrast", icon: SunMedium, label: t("comfort.highContrast"), short: t("comfort.highContrastShort"), checked: p.highContrast, onChange: p.setHighContrast },
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  const items: Array<{ key: string; icon: LucideIcon; label: string; checked: boolean; onChange: (v: boolean) => void }> = [
+    { key: "largeText", icon: ALargeSmall, label: t("comfort.largeText"), checked: p.largeText, onChange: p.setLargeText },
+    { key: "highContrast", icon: SunMedium, label: t("comfort.highContrast"), checked: p.highContrast, onChange: p.setHighContrast },
     {
       key: "readAloud",
       icon: Volume2,
       label: t("comfort.readAloud"),
-      short: t("comfort.readAloudShort"),
       checked: p.readAloud,
       onChange: (v) => {
         if (!v) cancelSpeech();
         p.setReadAloud(v);
       },
     },
-    { key: "pod", icon: Accessibility, label: t("comfort.pod"), short: t("comfort.podShort"), checked: p.podFilter, onChange: p.setPodFilter },
+    { key: "pod", icon: Accessibility, label: t("comfort.pod"), checked: p.podFilter, onChange: p.setPodFilter },
   ];
+  const anyOn = items.some((i) => i.checked);
 
   return (
-    <div className="comfort-bar relative z-30 border-b border-line bg-sand">
-      <div role="region" aria-label={t("comfort.bar")} className="mx-auto w-full max-w-[var(--content-max)] px-1 sm:px-6 lg:px-10">
-        <ul className="grid h-[var(--comfort-h)] grid-cols-4 md:flex md:items-center md:justify-end md:gap-1">
-          <li className="me-auto hidden items-center gap-2 lg:flex">
-            <span className="eyebrow text-ink-subtle">{t("comfort.label")}</span>
-          </li>
-          {items.map(({ key, ...rest }) => (
-            <li key={key} className="h-full min-w-0">
-              <ComfortSwitch {...rest} />
-            </li>
-          ))}
-        </ul>
-      </div>
+    <>
+      {!open && (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-expanded={false}
+          aria-controls={panelId}
+          aria-label={`${ar ? "افتح" : "Open"} ${title}`}
+          className="fixed top-1/2 left-0 z-50 flex min-h-12 min-w-11 -translate-y-1/2 flex-col items-center gap-2 rounded-e-2xl border-[1.5px] border-s-0 border-accent/45 bg-card px-2 py-3 text-ink shadow-float hover:bg-cream-deep"
+        >
+          <span className="relative">
+            <Accessibility aria-hidden className="size-5 text-accent-ink" strokeWidth={2} />
+            {anyOn && <span aria-hidden className="absolute -end-1.5 -top-1 size-2.5 rounded-full border-2 border-card bg-accent" />}
+          </span>
+          <span aria-hidden className="hidden text-[0.8125rem] font-medium [writing-mode:vertical-rl] lg:block">
+            {tabLabel}
+          </span>
+        </button>
+      )}
 
-      <AnimatePresence initial={false}>
-        {p.podFilter && (
-          <motion.div
-            key="pod-needs"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: EASE_OUT }}
-            className="overflow-hidden border-t border-line"
-          >
-            <div className="mx-auto flex w-full max-w-[var(--content-max)] flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5 sm:px-6 lg:px-10">
+      {open && (
+        <div
+          id={panelId}
+          role="region"
+          aria-label={title}
+          className="fixed top-1/2 left-0 z-50 flex max-h-[calc(100dvh-var(--tabs-h)-1.5rem)] w-[min(20rem,calc(100vw-1.5rem))] -translate-y-1/2 flex-col overflow-y-auto rounded-e-2xl border-[1.5px] border-s-0 border-accent/45 bg-card shadow-float"
+        >
+          <div className="flex items-center justify-between gap-2 border-b border-line py-1.5 ps-4 pe-1.5">
+            <p className="flex items-center gap-2 text-[0.9375rem] font-semibold text-ink">
+              <Accessibility aria-hidden className="size-5 text-accent-ink" strokeWidth={2} />
+              {title}
+            </p>
+            <button type="button" autoFocus onClick={() => setOpen(false)} aria-label={`${ar ? "أغلق" : "Close"} ${title}`} className="grid size-11 place-items-center rounded-full text-ink-muted hover:bg-cream-deep hover:text-ink">
+              <X aria-hidden className="size-5" />
+            </button>
+          </div>
+
+          <ul className="flex flex-col p-1.5">
+            {items.map(({ key, ...rest }) => (
+              <li key={key}>
+                <ComfortSwitch {...rest} />
+              </li>
+            ))}
+          </ul>
+
+          {p.podFilter && (
+            <div className="flex flex-col gap-2 border-t border-line px-4 py-3">
               <span className="text-sm font-medium text-ink-muted">{t("comfort.podNeeds")}</span>
-              <div className="no-scrollbar -mx-4 flex w-[calc(100%+2rem)] gap-2 overflow-x-auto px-4 sm:mx-0 sm:w-auto sm:flex-wrap sm:overflow-visible sm:px-0">
+              <div className="flex flex-wrap gap-2">
                 {POD_KEYS.map((k) => (
                   <Chip key={k} icon={POD_ICONS[k]} selected={p.podNeeds[k]} onClick={() => p.setPodNeeds({ [k]: !p.podNeeds[k] })}>
                     {t(`pod.${k}`)}
                   </Chip>
                 ))}
               </div>
-              {/* Where the filter applies: the same choice narrows the marketplace and the map */}
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <p aria-live="polite" className="inline-flex min-h-8 items-center gap-2 text-sm font-medium text-ink">
+                <span aria-hidden className="size-2 rounded-full bg-accent" />
+                {t("common.filterOn")} · {tn("places", matches)}
+              </p>
+              {/* Where the filter applies: the same choice narrows the marketplace, the map and events */}
+              <div className="flex flex-wrap items-center gap-x-4">
                 <Link href="/marketplace/" className="link inline-flex min-h-11 items-center gap-1.5 text-sm font-medium">
-                  {locale === "ar" ? "اعرض هذه الأماكن" : "See these places"}
+                  {ar ? "اعرض هذه الأماكن" : "See these places"}
                   <ArrowRight aria-hidden className="size-4 rtl:-scale-x-100" />
                 </Link>
                 <Link href="/explore/" className="link inline-flex min-h-11 items-center gap-1.5 text-sm font-medium">
                   <MapIcon aria-hidden className="size-4" />
-                  {locale === "ar" ? "على الخريطة" : "On the map"}
+                  {ar ? "على الخريطة" : "On the map"}
                 </Link>
                 <Link href="/events/" className="link inline-flex min-h-11 items-center gap-1.5 text-sm font-medium">
                   <CalendarDays aria-hidden className="size-4" />
-                  {locale === "ar" ? "الفعاليات" : "Events"}
+                  {ar ? "الفعاليات" : "Events"}
                 </Link>
               </div>
-              <p aria-live="polite" className="ms-auto inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink">
-                <span aria-hidden className="size-2 rounded-full bg-accent" />
-                {t("common.filterOn")} · {tn("places", matches)}
-              </p>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
+          )}
+        </div>
+      )}
+    </>
   );
 }
 
-/** One switch: role="switch", 56px tall. Inline (≥md) or stacked column (<md). */
-function ComfortSwitch({ icon: Icon, label, short, checked, onChange }: { icon: LucideIcon; label: string; short: string; checked: boolean; onChange: (v: boolean) => void }) {
+/** One switch row: role="switch", 56px tall, icon + full label + switch track. */
+function ComfortSwitch({ icon: Icon, label, checked, onChange }: { icon: LucideIcon; label: string; checked: boolean; onChange: (v: boolean) => void }) {
   return (
     <button
       type="button"
       role="switch"
       aria-checked={checked}
-      aria-label={label}
       onClick={() => onChange(!checked)}
-      className={cn(
-        "group/cs relative flex h-full min-h-14 w-full items-center justify-center font-medium transition-colors duration-200",
-        "flex-col gap-0.5 px-1 text-[0.75rem] leading-tight",
-        "md:w-auto md:flex-row md:gap-2.5 md:rounded-full md:ps-3.5 md:pe-2.5 md:text-[0.875rem]",
-        checked ? "text-ink" : "text-ink hover:text-ink",
-      )}
+      className={cn("flex min-h-14 w-full items-center gap-3 rounded-xl px-3 text-start text-[0.9375rem] font-medium text-ink", checked ? "bg-accent-soft" : "hover:bg-cream-deep")}
     >
-      {/* hover wash (desktop pill) */}
-      <span aria-hidden className={cn("absolute inset-y-1.5 inset-x-0.5 rounded-xl transition-colors md:inset-x-0 md:rounded-full", checked ? "bg-accent-soft" : "group-hover/cs:bg-cream-deep")} />
-      <span className="relative">
-        <Icon aria-hidden className={cn("size-5 shrink-0", checked && "text-accent-ink")} strokeWidth={2} />
-        <span aria-hidden className={cn("absolute -end-1.5 -top-1 size-2.5 rounded-full border-2 border-sand bg-accent transition-[opacity,transform] duration-200 md:hidden", checked ? "scale-100 opacity-100" : "scale-50 opacity-0")} />
-      </span>
-      <span aria-hidden className="relative max-w-full truncate lg:hidden">
-        {short}
-      </span>
-      <span aria-hidden className="relative hidden whitespace-nowrap lg:inline">
-        {label}
-      </span>
-      <span aria-hidden data-on={checked} className="ios-switch !hidden md:!inline-flex" />
+      <Icon aria-hidden className={cn("size-5 shrink-0", checked && "text-accent-ink")} strokeWidth={2} />
+      <span className="min-w-0 flex-1 leading-snug">{label}</span>
+      <span aria-hidden data-on={checked} className="ios-switch shrink-0" />
     </button>
   );
 }
