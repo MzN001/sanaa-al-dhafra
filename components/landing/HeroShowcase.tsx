@@ -5,7 +5,7 @@ import { Accessibility, ArrowDown, CalendarCheck, Car, Languages, MapPin, Messag
 import type { LucideIcon } from "lucide-react";
 import { EASE_OUT } from "@/lib/motion";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { getTown } from "@/data/aldhafra";
 import { SampleTag } from "@/components/market/Tags";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -30,7 +30,7 @@ const SHOWCASE_ICONS: Record<string, { top: LucideIcon; mid: LucideIcon; foot: L
 };
 
 /**
- * Hero visual: the photo with two green-outlined cards.
+ * Hero visual: a short looping scene clip with two green-outlined cards.
  *   bottom-end — feature showcase: labelled examples of what the site does,
  *                cycling every 5 seconds (mocks, clearly labelled; not real sellers)
  *   top-end    — live marketplace listings with a photo, every one in turn, 2.5 seconds each
@@ -41,6 +41,19 @@ export function HeroShowcase() {
   const { l, fmtAED } = useT();
   const { listings, ready } = useStore();
   const reduced = useReducedMotion();
+
+  // Play the scene clip only while it is on screen (and never under reduced motion).
+  const scene = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = scene.current;
+    if (!v || reduced) return;
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) void v.play().catch(() => {});
+      else v.pause();
+    }, { threshold: 0.15 });
+    io.observe(v);
+    return () => io.disconnect();
+  }, [reduced]);
 
   const slides = s.showcase;
   const [index, setIndex] = useState(0);
@@ -75,8 +88,23 @@ export function HeroShowcase() {
     <div className="relative pt-12 sm:pe-[26%] sm:pt-24 sm:pb-52">
       {/* Scene */}
       <div className="relative aspect-[5/4] overflow-hidden rounded-panel border-[1.5px] border-accent/45 bg-cream-deep shadow-float sm:aspect-square">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/photos/hero-drive.webp" alt={s.sceneLabel} width={1600} height={1600} fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover object-[30%_60%]" />
+        {/* A short silent loop (720×720, under 0.5 MB). The poster shows first and stays for
+            visitors who asked for reduced motion; the clip pauses whenever it is off screen. */}
+        <video
+          ref={scene}
+          poster="/photos/hero-camp-poster.webp"
+          aria-label={s.sceneLabel}
+          width={720}
+          height={720}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          disablePictureInPicture
+          className="absolute inset-0 size-full object-cover"
+        >
+          <source src="/video/hero-camp.mp4" type="video/mp4" />
+        </video>
       </div>
 
       {/* Feature showcase: labelled examples of what the site does, one every 5 seconds */}

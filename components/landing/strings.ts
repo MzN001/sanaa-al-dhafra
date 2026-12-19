@@ -100,7 +100,7 @@ const en = {
   localHost: "Local host",
   localSeller: "Local seller",
   fromMarket: "From the marketplace",
-  sceneLabel: "A 4x4 on a dirt track through open grassland under a wide, cloudy sky",
+  sceneLabel: "A desert camp of tents around a campfire, with mountains behind",
 
   howEyebrow: "How it works",
   howTitle: "From your words to a listing, in four steps",
@@ -234,7 +234,7 @@ const ar: LandingStrings = {
   localHost: "مضيف محلي",
   localSeller: "بائع محلي",
   fromMarket: "من السوق",
-  sceneLabel: "سيارة دفع رباعي على طريق ترابي في أرض عشبية مفتوحة تحت سماء غائمة واسعة",
+  sceneLabel: "مخيّم صحراوي من الخيام حول نار، وخلفه جبال",
 
   howEyebrow: "كيف تعمل",
   howTitle: "من كلامك إلى عرض جاهز، في أربع خطوات",

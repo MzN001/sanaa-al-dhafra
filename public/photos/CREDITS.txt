@@ -46,3 +46,4 @@ events/*.jpg — photos of each event taken from its own official announcement, 
   liwa-international-festival.jpg: Liwa International Festival, https://liwainternationalfestival.ae/en
   all others: Abu Dhabi Media Office press releases (the page linked on each event card), https://www.mediaoffice.abudhabi
   The site owner states they have the right to use these photos. They are not free-licence images.
+hero-camp-poster.webp and /video/hero-camp.mp4 — hero clip supplied by the site owner (AI-generated; cropped square and compressed, sound removed).
