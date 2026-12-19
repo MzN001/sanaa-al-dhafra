@@ -265,6 +265,39 @@ Setup is in [docs/WHATSAPP.md](docs/WHATSAPP.md); where the work stands is in [d
   <a href="https://youtu.be/XjwqhVxkDAw"><b>▶ Watch Sanaa Al Dhafra on YouTube</b></a>
 </p>
 
+## What is new here, and what already exists
+
+We looked for what already does this before claiming it is new (searched 19
+December 2026). Parts of it exist. The whole of it, in one place and for this
+region, we did not find.
+
+| What exists | What it does well | What it leaves out for an Al Dhafra seller or visitor |
+| --- | --- | --- |
+| Classifieds and shopping apps (Dubizzle, Noon, Botim's farm sales) | Reach a very large audience | The seller types a listing into a form, manages an account, and competes with the whole country. Nothing connects a listing to a visitor's route. |
+| Instagram and WhatsApp Business catalogues | Free, and sellers already use them | Only people who already follow the seller or have their number ever see it. A visitor driving through cannot discover them. |
+| Platforms for home businesses elsewhere in the UAE (for example Sharjah's Intaj store, Nativ) | Give home sellers a shop window | Curated or run for another emirate. We found none for Al Dhafra, and none tied to visiting the place. |
+| Tourism sites and map apps (Visit Abu Dhabi, Google Maps) | Hotels, attractions and big events | Built around established businesses. A family farm or a home kitchen is not on them and cannot add itself in a sentence. |
+| Voice-made listings | A Dubai car-parts marketplace and a Lebanese property app let sellers describe an item by voice | Each is for one trade. Neither is for a home seller of honey, food or crafts, and neither is tied to a region's visitors. |
+
+**So the voice listing on its own is not our invention, and we do not claim it
+is.** What is new is what it is joined to:
+
+- **One place for both sides.** The same site is where a seller in Al Dhafra
+  lists and where a visitor plans the drive. A listing made by voice in the
+  morning is a stop on someone's route and a pin on the map the same day. On
+  the other platforms those are separate worlds.
+- **Three ways to list, built for people who do not fill in forms.** Speak one
+  sentence, type it, or tap through a WhatsApp chat. Whichever they choose, the
+  listing comes out in Arabic and English.
+- **Access is part of finding a place, not an afterthought.** A family can
+  switch on wheelchair access, a paved path or kid-friendly, and the
+  marketplace, the map and the events all narrow to what suits them. Each
+  marked place links to where that is stated.
+- **It is about one region.** Six towns, their sellers, their roads and their
+  twelve festivals, with what a normal car can and cannot reach. A national
+  app has no reason to go that deep on Al Dhafra.
+- **No cut and no card.** Sellers pay nothing and deal with buyers directly.
+
 ## Why it stands out
 
 - **Voice first, Arabic first.** The listing flow was designed for someone who has never filled in an online form. With Read aloud on, an Arabic voice talks them through every step.
