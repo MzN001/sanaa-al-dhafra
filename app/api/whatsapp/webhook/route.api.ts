@@ -70,6 +70,7 @@ export async function POST(req: Request) {
   }
   const raw = await req.text();
   if (raw.length > 1_000_000 || !validSignature(raw, req.headers.get("x-hub-signature-256"))) {
+    console.warn("[wa] rejected a POST: signature does not match WHATSAPP_APP_SECRET");
     return new Response("bad signature", { status: 401 });
   }
 
@@ -88,7 +89,12 @@ export async function POST(req: Request) {
       // Status updates (sent / delivered / read) carry no messages: nothing to do.
       for (const m of value.messages ?? []) {
         if (!m.from || !m.id) continue;
-        if (!isAllowedSender(m.from)) continue;
+        const tail = `…${m.from.slice(-4)}`;
+        if (!isAllowedSender(m.from)) {
+          console.log(`[wa] ignored ${m.type ?? "message"} from ${tail}: not in WHATSAPP_ALLOWED_NUMBERS`);
+          continue;
+        }
+        console.log(`[wa] ${m.type ?? "message"} from ${tail}`);
         const profileName = value.contacts?.find((c) => c.wa_id === m.from)?.profile?.name;
         jobs.push(() =>
           enqueue(m.from, async () => {

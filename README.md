@@ -9,8 +9,8 @@
 
 <p align="center">
   <b>The local marketplace, events guide and trip planner of Al Dhafra, Abu Dhabi.</b><br>
-  Farms, home kitchens, craft makers and hosts list what they sell by speaking or typing,<br>
-  in Arabic or English, and Sanaa writes the listing in both languages.
+  Farms, home kitchens, craft makers and hosts list what they sell by speaking, by typing<br>
+  or by chatting on WhatsApp, in Arabic or English, and the listing appears in both languages.
 </p>
 
 <p align="center">
@@ -53,7 +53,7 @@ WhatsApp. No forms, no app to download, no middleman taking a cut.
 | | Who | What they get |
 | --- | --- | --- |
 | 🍯 | **Farmers and producers** (honey, dates, camel milk) | A shop window without building a shop. Speak once, be found in two languages. |
-| 🧵 | **Home kitchens and craft makers** (sadu, talli, bakhoor, luqaimat) | A way to sell from home, including for sellers who are more comfortable speaking than typing. |
+| 🧵 | **Home kitchens and craft makers** (sadu, talli, bakhoor, luqaimat) | A way to sell from home, including for sellers who are more comfortable speaking than typing, or who would rather do it all in a WhatsApp chat. |
 | ⛺ | **Hosts** (desert camps, farm visits, majlis dining, guides) | Bookings from visitors who are already planning a route past their door. |
 | 🚙 | **Visitors and road-trippers** | Real local places instead of the same five hotels, and a route built around their car, their time and their interests. |
 | 👨‍👩‍👧 | **Families, elders and People of Determination** | Large text, sunlight contrast, read-aloud and an accessibility filter one tap away on every screen, plus an events guide that says what is known about access before they travel. |
@@ -140,6 +140,45 @@ Each event card shows:
 
 Every fact on the page was read on the source it links to, and anything we could not confirm is left out rather than guessed. Dates change every year, so the page shows when the details were last checked and tells visitors to confirm on the official page.
 
+## List on WhatsApp
+
+Many sellers in Al Dhafra already run their whole business from WhatsApp. So a
+seller can also make a listing without opening the website at all: they message
+the Sanaa number, tap a few buttons, and the listing is published on the site
+with their own WhatsApp number on it. Buyers then contact them directly from
+the listing.
+
+The chat is in Arabic or English and takes eight short steps, almost all of
+them taps rather than typing:
+
+| Step | The bot asks | The seller |
+| --- | --- | --- |
+| Welcome | Language | taps العربية or English |
+| 1 | Product or service | taps one |
+| 2 | Category | taps a choice, or **Other** and types it |
+| 3 | Town | taps Liwa, Madinat Zayed or Ghayathi, or **Other area** and types it |
+| 4 | Price range | taps a range; the site shows, for example, "AED 50 – 100" |
+| 5 | Delivery (products) or car access (services) | taps one |
+| 6 | The name buyers see | keeps their WhatsApp name, or types another |
+| 7 | Extra details (optional) | sends one message, or skips |
+| 8 | Photos (optional, up to 3) | sends photos, or skips |
+| Preview | Shows the listing | taps **Publish**, **Start over** or **Cancel** |
+
+At any point the seller can send **menu** to start again, **cancel** to stop,
+or **delete** to remove every listing their number made, after a confirm tap.
+What is kept and how to delete it is explained on the site's
+[privacy page](https://sanaa-al-dhafra.vercel.app/privacy/).
+
+How it is built, and its limits today:
+
+- **No AI and no paid service.** The bot is a fixed set of questions and buttons on Meta's WhatsApp Cloud API. Replies to chats that sellers start are free.
+- **It only talks to sellers.** The bot never messages visitors and sends sellers no order notifications. Visitors reach a seller through the "Message on WhatsApp" button on the listing.
+- **Listings stay.** Listings, photos and chat progress are stored in Upstash Redis, so they no longer disappear from the live site.
+- **Registered numbers only, for now.** It runs on Meta's free test number, which delivers only to the few phone numbers registered with the app, and it answers only numbers on the project's allow list. Opening it to every seller needs a real business number approved by Meta.
+- **Started from WhatsApp, not from the site yet.** A "Chat on WhatsApp" button on the website that opens the bot is not built yet.
+
+Setup is in [docs/WHATSAPP.md](docs/WHATSAPP.md); where the work stands is in [docs/HANDOFF-WHATSAPP.md](docs/HANDOFF-WHATSAPP.md).
+
 ## Watch the video
 
 <p align="center">
@@ -154,6 +193,7 @@ Every fact on the page was read on the source it links to, and anything we could
 
 - **Voice first, Arabic first.** The listing flow was designed for someone who has never filled in an online form. With Read aloud on, an Arabic voice talks them through every step.
 - **Open to everyone.** Elders, people with low vision, people who read little and families with a wheelchair or small children get the same site as everyone else, with the tools they need one tap away.
+- **Meets sellers where they are.** Three ways to list: speak, type, or chat on WhatsApp, the app most sellers already use every day.
 - **Bilingual by default.** Every listing exists in Arabic and English from the moment it is published, with a proper right-to-left layout rather than a translated afterthought.
 - **Honest by design.** Listed businesses are real, each with a link to its public source. WhatsApp buttons appear only where the business publishes a number. Illustrative photos are labelled as illustrative.
 - **Built for the phone in your hand.** Bottom tabs, a side menu and a big welcome popup make it feel like an app, with nothing to install.
@@ -161,8 +201,8 @@ Every fact on the page was read on the source it links to, and anything we could
 
 ## Where it's going
 
-- Listing by WhatsApp is built: sellers chat with the Sanaa number and the bot publishes their listing (setup in [docs/WHATSAPP.md](docs/WHATSAPP.md)).
-- Listings, photos and chats persist in Upstash Redis on the live site.
+- A real, Meta-approved business number for the WhatsApp bot, so any seller can use it, with the Sanaa name and logo on the chat.
+- A "Chat on WhatsApp" button on the website that opens the bot.
 - More towns, more sellers, and seller-owned photos in place of illustrative ones.
 
 ## What it does
@@ -170,6 +210,7 @@ Every fact on the page was read on the source it links to, and anything we could
 | | |
 | --- | --- |
 | 🎙️ **List by voice or by typing** | A seller says or writes one sentence, in Arabic or English. Sanaa turns it into a listing in both languages, with the town and price filled in. |
+| 💬 **List on WhatsApp** | A seller chats with the Sanaa number, taps through eight short steps in Arabic or English, and the listing is published with their own WhatsApp number. |
 | 🛍️ **Marketplace of real local businesses and sellers** | Listings from real community sellers, plus 25 real Al Dhafra businesses from public sources, each with its source link, a Call button, and WhatsApp only where the business publishes one. |
 | 🧭 **Trip planner** | Pick a vehicle, how much time you have and what you enjoy. Sanaa suggests a route between local places. |
 | 🎪 **Events and festivals** | Twelve Al Dhafra festivals and public events with dates, place, prices, a Google Maps link, the official page and what is known about access. |
@@ -205,9 +246,10 @@ Every fact on the page was read on the source it links to, and anything we could
 ## Good to know
 
 - Listed businesses are real and taken from public pages; their photos are illustrative, free-licence images and are labelled as such (credits in `public/photos/CREDITS.txt`).
-- The live demo has no permanent database, so listings created there can disappear.
+- Listings on the live site are stored in Upstash Redis and stay. Without Redis configured (for example when run locally) the store falls back to a file.
+- The WhatsApp bot currently answers only phone numbers registered with the project (see "List on WhatsApp").
 - Without an `ANTHROPIC_API_KEY` the AI features fall back to a simpler built-in writer.
-- User testing with two real people is recorded in [TESTING.md](TESTING.md); a project handoff is in [HANDOFF.md](HANDOFF.md).
+- User testing with two real people is recorded in [TESTING.md](TESTING.md); a project handoff is in [HANDOFF.md](HANDOFF.md), and the WhatsApp bot's handoff is in [docs/HANDOFF-WHATSAPP.md](docs/HANDOFF-WHATSAPP.md).
 
 ---
 
@@ -246,6 +288,8 @@ deployed server build.
 | `/seller-hub` | `components/seller/SellerHubScreen` |
 | `/passport` | `components/passport/PassportScreen` |
 | `/impact` | `components/impact/ImpactScreen` |
+| `/privacy` | `components/privacy/PrivacyScreen` (privacy and data deletion) |
+| `/api/whatsapp/webhook/` | Meta webhook for the WhatsApp listing bot (`lib/whatsapp/*`); the address must end with `/` |
 | `/directory` | client redirect to `/marketplace/` |
 | `/host` | client redirect to `/voice-sell/` (`components/host/*` is parked) |
 
@@ -288,11 +332,12 @@ The opening animation is `components/shell/IntroReveal.tsx`. It plays once per s
 | `lib/store/directory-data.ts` | 25 real Al Dhafra businesses from public sources, each with its source link |
 | `lib/store/seed.ts` | Seeds the store: the real directory plus sample records (samples are hidden, see `lib/store/visibility.ts`) |
 | `lib/store/engine.ts` | Pure validators, mutations and `computeImpact`, shared by the server and local mode |
-| `lib/store/server.ts` | JSON-file store (`.data/store.json`) with atomic writes, a mutex and photo files |
+| `lib/store/server.ts` | The store: Upstash Redis when `KV_REST_API_URL` / `KV_REST_API_TOKEN` are set, otherwise a JSON file (`.data/store.json`) with atomic writes, a mutex and photo files |
+| `lib/store/redis.ts` | Small Upstash Redis client over its REST API |
 | `lib/store/client.tsx` | `StoreProvider` plus hooks |
 | `app/api/store/**` | REST, SSE and version endpoints |
 
-**The file store does not persist on serverless hosts.** Use a Node server with a persistent disk, or implement `StorageAdapter`.
+**The file store does not persist on serverless hosts.** On Vercel the store uses Upstash Redis, which does persist; without it, use a Node server with a persistent disk.
 
 **Hooks** (from `@/lib/store/client`):
 - `useStore`
