@@ -69,7 +69,11 @@ today: honey and dates from Madinat Zayed, and tourism services in Liwa.
   <img src="docs/tester-listings-dec19.jpg" alt="Marketplace showing the listings made by the two testers" width="100%">
 </p>
 
-What we learned from them, and what we are changing because of it, is written
+A third person outside the team tried the visitor side on his own phone. He
+told us the Explore map was cramped and that he expected to see events under
+the listings; both were changed the same day.
+
+What we learned from all three, and what we changed because of it, is written
 up in [TESTING.md](TESTING.md).
 
 ## Accessibility: built for elders and People of Determination

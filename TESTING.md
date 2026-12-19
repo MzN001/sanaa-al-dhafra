@@ -1,6 +1,6 @@
 # User testing — Sanaa Al Dhafra
 
-Requirement: two real people outside the team use the working core themselves,
+Requirement: at least two real people outside the team use the working core themselves,
 and we record what happened and what we learned. Testers can be anywhere; a
 live link is fine.
 
@@ -34,9 +34,10 @@ stuck. Ask them to think out loud, or to send a voice note / screen recording.
 
 ## Record
 
-Two real people outside the team tested the working core, the seller listing
-flow, in December 2026. Both agreed to have their listing and mobile number
-shown on the site. They are not named in this document. Their listings are
+Three real people outside the team tested the site in December 2026. Two of
+them tested the working core, the seller listing flow, and agreed to have their
+listing and mobile number shown on the site. The third tested the visitor side
+on his own phone. They are not named in this document. Their listings are
 live in the marketplace: https://sanaa-al-dhafra.vercel.app/marketplace/
 
 ![The testers' listings in the marketplace](docs/tester-listings-dec19.jpg)
@@ -68,9 +69,29 @@ recorded, it says so rather than guessing.
 - Device, date of the session, time taken and where they got stuck: not recorded.
 - Their own words: not recorded.
 
+### Tester 3: visitor on an Android phone
+
+- Relation to team: outside the team.
+- When: 19 December 2026.
+- What they did: opened the live site on their own Android phone, used the
+  Explore page (the map and the listings under it), and sent us a screenshot
+  with comments on WhatsApp.
+- What they reported: under the map they saw only product listings, and asked
+  for events to be shown the same way. The map itself was cramped on the phone:
+  the town names sat on top of each other.
+- Their own words (WhatsApp, about the row under the map): "I see listings of
+  product", then "Below that another same scroll card with title events".
+- What we changed, the same day:
+  - An **Events** row now sits under the listings row on the Explore page, with
+    the same card size, one card per festival.
+  - The phone map is now a wider canvas that slides sideways, so the towns are
+    further apart and their names no longer overlap.
+- Time taken and where else they hesitated: not recorded.
+
 ### Evidence
 
 - The three live listings (link and screenshot above).
+- Tester 3's changes on the live Explore page, on a phone: https://sanaa-al-dhafra.vercel.app/explore/ (screenshot in the README, "Phone Explore page").
 - The listing data as stored: `lib/store/community-data.ts`.
 
 ## What we learned
@@ -98,6 +119,10 @@ These are our own conclusions from what the two testers listed and asked for.
   database (Upstash Redis), so a new listing stays.
 - **Both languages were used.** One tester chose Arabic and the other English,
   which supports keeping the two languages equal.
+- **Visitors look for events next to places.** Tester 3 expected events on the
+  Explore page, not only on their own page. **Changed:** see tester 3 above.
+- **A map that fits a desktop does not fit a phone.** Six towns in the width of
+  a phone were unreadable. **Changed:** see tester 3 above.
 
 ## What we changed, in short
 
@@ -106,6 +131,7 @@ These are our own conclusions from what the two testers listed and asked for.
 | A "starting from" price does not fit one fixed figure | Changed: price ranges on listings |
 | Listings on the live site disappeared | Changed: stored in a database |
 | Sellers already run their business in WhatsApp and have no photo ready | Changed: a seller can now list by chatting on WhatsApp, with photos optional (see README, "List on WhatsApp") |
+| On a phone, the Explore map was cramped and showed no events (tester 3) | Changed the same day: a wider map that slides, and an Events row |
 | One description with two products | Not changed yet |
 
 ## Our own testing on phones (the team, 19 December 2026)
@@ -114,7 +140,7 @@ This section is **the team's own testing, not outside users**. It is here
 because each point led to a change the same day, and each change is in the
 repository's history.
 
-- **The WhatsApp listing chat, end to end.** Two team phones made listings
+- **The WhatsApp listing chat, end to end.** Two registered phones made listings
   through the bot on the live site (a farm visit in Madinat Zayed, and
   chocolate dates in Liwa). The first test listing was then removed with the
   bot's own **delete** command, and we checked on the live site that it was
@@ -125,10 +151,6 @@ repository's history.
     Meta's side (the business account was not subscribed to the app), found by
     reading the site's request logs. **Fixed**, and the webhook now logs what
     it does with each message.
-- **Explore page on a phone.** A teammate on an Android phone reported that the
-  map was too cramped to read and asked for events to be shown under the
-  listings. **Changed:** the phone map is now a wider canvas that slides
-  sideways, and an Events row sits under the listings row.
 - **Home page on a phone.** The cards over the hero picture covered it.
   **Changed:** on phones they now only touch its corners.
 - **Accessibility tab on a phone.** Screenshots showed the new tab covering
