@@ -18,6 +18,10 @@
 </p>
 
 <p align="center">
+  <b>Judges:</b> the working MVP, how it works, what is new and what is real are in <a href="JUDGES.md"><b>JUDGES.md</b></a>.
+</p>
+
+<p align="center">
   <a href="https://sanaa-al-dhafra.vercel.app/voice-sell/">List by voice</a> ·
   <a href="https://sanaa-al-dhafra.vercel.app/marketplace/">Marketplace</a> ·
   <a href="https://sanaa-al-dhafra.vercel.app/events/">Events</a> ·
